@@ -27,6 +27,9 @@
     .request-band { margin-top: 40px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px 32px; border-radius: 26px; background: linear-gradient(135deg, var(--y-light), var(--peach)); border: 2px solid var(--y); }
     .request-band h2 { font-size: 1.6rem; margin: 0 0 4px; }
     .request-band p { margin: 0; color: var(--muted); max-width: 60ch; }
+    #tabbar .tab .n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 6px; border-radius: 999px; background: var(--white); font-size: .78rem; }
+    .tab-note { text-align: center; color: var(--muted); margin: -10px 0 22px; }
+    .tool .open.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tool .open { margin-top: auto; padding-top: 16px; color: var(--link); font-weight: 600; font-size: .9rem; }
   </style>
 </head>
@@ -47,6 +50,7 @@
       <kbd aria-hidden="true">/</kbd>
     </div>
     <p class="status" id="count" style="text-align:center;margin:-16px 0 18px"></p>
+    <div class="tabs" id="tabbar" role="tablist" aria-label="Your tools" hidden></div>
     <div id="tools"><div class="spinner"></div></div>
     <div class="request-band">
       <div><h2>🛠️ Don't see the tool you need?</h2><p>Tell VJ about a task you repeat every week. The best ideas become new Microtools. No account needed.</p></div>
@@ -55,64 +59,86 @@
   </section>
 </main>
 <script>
-  Promise.all([VJ.me().catch(() => null), VJ.api("/api/tools")]).then(([user, tools]) => {
+  Promise.all([VJ.me().catch(() => null), VJ.api("/api/tools")]).then(([user, all]) => {
     const $ = (id) => document.getElementById(id);
+    const esc = VJ.esc;
+    // "Request a Microtool" has its own buttons above and below the list
+    const tools = all.filter((t) => !t.public);
     if (user) {
-      $("title").innerHTML = `Hi <span class="hl">${VJ.esc(user.name.split(" ")[0])}</span> 👋`;
-      $("sub").textContent = "Pick a tool to get started. Everything you save is private to your account.";
+      $("title").innerHTML = `Hi <span class="hl">${esc(user.name.split(" ")[0])}</span> 👋`;
+      $("sub").textContent = "Your tools are below. Everything you save is private to your account.";
     } else {
       $("cta").innerHTML = `<a class="btn" href="/login.html?next=/microtools/#signup">Create free account</a>
         <a class="btn ghost" href="/login.html?next=/microtools/">Sign in</a>`;
     }
-    const locked = new URLSearchParams(location.search).get("locked");
-    const lockedTool = tools.find((t) => t.id === locked);
+    const params = new URLSearchParams(location.search);
+    const lockedTool = tools.find((t) => t.id === params.get("locked"));
     if (user && lockedTool) $("sub").textContent = lockedTool.requested
       ? `You've asked for ${lockedTool.name} — you'll be able to open it as soon as VJ grants access.`
-      : `You don't have access to ${lockedTool.name} yet — click “Request access” on it below and VJ will be notified.`;
-    // Tools you can use first, then the rest
-    // Tools you can use first, then locked ones; "Request a Microtool" always last
-    const rank = (t) => (t.public ? 2 : t.access ? 0 : 1);
-    tools.sort((a, b) => rank(a) - rank(b));
+      : `You don't have access to ${lockedTool.name} yet — find it under “More tools” and click “Request access”.`;
+
+    // ---- tabs (signed in): My tools = active, More tools = not yet granted ----
+    const mine = tools.filter((t) => t.access), more = tools.filter((t) => !t.access);
+    const useTabs = !!user && more.length > 0;
+    let tab = useTabs && (location.hash === "#more" || lockedTool || !mine.length) ? "more" : "mine";
+
     const card = (t) => {
-      const head = `<span class="ico">${VJ.esc(t.icon || "🧩")}</span><h3>${VJ.esc(t.name)}</h3><p>${VJ.esc(t.desc)}</p>`;
-      if (t.public) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Open →</span></a>`;
-      if (!user) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Explore →</span></a>`;
-      if (t.access) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Open tool →</span></a>`;
-      return `<div class="card tool locked">${head}<span class="open" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn small ghost" href="${VJ.esc(t.url)}">Preview</a>${t.requested
-        ? "<span>⏳ Requested — waiting for VJ</span>"
-        : `<button class="btn small ghost" data-request="${VJ.esc(t.id)}">🔒 Request access</button>`}</span></div>`;
+      const head = `<span class="ico">${esc(t.icon || "🧩")}</span><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>`;
+      if (!user) return `<a class="card tool" href="${esc(t.url)}">${head}<span class="open">Explore →</span></a>`;
+      if (t.access) return `<a class="card tool" href="${esc(t.url)}">${head}<span class="open">Open tool →</span></a>`;
+      return `<div class="card tool locked">${head}<span class="open acts">
+        <a class="btn small ghost" href="${esc(t.url)}">Preview</a>
+        ${t.requested ? `<span class="pill">⏳ Requested</span>` : `<button class="btn small" data-request="${esc(t.id)}">🔒 Request access</button>`}</span></div>`;
     };
+
     // ---- search: name, description and a few extra keywords per tool ----
     const KEYWORDS = {
       "prompt-builder": "ai chatgpt claude gpt llm prompt write", contacts: "address book people phone family crm",
       "ping-whatsapp": "whatsapp message chat number wa", "teams-tag": "microsoft teams chat ping email excel group",
       links: "short link url bookmark aka shortener", "linkedin-post": "linkedin social post hashtag composer write",
-      "qr-code": "qr code barcode scan wifi vcard logo", "build-a-tool": "request idea suggest feedback contact form",
+      "qr-code": "qr code barcode scan wifi vcard logo",
     };
     const norm = (s) => String(s || "").toLowerCase();
     const hay = (t) => norm([t.name, t.desc, KEYWORDS[t.id]].join(" "));
-    const mark = (text, q) => {
-      const safe = VJ.esc(text);
-      if (!q) return safe;
-      const re = new RegExp("(" + q.split(/\s+/).filter(Boolean).map((w) => VJ.esc(w).replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c)).join("|") + ")", "gi");
+    const words = () => norm($("q").value).trim().split(/\s+/).filter(Boolean);
+    const matches = (list) => { const w = words(); return w.length ? list.filter((t) => w.every((x) => hay(t).includes(x))) : list; };
+    const mark = (text, w) => {
+      const safe = esc(text);
+      if (!w.length) return safe;
+      const re = new RegExp("(" + w.map((x) => esc(x).replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c)).join("|") + ")", "gi");
       return safe.replace(re, "<mark>$1</mark>");
     };
+
     function show() {
-      const q = norm($("q").value).trim();
-      const words = q.split(/\s+/).filter(Boolean);
-      const list = words.length ? tools.filter((t) => words.every((w) => hay(t).includes(w))) : tools;
-      $("count").textContent = words.length ? `${list.length} of ${tools.length} tools` : "";
+      const w = words();
+      const fMine = matches(mine), fMore = matches(more), fAll = matches(tools);
+      if (useTabs) {
+        $("tabbar").hidden = false;
+        $("tabbar").innerHTML = `
+          <button class="tab" role="tab" aria-selected="${tab === "mine"}" data-tab="mine">✅ My tools <span class="n">${fMine.length}</span></button>
+          <button class="tab" role="tab" aria-selected="${tab === "more"}" data-tab="more">🔒 More tools <span class="n">${fMore.length}</span></button>`;
+      }
+      const list = !useTabs ? fAll : tab === "mine" ? fMine : fMore;
+      $("count").textContent = w.length && !useTabs ? `${list.length} of ${tools.length} tools` : "";
+      const intro = useTabs && tab === "more" && list.length
+        ? `<p class="tab-note">These aren't switched on for you yet. Preview any of them, or click “Request access” and VJ will be emailed.</p>` : "";
       if (!list.length) {
-        $("tools").innerHTML = `<div class="empty">No tool matches “${VJ.esc($("q").value)}”.<br><br><a class="btn" href="/microtools/build-a-tool/">🛠️ Request a Microtool</a></div>`;
+        const other = tab === "mine" ? fMore.length : fMine.length;
+        const otherName = tab === "mine" ? "More tools" : "My tools";
+        $("tools").innerHTML = useTabs && other
+          ? `<div class="empty">${w.length ? `No match in this tab.` : `Nothing here yet.`}<br><br><button class="btn" data-tab="${tab === "mine" ? "more" : "mine"}">See ${other} in ${otherName}</button></div>`
+          : `<div class="empty">${w.length ? `No tool matches “${esc($("q").value)}”.` : "No tools yet."}<br><br><a class="btn" href="/microtools/build-a-tool/">🛠️ Request a Microtool</a></div>`;
         return;
       }
-      $("tools").innerHTML = `<div class="grid tools">${list.map((t) => card({ ...t, _q: words.join(" ") })).join("")}</div>`;
-      if (words.length) $("tools").querySelectorAll(".tool").forEach((el, i) => {
-        const t = list[i];
-        el.querySelector("h3").innerHTML = mark(t.name, words.join(" "));
-        el.querySelector("p").innerHTML = mark(t.desc, words.join(" "));
+      $("tools").innerHTML = intro + `<div class="grid tools">${list.map(card).join("")}</div>`;
+      if (w.length) $("tools").querySelectorAll(".tool").forEach((el, i) => {
+        el.querySelector("h3").innerHTML = mark(list[i].name, w);
+        el.querySelector("p").innerHTML = mark(list[i].desc, w);
       });
     }
+
+    const switchTo = (t) => { tab = t; history.replaceState(null, "", t === "more" ? "#more" : location.pathname + location.search); show(); };
+    $("tabbar").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) switchTo(b.dataset.tab); });
     $("q").addEventListener("input", show);
     $("q").addEventListener("keydown", (e) => {
       if (e.key === "Escape") { $("q").value = ""; show(); }
@@ -121,16 +147,20 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && document.activeElement !== $("q") && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
     });
-    const initial = new URLSearchParams(location.search).get("q");
-    if (initial) $("q").value = initial;
+    if (params.get("q")) $("q").value = params.get("q");
     show();
+
     $("tools").addEventListener("click", async (e) => {
+      const sw = e.target.closest("[data-tab]");
+      if (sw) return switchTo(sw.dataset.tab);
       const id = e.target.dataset.request;
       if (!id) return;
       e.target.disabled = true;
       try {
-        const r = await VJ.api("/api/access/request", { method: "POST", body: { tool: id } });
-        e.target.parentElement.textContent = "⏳ " + r.message;
+        await VJ.api("/api/access/request", { method: "POST", body: { tool: id } });
+        const t = more.find((x) => x.id === id); if (t) t.requested = true;
+        show();
+        $("count").textContent = "Request sent — you'll get an email when VJ switches it on.";
       } catch (err) { e.target.disabled = false; alert(err.message); }
     });
   }).catch(() => { document.getElementById("tools").innerHTML = "<p class=\"empty\">Could not load tools. Please refresh.</p>"; });
