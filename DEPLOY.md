@@ -43,7 +43,7 @@ Under **Environment variables**, click **Add variable** for each of these:
 | `DB_NAME` | `<cpanel-user>_vjlabs` |
 | `DB_USER` | the database user exactly as cPanel shows it (e.g. `<cpanel-user>_vjlabs-admin`) |
 | `DB_PASSWORD` | that database user's password |
-| `SMTP_HOST` | the **Outgoing Server** for hello@vjlabs.xyz (see below) |
+| `SMTP_HOST` | the **server's own name** from Connect Devices (e.g. `cpanelNN.yourhost.com`). Don't use `mail.vjlabs.xyz`: its certificate is for the host's name, so the connection is refused |
 | `SMTP_PORT` | `465` |
 | `SMTP_USER` | `hello@vjlabs.xyz` |
 | `SMTP_PASS` | the password of the hello@vjlabs.xyz mailbox |
@@ -109,8 +109,8 @@ Click **Restart** on the app. Then open `https://your-domain` and check:
 - The home page, Books, Idea2PoC, Games and Blogs load.
 - `/microtools/` shows the tools while you're signed out, and each tool asks you to sign in.
 - Sign in as `superadmin`. The **Admin** tool appears.
-- Sign up with another email address. You should get a **verification email** from hello@vjlabs.xyz.
-  Click the link, and the `SUPERADMIN_EMAIL` address should get an **approval email** with Approve and
+- Sign up with another email address. Straight away, that address gets a **verification email** from
+  hello@vjlabs.xyz, and the `SUPERADMIN_EMAIL` address gets an **approval email** with Approve and
   Reject buttons and the tools they asked for. The confirmation page lets you tick exactly which tools
   they get. After you approve, the new user gets a "You're in" email listing their tools.
 - In **Admin**, click a tool chip under any user to give or take away that tool. It takes effect

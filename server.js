@@ -199,19 +199,23 @@ function reviewLink(req, user, action) {
   return `${baseUrl(req)}/review?t=${encodeURIComponent(t)}&a=${action}`;
 }
 async function notifySuperadmin(req, user) {
+  if (!SUPERADMIN_EMAIL) return console.error("[mail] SUPERADMIN_EMAIL is not set — can't send the approval email.");
+  const verified = user.emailVerified;
+  const wants = toolNames(user.requestedTools).join(", ") || "—";
   await mailer.send({
     to: SUPERADMIN_EMAIL,
-    subject: `New VJ Labs sign-up waiting for approval: ${user.name}`,
-    text: `${user.name} (${user.email}) verified their email and is waiting for approval.\nWants: ${toolNames(user.requestedTools).join(", ")}\nApprove: ${reviewLink(req, user, "approve")}\nReject: ${reviewLink(req, user, "reject")}`,
+    subject: `New VJ Labs sign-up: ${user.name}`,
+    text: `${user.name} (${user.email}) signed up and is waiting for approval.\nEmail verified: ${verified ? "yes" : "not yet (they've been sent a link)"}\nWants: ${wants}\nApprove: ${reviewLink(req, user, "approve")}\nReject: ${reviewLink(req, user, "reject")}`,
     html: mailer.layout("New sign-up waiting for approval", `
-      <p><b>${mailer.esc(user.name)}</b> has signed up and verified their email.</p>
+      <p><b>${mailer.esc(user.name)}</b> has signed up for VJ Labs Microtools.</p>
       <table style="font-size:14px;margin:8px 0 16px">
         <tr><td style="color:#7a6f66;padding-right:12px">Email</td><td>${mailer.esc(user.email)}</td></tr>
+        <tr><td style="color:#7a6f66;padding-right:12px">Email verified</td><td>${verified ? "✓ Yes" : "Not yet — they've been sent a verification link"}</td></tr>
         <tr><td style="color:#7a6f66;padding-right:12px">Signed up</td><td>${mailer.esc(new Date(user.createdAt).toUTCString())}</td></tr>
-        <tr><td style="color:#7a6f66;padding-right:12px;vertical-align:top">Wants</td><td>${mailer.esc(toolNames(user.requestedTools).join(", ") || "—")}</td></tr>
+        <tr><td style="color:#7a6f66;padding-right:12px;vertical-align:top">Wants</td><td>${mailer.esc(wants)}</td></tr>
       </table>
       <p>${mailer.button(reviewLink(req, user, "approve"), "Approve")} ${mailer.button(reviewLink(req, user, "reject"), "Reject")}</p>
-      <p style="font-size:13px;color:#7a6f66">Each button opens a confirmation page first, where you can tick exactly which tools they get. Links work for ${REVIEW_DAYS} days — you can also manage everyone in Microtools → Admin.</p>`),
+      <p style="font-size:13px;color:#7a6f66">Each button opens a confirmation page first, where you can tick exactly which tools they get. You can approve before they verify; they can sign in once both are done. Links work for ${REVIEW_DAYS} days, and you can also manage everyone in Microtools → Admin.</p>`),
   });
 }
 async function notifyDecision(req, user, status) {
@@ -252,6 +256,8 @@ app.post("/api/auth/signup", throttle, wrap(async (req, res) => {
     status: "pending", emailVerified: false, createdAt: new Date().toISOString(),
     requestedTools, tools: [],
   });
+  // Tell the superadmin straight away (not only after the user verifies)
+  notifySuperadmin(req, user).catch((e) => console.error("[mail] superadmin email failed:", e.message));
   try { await sendVerification(req, user); }
   catch (e) {
     console.error("[mail] verification email failed:", e.message);
@@ -273,7 +279,6 @@ app.get("/verify", wrap(async (req, res) => {
   if (!user) return res.redirect("/login.html?notice=badlink");
   if (new Date(user.verifyExpires) < new Date()) return res.redirect("/login.html?notice=expired&email=" + encodeURIComponent(user.email));
   const updated = await users.update(user.id, { emailVerified: true, verifyTokenHash: null, verifyExpires: null });
-  if (updated.status === "pending") await notifySuperadmin(req, updated).catch((e) => console.error("[mail] superadmin email failed:", e.message));
   res.redirect("/login.html?notice=" + (updated.status === "approved" ? "verified-approved" : "verified"));
 }));
 
