@@ -562,7 +562,17 @@ app.get("/api/admin/blog/:slug", requireApi, requireSuperadmin, (req, res) => {
 });
 const blogSave = (req, res, slug) => {
   try { res.json({ post: blog.save(req.body || {}, { slug }) }); }
-  catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); throw e; }
+  catch (e) {
+    if (e.status) return res.status(e.status).json({ error: e.message });
+    console.error("Blog save failed:", e);
+    // Superadmin-only route, so it's safe to say what actually went wrong
+    const why = e.code === "MODULE_NOT_FOUND"
+      ? "A required package is missing on the server. In cPanel → Setup Node.js App, click “Run NPM Install”, then Restart."
+      : e.code === "EACCES" || e.code === "EPERM"
+        ? "The server can't write to the data/blog folder. Check its permissions in File Manager (755)."
+        : `Couldn't save the post: ${e.code || ""} ${e.message || e}`.trim();
+    res.status(500).json({ error: why });
+  }
 };
 app.post("/api/admin/blog", bigJson, requireApi, requireSuperadmin, (req, res) => blogSave(req, res));
 app.put("/api/admin/blog/:slug", bigJson, requireApi, requireSuperadmin, (req, res) => blogSave(req, res, String(req.params.slug)));
@@ -578,7 +588,8 @@ app.post("/api/admin/blog/media", bigJson, requireApi, requireSuperadmin, (req, 
   const sig = buf.slice(0, 12).toString("hex");
   const ok = { png: sig.startsWith("89504e47"), jpeg: sig.startsWith("ffd8ff"), gif: sig.startsWith("47494638"), webp: sig.startsWith("52494646") && sig.slice(16, 24) === "57454250" }[m[1]];
   if (!ok) return res.status(400).json({ error: "That file isn't a valid image." });
-  res.json({ url: blog.saveMedia(buf, m[1] === "jpeg" ? "jpg" : m[1]) });
+  try { res.json({ url: blog.saveMedia(buf, m[1] === "jpeg" ? "jpg" : m[1]) }); }
+  catch (e) { console.error("Blog image save failed:", e); res.status(500).json({ error: e.code === "EACCES" || e.code === "EPERM" ? "The server can't write to data/blog/media. Check folder permissions (755)." : `Couldn't save the image: ${e.code || ""} ${e.message}`.trim() }); }
 });
 app.get("/api/admin/tools", requireApi, requireSuperadmin, (req, res) => res.json({ tools: grantableTools() }));
 app.put("/api/admin/users/:id/status", requireApi, requireSuperadmin, wrap(async (req, res) => {
@@ -977,6 +988,8 @@ app.get("/api/health", (req, res) => res.json({
   appUrl: process.env.APP_URL ? "set" : "not set", mode: process.env.NODE_ENV || "development",
   // names only — never values
   missingSettings: SETTINGS.filter((k) => !process.env[k]),
+  // packages from package.json that aren't installed (fix: Run NPM Install)
+  missingPackages: Object.keys(require("./package.json").dependencies).filter((m) => { try { require.resolve(m); return false; } catch { return true; } }),
 }));
 app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"] }));
 app.use((req, res) => res.status(404).sendFile(path.join(ROOT, "public", "404.html")));
