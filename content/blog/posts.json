@@ -1,5 +1,7 @@
 [
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "the-new-world-of-reactions",
     "title": "The New World of Reactions",
     "date": "2025-01-31",
@@ -11,6 +13,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "exploring-apple-vision-pro-transforming-reality-with-spatial-computing",
     "title": "Exploring Apple Vision Pro: Transforming Reality with Spatial Computing",
     "date": "2024-02-06",
@@ -22,6 +26,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "evolution-of-storage-technologies-from-punched-cards-to-cloud-storage-and-beyond",
     "title": "Evolution of Storage Technologies: From Punched Cards to Cloud Storage and Beyond",
     "date": "2024-02-02",
@@ -33,6 +39,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "mastering-the-conversational-landscape-exploring-the-key-features-and-applications",
     "title": "Mastering the Conversational Landscape: Exploring the Key Features and Applications",
     "date": "2024-01-25",
@@ -44,6 +52,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "python-summarization-a-comparative-exploration",
     "title": "Python Summarization — A Comparative Exploration",
     "date": "2024-01-06",
@@ -55,6 +65,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "chat-gpt-vs-google-gemini",
     "title": "Chat GPT vs Google Gemini",
     "date": "2023-12-07",
@@ -66,6 +78,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "exploring-the-fusion-of-drone-technology-and-generative-ai-unlocking-limitless-possibilities",
     "title": "Exploring the Fusion of Drone Technology and Generative AI: Unlocking Limitless Possibilities",
     "date": "2023-11-30",
@@ -77,6 +91,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "journey-to-the-1-the-epic-dial-up-quest-for-titanic",
     "title": "Journey to the 1%: The Epic Dial-Up Quest for Titanic",
     "date": "2023-09-26",
@@ -88,6 +104,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "5g-intersecting-with-healthcare",
     "title": "5G intersecting with Healthcare",
     "date": "2023-09-20",
@@ -99,6 +117,8 @@
     "source": "medium"
   },
   {
+    "kind": "technical",
+    "status": "published",
     "slug": "chatgpts-end-of-life-soon",
     "title": "ChatGPT’s end of life soon?",
     "date": "2023-09-11",

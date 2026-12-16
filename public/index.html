@@ -158,8 +158,8 @@
           <button class="btn" type="submit">Explore →</button>
         </form>
         <div class="chips">
-          <button type="button" data-go="/books.html">📚 Books</button>
-          <button type="button" data-go="/idea2poc.html">🚀 Idea2PoC</button>
+          <button type="button" data-go="/about.html#books">📚 Books</button>
+          <button type="button" data-go="/about.html#idea2poc">🚀 Idea2PoC</button>
           <button type="button" data-go="/microtools/">🧰 Microtools</button>
           <button type="button" data-go="/games.html">🎮 Games</button>
           <button type="button" data-go="/blogs.html">✍️ Blogs</button>
@@ -185,7 +185,7 @@
           </div>
           <div class="cta">
             <a class="btn" id="readMore" href="#" target="_blank" rel="noopener">Read more →</a>
-            <a class="btn ghost" href="/books.html">Explore my books</a>
+            <a class="btn ghost" href="/about.html#books">Explore my books</a>
           </div>
           <div class="stats">
             <div class="stat"><b>20+</b><span>Years of experience</span></div>
@@ -278,14 +278,14 @@
       <div id="x-books" class="tab-panel"><div class="explore-panel dark">
         <div><h3>Fourteen books, two shelves</h3><p class="lead">Technical titles on innovation and AI, and non-technical books on memory, faith and reflection.</p>
           <ul><li>The 3i Innovation Framework &amp; The Innovation Encyclopedia</li><li>AI Is the New Electricity &amp; Innovate365</li><li>When Life Was Slow and four books of faith &amp; reflection</li></ul>
-          <a class="btn" href="/books.html">Browse all books →</a></div>
+          <a class="btn" href="/about.html#books">Browse all books →</a></div>
         <div class="preview" id="pv-books"></div>
       </div></div>
 
       <div id="x-poc" class="tab-panel" hidden><div class="explore-panel dark">
         <div><h3>Ideas that became products</h3><p class="lead">Proofs of concept that grew into real platforms people use.</p>
           <ul><li>ClinixPro — clinic management</li><li>BookMyHour — book time with experts</li><li>Amatya, One Page Me &amp; SkillsA2Z</li></ul>
-          <a class="btn" href="/idea2poc.html">See Idea2PoC →</a></div>
+          <a class="btn" href="/about.html#idea2poc">See Idea2PoC →</a></div>
         <div class="preview wide" id="pv-poc"></div>
       </div></div>
 
@@ -346,7 +346,7 @@
       <p class="lead">Try the Microtools for free, or see how other ideas became products.</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a class="btn" href="/login.html#signup">Create a free account</a>
-        <a class="btn ghost" href="/idea2poc.html">Explore Idea2PoC</a>
+        <a class="btn ghost" href="/about.html#idea2poc">Explore Idea2PoC</a>
       </div>
     </div>
   </section>
@@ -357,11 +357,11 @@
 
   // ---- hero "ask" box: route a free-text query to the right page ----
   const ROUTES = [
-    [/book|read|author|novel|faith|memoir/i, "/books.html"],
+    [/book|read|author|novel|faith|memoir/i, "/about.html#books"],
     [/contact|address|people|whatsapp|teams|ping|prompt|tool/i, "/microtools/"],
     [/game|play|cricket|flag|tetris|snake|pac/i, "/games.html"],
     [/blog|medium|article|post|write|writing/i, "/blogs.html"],
-    [/idea|poc|product|startup|clinix|bookmyhour|amatya|skill|one ?page/i, "/idea2poc.html"],
+    [/idea|poc|product|startup|clinix|bookmyhour|amatya|skill|one ?page/i, "/about.html#idea2poc"],
     [/about|vj|bio|career|patent|microsoft|garage/i, "#about"],
   ];
   document.getElementById("askForm").addEventListener("submit", (e) => {

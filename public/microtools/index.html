@@ -63,7 +63,7 @@
     const $ = (id) => document.getElementById(id);
     const esc = VJ.esc;
     // "Request a Microtool" has its own buttons above and below the list
-    const tools = all.filter((t) => !t.public);
+    const tools = all.filter((t) => !t.public && !t.role);   // Admin lives in the top menu
     if (user) {
       $("title").innerHTML = `Hi <span class="hl">${esc(user.name.split(" ")[0])}</span> 👋`;
       $("sub").textContent = "Your tools are below. Everything you save is private to your account.";

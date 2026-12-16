@@ -31,15 +31,47 @@
     .chip.on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
     .chip.asked:not(.on) { border-style: dashed; border-color: var(--y-deep); color: var(--y-deep); }
     .legend { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
-    @media (max-width: 700px) { .kpis { grid-template-columns: 1fr; } .hide-sm { display: none; } }
+    @media (max-width: 700px) { .kpis { grid-template-columns: 1fr 1fr; } .hide-sm { display: none; } }
+    .admin-tabs { margin: 22px 0 26px; justify-content: flex-start; width: auto; }
+    .dash { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-bottom: 26px; }
+    .tile { padding: 18px; }
+    .tile .ic { font-size: 1.3rem; }
+    .tile b { display: block; font-size: 2rem; line-height: 1.1; margin-top: 6px; }
+    .tile span { color: var(--muted); font-size: .86rem; }
+    .tile small { display: block; color: var(--y-deep); font-weight: 600; margin-top: 4px; }
+    .scroll { overflow-x: auto; }
+    td.num, th.num { text-align: right; }
+    .aka-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+    .aka-tools input { flex: 1; min-width: 220px; margin: 0; }
+    td.url { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   </style>
 </head>
 <body>
 <main class="wrap" style="padding:40px 0 72px">
-  <a class="back-link" href="/microtools/">← All Microtools</a>
   <div><span class="eyebrow">Superadmin</span></div>
   <h1 style="font-size:2rem">🛡️ <span class="hl">Admin</span></h1>
-  <p class="lead">Everyone who has signed up for Microtools. New accounts verify their email, then wait here for your approval. You can see account details and contact counts, but not anyone's contacts.</p>
+
+  <div class="tabs admin-tabs" data-tabs role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-panel="p-dash">📊 Dashboard</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-users">👥 Users <span id="tPending"></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-aka">🔗 Short links</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="p-req">🛠️ Requests <span id="tReq"></span></button>
+    <a class="tab" href="/microtools/admin/blog/" style="text-decoration:none">✍️ Blog editor</a>
+  </div>
+
+  <section id="p-dash" class="tab-panel">
+    <div class="dash" id="dash"><div class="spinner"></div></div>
+    <div class="card scroll">
+      <h3 style="font-size:1.1rem;margin:0 0 10px">Activity by user</h3>
+      <table>
+        <thead><tr><th>User</th><th class="hide-sm">Last sign-in</th><th class="num">Tools</th><th class="num">Contacts</th><th class="num">Links</th><th class="num">Aka</th><th class="num">Aka clicks</th><th class="num">QR codes</th><th class="num">Drafts</th></tr></thead>
+        <tbody id="activity"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="p-users" class="tab-panel" hidden>
+  <p class="lead">New accounts verify their email, then wait here for your approval. You can see account details and counts, but not anyone's saved data.</p>
 
   <div class="kpis">
     <div class="card"><b id="kPending">–</b><span>Waiting for approval</span></div>
@@ -56,9 +88,24 @@
     </table>
     <p class="status" id="status"></p>
   </div>
-  <h2 style="font-size:1.5rem;margin:40px 0 6px">🛠️ Microtool requests</h2>
+  </section>
+
+  <section id="p-aka" class="tab-panel" hidden>
+    <p class="lead">Every <b>vjlabs.xyz/aka/…</b> name created by anyone, with its owner, where it points and how often it's been opened. <span id="akaStore"></span></p>
+    <div class="aka-tools"><input id="akaQ" type="search" placeholder="Search name, owner or destination…" aria-label="Search short links"><button class="btn small ghost" id="akaCsv" type="button">Export CSV</button></div>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Aka</th><th>Goes to</th><th class="hide-sm">Owner</th><th class="num">Clicks</th><th class="hide-sm">Created</th><th></th></tr></thead>
+        <tbody id="akaRows"><tr><td colspan="6"><div class="spinner"></div></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="p-req" class="tab-panel" hidden>
+  <h2 style="font-size:1.5rem;margin:0 0 6px">🛠️ Microtool requests</h2>
   <p class="lead" style="margin-bottom:16px">Requests sent through “Request a Microtool”. Reply from your email — each one came with the sender as reply-to.</p>
   <div id="ideas"><div class="spinner"></div></div>
+  </section>
 </main>
 <script>
   const esc = VJ.esc;
@@ -180,6 +227,70 @@
     loadIdeas();
   });
   loadIdeas();
+
+  // ---- dashboard ----
+  const fmtDate = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—";
+  async function loadDash() {
+    try {
+      const { totals: t, users: per } = await VJ.api("/api/admin/stats");
+      const tile = (ic, n, label, sub, panel) => `<div class="card tile" ${panel ? `role="button" tabindex="0" data-go="${panel}" style="cursor:pointer"` : ""}><span class="ic">${ic}</span><b>${n}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+      document.getElementById("dash").innerHTML = [
+        tile("👥", t.users, "Accounts", `${t.newThisWeek} new this week`, "p-users"),
+        tile("⏳", t.pending, "Waiting", t.waitingVerification ? `${t.waitingVerification} still verifying email` : "", "p-users"),
+        tile("🟢", t.activeThisWeek, "Signed in this week"),
+        tile("📇", t.contacts, "Contacts saved"),
+        tile("🔗", t.links, "Links saved"),
+        tile("🏷️", t.akas, "Aka short links", `${t.akaClicks} clicks`, "p-aka"),
+        tile("🔳", t.qr, "QR codes hosted"),
+        tile("✍️", t.drafts, "LinkedIn drafts"),
+        tile("📰", t.blogPublished, "Blog posts live", t.blogDrafts ? `${t.blogDrafts} drafts` : ""),
+        tile("🛠️", t.requests, "Microtool requests", t.requestsNew ? `${t.requestsNew} new` : "", "p-req"),
+      ].join("");
+      document.getElementById("tPending").textContent = t.pending ? `(${t.pending})` : "";
+      document.getElementById("tReq").textContent = t.requestsNew ? `(${t.requestsNew})` : "";
+      per.sort((a, b) => String(b.lastLoginAt || "").localeCompare(String(a.lastLoginAt || "")));
+      document.getElementById("activity").innerHTML = per.map((u) => `<tr>
+        <td><b>${esc(u.name)}</b><br><small style="color:var(--muted)">${esc(u.email)}</small></td>
+        <td class="hide-sm">${fmtDate(u.lastLoginAt)}</td><td class="num">${u.tools}</td><td class="num">${u.contacts}</td><td class="num">${u.links}</td>
+        <td class="num">${u.akas}</td><td class="num">${u.akaClicks}</td><td class="num">${u.qr}</td><td class="num">${u.drafts}</td></tr>`).join("");
+    } catch (e) { document.getElementById("dash").innerHTML = `<p class="status error">${esc(e.message)}</p>`; }
+  }
+  document.getElementById("dash").addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (g) document.querySelector(`.tab[data-panel="${g.dataset.go}"]`).click(); });
+
+  // ---- all aka short links ----
+  let akas = [];
+  function renderAka() {
+    const q = document.getElementById("akaQ").value.trim().toLowerCase();
+    const list = akas.filter((k) => !q || [k.slug, k.url, k.owner.name, k.owner.email].join(" ").toLowerCase().includes(q));
+    document.getElementById("akaRows").innerHTML = list.length ? list.map((k) => `<tr>
+      <td><a href="/aka/${esc(k.slug)}" target="_blank" rel="noopener"><b>/aka/${esc(k.slug)}</b></a></td>
+      <td class="url"><a href="${esc(k.url)}" target="_blank" rel="noopener" title="${esc(k.url)}">${esc(k.url.replace(/^https?:\/\//, ""))}</a></td>
+      <td class="hide-sm">${esc(k.owner.name)}<br><small style="color:var(--muted)">${esc(k.owner.email)}</small></td>
+      <td class="num">${k.clicks || 0}</td><td class="hide-sm">${fmtDate(k.createdAt)}</td>
+      <td class="actions"><button class="btn small danger" data-aka-del="${esc(k.slug)}">Remove</button></td></tr>`).join("")
+      : `<tr><td colspan="6"><p class="empty" style="margin:0">${akas.length ? "No match." : "No short links yet."}</p></td></tr>`;
+  }
+  async function loadAka() {
+    try {
+      const r = await VJ.api("/api/admin/aka");
+      akas = r.akas;
+      document.getElementById("akaStore").textContent = r.store === "mysql" ? "Stored in the MySQL table aka_links." : "Stored in data/shortlinks.json (MySQL isn't configured here).";
+      renderAka();
+    } catch (e) { document.getElementById("akaRows").innerHTML = `<tr><td colspan="6" class="status error">${esc(e.message)}</td></tr>`; }
+  }
+  document.getElementById("akaQ").addEventListener("input", renderAka);
+  document.getElementById("akaRows").addEventListener("click", async (e) => {
+    const s = e.target.dataset.akaDel; if (!s) return;
+    if (!confirm(`Remove vjlabs.xyz/aka/${s}? The short link stops working; the owner keeps the saved link.`)) return;
+    try { await VJ.api("/api/admin/aka/" + encodeURIComponent(s), { method: "DELETE" }); loadAka(); loadDash(); } catch (err) { alert(err.message); }
+  });
+  document.getElementById("akaCsv").addEventListener("click", () => {
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [["aka", "url", "owner", "email", "clicks", "created"].join(","), ...akas.map((k) => [location.origin + "/aka/" + k.slug, k.url, k.owner.name, k.owner.email, k.clicks || 0, k.createdAt || ""].map(cell).join(","))].join("\r\n");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })), download: "aka-links.csv" });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  loadDash(); loadAka();
 </script>
 </body>
 </html>

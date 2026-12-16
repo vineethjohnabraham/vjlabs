@@ -59,11 +59,23 @@
       </div>
     </a>`;
 
+  // Superadmin: write / manage posts
+  VJ.me().then((u) => {
+    if (!u || u.role !== "superadmin") return;
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:-8px 0 26px";
+    bar.innerHTML = `<a class="btn" href="/microtools/admin/blog/?kind=technical" id="writeBtn">✍️ Write a post</a><a class="btn ghost" href="/microtools/admin/blog/">Manage posts</a>`;
+    document.querySelector("[data-tabs]").after(bar);
+    // the Write button follows the open tab
+    const sync = () => { const t = document.querySelector("[data-tabs] .tab[aria-selected=true]"); if (t) bar.querySelector("#writeBtn").href = "/microtools/admin/blog/?kind=" + t.dataset.panel; };
+    document.querySelector("[data-tabs]").addEventListener("click", () => setTimeout(sync)); sync();
+  });
+
   for (const kind of ["technical", "nontechnical"]) {
     const el = document.getElementById(kind);
     VJ.api("/api/blogs/" + kind).then((d) => {
       const head = d.local
-        ? `<div class="blog-head"><span class="note">${d.posts.length} posts</span></div>`
+        ? `<div class="blog-head"><span class="note">${d.posts.length} post${d.posts.length === 1 ? "" : "s"}</span>${d.more ? `<a class="btn ghost small" href="${VJ.esc(d.more)}" target="_blank" rel="noopener">Older posts on Blogger ↗</a>` : ""}</div>`
         : `<div class="blog-head">
         <span class="note">${d.live ? "Latest posts from " + LABEL[kind] : d.posts.length ? "Selected posts" : ""}</span>
         <a class="btn ghost small" href="${VJ.esc(d.home)}" target="_blank" rel="noopener">Open ${LABEL[kind]} ↗</a></div>`;

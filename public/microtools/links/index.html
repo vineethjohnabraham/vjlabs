@@ -16,6 +16,12 @@
   <script src="/js/tool-gate.js"></script>
   <style>
     .quick { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; margin: 24px 0 8px; padding: 18px; border-radius: var(--radius); }
+    .quick .akarow { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .akabox { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 13px; background: var(--white); overflow: hidden; flex: 1; min-width: 240px; }
+    .akabox span { padding: 0 4px 0 14px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .akabox input { border: 0; box-shadow: none !important; padding-left: 2px; margin: 0; }
+    .akastate { font-size: .85rem; font-weight: 600; min-width: 150px; }
+    .akastate.ok { color: var(--ok); } .akastate.bad { color: var(--danger); }
     .quick input[type=url], .quick input[type=text] { margin: 0; }
     .quick label.chk { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .quick label.chk input { width: auto; }
@@ -56,6 +62,10 @@
     <input id="q-url" type="url" placeholder="Paste a link — e.g. https://example.com/a/very/long/page" aria-label="Link to save" required>
     <label class="chk"><input type="checkbox" id="q-short" checked> Make a short link</label>
     <button class="btn" type="submit" id="q-save">Save</button>
+    <div class="akarow" id="q-akarow">
+      <div class="akabox"><span id="q-base">vjlabs.xyz/aka/</span><input id="q-slug" maxlength="40" placeholder="your-name (optional — leave empty for a random one)" aria-label="Aka name" autocomplete="off" spellcheck="false"></div>
+      <span class="akastate" id="q-akastate" aria-live="polite"></span>
+    </div>
   </form>
   <p class="status" id="q-status"></p>
 
@@ -77,7 +87,8 @@
     <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
     <div class="field">
       <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="f-short" style="width:auto"> Short link</label>
-      <div class="slugrow" id="slugrow"><span id="slugBase"></span><input id="f-slug" maxlength="40" placeholder="auto"></div>
+      <div class="slugrow" id="slugrow"><span id="slugBase"></span><input id="f-slug" maxlength="40" placeholder="auto" autocomplete="off" spellcheck="false"></div>
+      <span class="akastate" id="f-akastate" aria-live="polite"></span>
     </div>
     <p class="status" id="formStatus"></p>
     <div class="dlg-actions">
@@ -95,6 +106,28 @@
   const toLogin = () => (location.href = "/login.html?next=" + encodeURIComponent(location.pathname));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
   const setStatus = (el, msg, kind = "") => { el.className = "status " + kind; el.textContent = msg; };
+
+  // ---- live aka name check ----
+  const akaCache = new Map();
+  function akaWatch(input, out, linkId) {
+    let t = null, seq = 0;
+    const run = async () => {
+      const v = input.value.trim().toLowerCase();
+      input.value = input.value.replace(/\s+/g, "-");
+      if (!v) { out.textContent = ""; out.className = "akastate"; return; }
+      const key = v + "|" + (linkId() || "");
+      const my = ++seq;
+      out.textContent = "Checking…"; out.className = "akastate";
+      let r = akaCache.get(key);
+      if (!r) { try { r = await VJ.api("/api/links/check?slug=" + encodeURIComponent(v) + "&linkId=" + encodeURIComponent(linkId() || "")); akaCache.set(key, r); } catch (e) { r = { available: false, reason: e.message }; } }
+      if (my !== seq) return;
+      out.textContent = (r.available ? "✓ " : "✗ ") + r.reason.replace(/^Available ✓$/, "Available");
+      out.className = "akastate " + (r.available ? "ok" : "bad");
+    };
+    input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 300); });
+    return { run, ok: () => !input.value.trim() || out.classList.contains("ok") };
+  }
+  let qAka, fAka;
 
   async function copy(text, btn) {
     try { await navigator.clipboard.writeText(text); }
@@ -143,9 +176,10 @@
     if (!url) return setStatus($("q-status"), "Paste a link first.", "error");
     $("q-save").disabled = true;
     try {
-      const { link } = await VJ.api("/api/links", { method: "POST", body: { url, short: $("q-short").checked } });
+      const slug = $("q-slug").value.trim().toLowerCase();
+      const { link } = await VJ.api("/api/links", { method: "POST", body: { url, short: $("q-short").checked, slug: $("q-short").checked ? slug : "" } });
       links.unshift(link);
-      $("q-url").value = "";
+      $("q-url").value = ""; $("q-slug").value = ""; $("q-akastate").textContent = ""; akaCache.clear();
       render();
       if (link.slug) { await copy(BASE + link.slug); setStatus($("q-status"), `Saved. Short link ${BASE + link.slug} copied to your clipboard.`, "success"); }
       else setStatus($("q-status"), "Saved.", "success");
@@ -160,11 +194,15 @@
     $("f-url").value = l.url; $("f-title").value = l.title; $("f-tags").value = l.tags.join(", "); $("f-notes").value = l.notes || "";
     $("f-short").checked = !!l.slug; $("f-slug").value = l.slug || "";
     $("slugBase").textContent = BASE.replace(/^https?:\/\//, "");
-    $("slugrow").hidden = !l.slug;
+    $("slugrow").hidden = !l.slug; $("f-akastate").hidden = !l.slug; $("f-akastate").textContent = "";
     setStatus($("formStatus"), "");
     $("dlg").showModal();
   }
-  $("f-short").addEventListener("change", () => { $("slugrow").hidden = !$("f-short").checked; });
+  $("f-short").addEventListener("change", () => { $("slugrow").hidden = !$("f-short").checked; $("f-akastate").hidden = !$("f-short").checked; });
+  $("q-short").addEventListener("change", () => { $("q-akarow").hidden = !$("q-short").checked; });
+  $("q-base").textContent = BASE.replace(/^https?:\/\//, "");
+  qAka = akaWatch($("q-slug"), $("q-akastate"), () => "");
+  fAka = akaWatch($("f-slug"), $("f-akastate"), () => editing);
   $("cancel").addEventListener("click", () => $("dlg").close());
   $("form").addEventListener("submit", async (e) => {
     e.preventDefault();

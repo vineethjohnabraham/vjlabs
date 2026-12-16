@@ -33,6 +33,16 @@
     dialog { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; width: min(640px, 94vw); }
     dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(3px); }
     dialog form { padding: 28px; }
+    .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--text); font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .linkish:hover { color: var(--link); }
+    #callDlg { width: min(380px, 92vw); }
+    #callDlg .opts { display: grid; gap: 10px; padding: 0 22px 22px; }
+    #callDlg .opts a { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--white); color: var(--text); font-weight: 700; text-decoration: none; }
+    #callDlg .opts a:hover { border-color: var(--accent); background: var(--soft); }
+    #callDlg .opts a small { display: block; font-weight: 400; color: var(--muted); }
+    #callDlg .opts .ic { font-size: 1.5rem; }
+    #callDlg h3 { padding: 22px 22px 4px; margin: 0; font-size: 1.15rem; }
+    #callDlg p.num { padding: 0 22px 14px; margin: 0; color: var(--muted); }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
     @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
     .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
@@ -53,6 +63,16 @@
   <p class="status" id="count"></p>
   <div id="list"><div class="spinner"></div></div>
 </main>
+
+<dialog id="callDlg" aria-labelledby="callWho">
+  <h3 id="callWho">Call</h3>
+  <p class="num" id="callNum"></p>
+  <div class="opts">
+    <a id="callTel" href="#"><span class="ic">📞</span><span>Phone call<small>Uses your phone's dialler</small></span></a>
+    <a id="callWa" href="#" target="_blank" rel="noopener"><span class="ic">💬</span><span>WhatsApp call<small>Opens their WhatsApp chat — tap 📞 to call</small></span></a>
+    <button class="btn ghost" type="button" id="callClose">Cancel</button>
+  </div>
+</dialog>
 
 <dialog id="dlg">
   <form id="form" method="dialog" novalidate>
@@ -95,14 +115,14 @@
         <div><h3>${esc(c.name)}</h3>${c.company ? `<span class="co">${esc(c.company)}</span>` : ""}</div></div>
       <div class="lines">
         ${c.email ? `<div>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ""}
-        ${c.phone ? `<div>📞 <a href="tel:${esc(tel)}">${esc(c.phone)}</a></div>` : ""}
+        ${c.phone ? `<div>📞 <button type="button" class="linkish" data-call="${esc(tel)}" data-who="${esc(c.name)}">${esc(c.phone)}</button></div>` : ""}
         ${li ? `<div>🔗 <a href="${esc(li)}" target="_blank" rel="noopener">LinkedIn profile</a></div>` : ""}
         ${c.family ? `<div>👪 <b>${esc(c.family)}</b></div>` : ""}
       </div>
       ${c.notes ? `<div class="notes">${esc(c.notes)}</div>` : ""}
       <div class="c-actions">
         <button class="btn small ghost" data-edit="${c.id}">Edit</button>
-        ${tel ? `<a class="btn small ghost" href="https://wa.me/${esc(tel.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        ${tel ? `<a class="btn small ghost" href="https://wa.me/${esc(tel.startsWith("+") || tel.replace(/\D/g, "").length > 10 ? tel.replace(/\D/g, "") : "91" + tel.replace(/\D/g, "").replace(/^0+/, ""))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
         ${c.email ? `<a class="btn small ghost" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(c.email)}" target="_blank" rel="noopener">Teams</a>` : ""}
         <button class="btn small danger" data-del="${c.id}">Delete</button>
       </div>
@@ -154,7 +174,23 @@
     } finally { $("save").disabled = false; }
   });
 
+  // Tap a number: choose a regular call or WhatsApp
+  const digits = (t) => t.replace(/\D/g, "");
+  $("callClose").addEventListener("click", () => $("callDlg").close());
+  $("callDlg").addEventListener("click", (e) => { if (e.target === $("callDlg") || e.target.closest(".opts a")) setTimeout(() => $("callDlg").close(), 50); });
   $("list").addEventListener("click", async (e) => {
+    const callBtn = e.target.closest("[data-call]");
+    if (callBtn) {
+      const tel = callBtn.dataset.call;
+      $("callWho").textContent = "Call " + callBtn.dataset.who;
+      $("callNum").textContent = callBtn.textContent;
+      $("callTel").href = "tel:" + tel;
+      // Numbers without a country code are assumed to be Indian (+91) for WhatsApp
+      const d = digits(tel);
+      $("callWa").href = "https://wa.me/" + (tel.startsWith("+") || d.length > 10 ? d : "91" + d.replace(/^0+/, ""));
+      $("callDlg").showModal();
+      return;
+    }
     const { edit, del } = e.target.dataset;
     if (edit) openForm(contacts.find((c) => c.id === edit));
     if (del) {

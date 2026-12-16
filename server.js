@@ -7,6 +7,7 @@ const path = require("path");
 const users = require("./lib/users");
 const mailer = require("./lib/mailer");
 const blog = require("./lib/blog");
+const aka = require("./lib/aka");
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
@@ -128,7 +129,7 @@ app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : 1);
 const smallJson = express.json({ limit: "200kb" });
 // QR uploads carry an image, so that one route has its own larger limit
-app.use((req, res, next) => (req.path === "/api/qr" && req.method === "POST" ? next() : smallJson(req, res, next)));
+app.use((req, res, next) => ((req.path === "/api/qr" && req.method === "POST") || req.path.startsWith("/api/admin/blog") ? next() : smallJson(req, res, next)));
 
 async function requireApi(req, res, next) {
   try {
@@ -495,6 +496,90 @@ app.delete("/api/admin/tool-requests/:id", requireApi, requireSuperadmin, (req, 
   writeJson(REQUESTS_FILE, list.filter((x) => x.id !== req.params.id));
   res.json({ ok: true });
 });
+// ---- admin dashboard: numbers from every app ----
+app.get("/api/admin/stats", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const [list, akas] = await Promise.all([users.all(), aka.all()]);
+  const akaBy = {};
+  for (const k of akas) { const b = (akaBy[k.uid] ||= { akas: 0, clicks: 0 }); b.akas++; b.clicks += k.clicks || 0; }
+  const per = list.map((u) => {
+    const links = readJson(linksFile(u.id), []);
+    return {
+      id: u.id, name: u.name, email: u.email || u.username || "", role: u.role, status: u.status,
+      emailVerified: u.emailVerified, createdAt: u.createdAt, lastLoginAt: u.lastLoginAt || null,
+      tools: isSuperadmin(u) || u.tools === null ? "all" : (u.tools || []).length,
+      contacts: readJson(contactsFile(u.id), []).length,
+      links: links.length,
+      akas: (akaBy[u.id] || {}).akas || 0,
+      akaClicks: (akaBy[u.id] || {}).clicks || 0,
+      qr: readJson(qrIndexFile(u.id), []).length,
+      drafts: readJson(draftsFile(u.id), []).length,
+    };
+  });
+  const sum = (k) => per.reduce((n, u) => n + (u[k] || 0), 0);
+  const posts = blog.all();
+  const since = Date.now() - 7 * 864e5;
+  res.json({
+    totals: {
+      users: per.length,
+      pending: per.filter((u) => u.status === "pending").length,
+      waitingVerification: per.filter((u) => u.status === "pending" && !u.emailVerified).length,
+      newThisWeek: per.filter((u) => new Date(u.createdAt).getTime() > since).length,
+      activeThisWeek: per.filter((u) => u.lastLoginAt && new Date(u.lastLoginAt).getTime() > since).length,
+      contacts: sum("contacts"), links: sum("links"), akas: akas.length, akaClicks: akas.reduce((n, k) => n + (k.clicks || 0), 0),
+      qr: sum("qr"), drafts: sum("drafts"),
+      blogPublished: posts.filter((p) => p.status === "published").length,
+      blogDrafts: posts.filter((p) => p.status === "draft").length,
+      requests: readJson(REQUESTS_FILE, []).length,
+      requestsNew: readJson(REQUESTS_FILE, []).filter((r) => r.status === "new").length,
+    },
+    users: per,
+  });
+}));
+// Every aka name, with its owner
+app.get("/api/admin/aka", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const owners = Object.fromEntries((await users.all()).map((u) => [u.id, { name: u.name, email: u.email || u.username || "" }]));
+  res.json({ store: aka.kind, akas: (await aka.all()).map((k) => ({ ...k, owner: owners[k.uid] || { name: "(deleted user)", email: "" } })) });
+}));
+app.delete("/api/admin/aka/:slug", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const rec = await aka.get(String(req.params.slug).toLowerCase());
+  if (!rec) return res.status(404).json({ error: "Not found." });
+  await aka.remove(rec.slug);
+  const list = readJson(linksFile(rec.uid), []);
+  const l = list.find((x) => x.id === rec.linkId);
+  if (l) { l.slug = ""; writeJson(linksFile(rec.uid), list); }
+  res.json({ ok: true });
+}));
+
+// ---- blog editor (superadmin) ----
+const bigJson = express.json({ limit: "12mb" });
+app.get("/api/admin/blog", requireApi, requireSuperadmin, (req, res) => {
+  res.json({ posts: blog.all().sort((a, b) => String(b.updatedAt || b.date).localeCompare(String(a.updatedAt || a.date))) });
+});
+app.get("/api/admin/blog/:slug", requireApi, requireSuperadmin, (req, res) => {
+  const p = blog.get(req.params.slug, { drafts: true });
+  if (!p) return res.status(404).json({ error: "Post not found." });
+  res.json({ post: p });
+});
+const blogSave = (req, res, slug) => {
+  try { res.json({ post: blog.save(req.body || {}, { slug }) }); }
+  catch (e) { if (e.status) return res.status(e.status).json({ error: e.message }); throw e; }
+};
+app.post("/api/admin/blog", bigJson, requireApi, requireSuperadmin, (req, res) => blogSave(req, res));
+app.put("/api/admin/blog/:slug", bigJson, requireApi, requireSuperadmin, (req, res) => blogSave(req, res, String(req.params.slug)));
+app.delete("/api/admin/blog/:slug", requireApi, requireSuperadmin, (req, res) => {
+  if (!blog.remove(req.params.slug)) return res.status(404).json({ error: "Only posts written or edited here can be deleted. Imported posts can be hidden instead." });
+  res.json({ ok: true });
+});
+app.post("/api/admin/blog/media", bigJson, requireApi, requireSuperadmin, (req, res) => {
+  const m = /^data:image\/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(req.body.image || ""));
+  if (!m) return res.status(400).json({ error: "Upload a PNG, JPG, GIF or WebP image." });
+  const buf = Buffer.from(m[2], "base64");
+  if (buf.length > 8 * 1024 * 1024) return res.status(400).json({ error: "Images must be under 8 MB." });
+  const sig = buf.slice(0, 12).toString("hex");
+  const ok = { png: sig.startsWith("89504e47"), jpeg: sig.startsWith("ffd8ff"), gif: sig.startsWith("47494638"), webp: sig.startsWith("52494646") && sig.slice(16, 24) === "57454250" }[m[1]];
+  if (!ok) return res.status(400).json({ error: "That file isn't a valid image." });
+  res.json({ url: blog.saveMedia(buf, m[1] === "jpeg" ? "jpg" : m[1]) });
+});
 app.get("/api/admin/tools", requireApi, requireSuperadmin, (req, res) => res.json({ tools: grantableTools() }));
 app.put("/api/admin/users/:id/status", requireApi, requireSuperadmin, wrap(async (req, res) => {
   const status = { approved: "approved", rejected: "rejected" }[req.body.status];
@@ -511,7 +596,7 @@ app.delete("/api/admin/users/:id", requireApi, requireSuperadmin, wrap(async (re
   fs.rmSync(contactsFile(req.params.id), { force: true });
   fs.rmSync(linksFile(req.params.id), { force: true });
   fs.rmSync(draftsFile(req.params.id), { force: true });
-  dropUserSlugs(req.params.id);
+  await dropUserSlugs(req.params.id);
   dropUserQr(req.params.id);
   res.json({ ok: true });
 }));
@@ -585,37 +670,52 @@ function cleanLink(body) {
     notes: String(body.notes || "").trim().slice(0, 1000),
   };
 }
-function newSlug(index) {
+// Words that can't be used as aka names
+const RESERVED_SLUGS = new Set(["admin", "api", "aka", "login", "logout", "signup", "microtools", "blog", "blogs", "qr", "vjlabs", "help", "about"]);
+function checkSlugFormat(slug) {
+  if (!SLUG_RE.test(slug)) return "Use 3–40 letters, numbers, - or _ (starting with a letter or number).";
+  if (RESERVED_SLUGS.has(slug)) return "That name is reserved — try another.";
+  return "";
+}
+async function newSlug() {
   for (;;) {
     const s = crypto.randomBytes(4).toString("base64url").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6);
-    if (s.length === 6 && !index[s]) return s;
+    if (s.length === 6 && !(await aka.taken(s))) return s;
   }
 }
-// Returns { slug } or { error }. Pass slug "" to remove a short link.
-function setSlug(uid, linkId, wanted, current) {
-  const index = readJson(SLUGS_FILE, {});
-  if (current && index[current] && index[current].uid === uid) delete index[current];
+// Give link a short name. wanted: true = random, "" = remove, otherwise the requested name.
+// Returns { slug } or { error }.
+async function setSlug(uid, link, wanted, current) {
   let slug = "";
-  if (wanted === true) slug = newSlug(index);
+  if (wanted === true) slug = await newSlug();
   else if (wanted) {
     slug = String(wanted).trim().toLowerCase();
-    if (!SLUG_RE.test(slug)) return { error: "Custom short name: 3–40 letters, numbers, - or _." };
-    if (index[slug]) return { error: "That short name is already taken." };
+    const bad = checkSlugFormat(slug);
+    if (bad) return { error: bad };
+    if (slug !== current && (await aka.taken(slug))) return { error: `vjlabs.xyz/aka/${slug} is already taken — try another name.` };
   }
-  if (slug) index[slug] = { uid, id: linkId };
-  writeJson(SLUGS_FILE, index);
+  if (slug && slug !== current) {
+    if (!(await aka.set({ slug, uid, linkId: link.id, url: link.url }))) return { error: `vjlabs.xyz/aka/${slug} was just taken — try another name.` };
+  }
+  if (current && current !== slug) await aka.remove(current, uid);
   return { slug };
 }
-function dropUserSlugs(uid) {
-  const index = readJson(SLUGS_FILE, {});
-  for (const k of Object.keys(index)) if (index[k].uid === uid) delete index[k];
-  writeJson(SLUGS_FILE, index);
-}
+const dropUserSlugs = (uid) => aka.removeUser(uid).catch((e) => console.error("aka removeUser:", e.message));
 
 app.get("/api/links", requireApi, requireTool("links"), (req, res) => {
   res.json({ links: readJson(linksFile(req.user.id), []) });
 });
-app.post("/api/links", requireApi, requireTool("links"), (req, res) => {
+// Live check while typing an aka name
+app.get("/api/links/check", requireApi, requireTool("links"), wrap(async (req, res) => {
+  const slug = String(req.query.slug || "").trim().toLowerCase();
+  const bad = checkSlugFormat(slug);
+  if (bad) return res.json({ slug, available: false, reason: bad });
+  const mine = readJson(linksFile(req.user.id), []).find((l) => l.slug === slug);
+  if (mine && mine.id === req.query.linkId) return res.json({ slug, available: true, reason: "This is the link's current name." });
+  const taken = await aka.taken(slug);
+  res.json({ slug, available: !taken, reason: taken ? (mine ? "You already use this name on another link." : "Already taken — try another name.") : "Available ✓" });
+}));
+app.post("/api/links", requireApi, requireTool("links"), wrap(async (req, res) => {
   const l = cleanLink(req.body);
   if (!l.url) return res.status(400).json({ error: "Enter a valid http(s) link." });
   const list = readJson(linksFile(req.user.id), []);
@@ -623,15 +723,15 @@ app.post("/api/links", requireApi, requireTool("links"), (req, res) => {
   const now = new Date().toISOString();
   const link = { id: crypto.randomUUID(), ...l, slug: "", clicks: 0, createdAt: now, updatedAt: now };
   if (req.body.short) {
-    const r = setSlug(req.user.id, link.id, req.body.slug ? req.body.slug : true, "");
+    const r = await setSlug(req.user.id, link, req.body.slug ? req.body.slug : true, "");
     if (r.error) return res.status(400).json({ error: r.error });
     link.slug = r.slug;
   }
   list.unshift(link);
   writeJson(linksFile(req.user.id), list);
   res.json({ link });
-});
-app.put("/api/links/:id", requireApi, requireTool("links"), (req, res) => {
+}));
+app.put("/api/links/:id", requireApi, requireTool("links"), wrap(async (req, res) => {
   const l = cleanLink(req.body);
   if (!l.url) return res.status(400).json({ error: "Enter a valid http(s) link." });
   const list = readJson(linksFile(req.user.id), []);
@@ -641,37 +741,40 @@ app.put("/api/links/:id", requireApi, requireTool("links"), (req, res) => {
   if ("short" in req.body) {
     const wanted = !req.body.short ? "" : (req.body.slug ? String(req.body.slug).trim().toLowerCase() : (cur.slug || true));
     if (wanted !== cur.slug) {
-      const r = setSlug(req.user.id, cur.id, wanted, cur.slug);
+      const r = await setSlug(req.user.id, { ...cur, url: l.url }, wanted, cur.slug);
       if (r.error) return res.status(400).json({ error: r.error });
       cur.slug = r.slug;
       if (!r.slug) cur.clicks = 0;
     }
   }
+  if (cur.slug && l.url !== cur.url) await aka.updateUrl(cur.slug, l.url);
   list[i] = { ...cur, ...l, updatedAt: new Date().toISOString() };
   writeJson(linksFile(req.user.id), list);
   res.json({ link: list[i] });
-});
-app.delete("/api/links/:id", requireApi, requireTool("links"), (req, res) => {
+}));
+app.delete("/api/links/:id", requireApi, requireTool("links"), wrap(async (req, res) => {
   const list = readJson(linksFile(req.user.id), []);
   const link = list.find((x) => x.id === req.params.id);
   if (!link) return res.status(404).json({ error: "Link not found." });
-  if (link.slug) setSlug(req.user.id, link.id, "", link.slug);
+  if (link.slug) await aka.remove(link.slug, req.user.id);
   writeJson(linksFile(req.user.id), list.filter((x) => x !== link));
   res.json({ ok: true });
-});
-// Public short-link redirect
-// Short links live at /aka/<name>; /s/<name> still works for links shared earlier
-app.get(["/aka/:slug", "/s/:slug"], (req, res) => {
+}));
+// Public short-link redirect: /aka/<name> (and /s/<name> for links shared earlier)
+app.get(["/aka/:slug", "/s/:slug"], wrap(async (req, res) => {
   const slug = String(req.params.slug).toLowerCase();
-  const hit = readJson(SLUGS_FILE, {})[slug];
-  const list = hit ? readJson(linksFile(hit.uid), []) : [];
-  const link = list.find((x) => x.id === hit?.id && x.slug === slug);
-  if (!link || !cleanUrl(link.url)) return res.status(404).sendFile(path.join(ROOT, "public", "404.html"));
-  link.clicks = (link.clicks || 0) + 1;
-  link.lastClickAt = new Date().toISOString();
-  writeJson(linksFile(hit.uid), list);
-  res.redirect(302, link.url);
-});
+  const rec = await aka.get(slug);
+  const url = rec && cleanUrl(rec.url);
+  if (!url) return res.status(404).sendFile(path.join(ROOT, "public", "404.html"));
+  aka.hit(slug).catch(() => {});
+  // keep the owner's click count in their Links list too
+  try {
+    const list = readJson(linksFile(rec.uid), []);
+    const l = list.find((x) => x.id === rec.linkId && x.slug === slug);
+    if (l) { l.clicks = (l.clicks || 0) + 1; l.lastClickAt = new Date().toISOString(); writeJson(linksFile(rec.uid), list); }
+  } catch {}
+  res.redirect(302, url);
+}));
 
 // ---- hosted QR codes: index per user + PNG files served publicly at /qr/<id>.png ----
 const QR_DIR = path.join(DATA_DIR, "qr");
@@ -776,14 +879,22 @@ function parseFeed(xml) {
 }
 
 // Technical posts are copied from Medium into content/blog/ and read here, on vjlabs.xyz
-const localPosts = () => blog.list().map((p) => ({
+const KIND_LABEL = { technical: "Technical", nontechnical: "Non-Technical" };
+const localPosts = (kind) => blog.list({ kind }).map((p) => ({
   title: p.title, link: "/blog/" + p.slug, date: p.date, excerpt: p.excerpt, image: p.cover, tags: p.tags, minutes: p.minutes,
 }));
 app.get("/blog", (req, res) => res.redirect("/blogs.html"));
-app.get("/blog/:slug", (req, res, next) => {
-  const p = blog.get(req.params.slug);
+app.get("/blog/media/:file", (req, res, next) => {
+  const file = blog.mediaPath(String(req.params.file));
+  if (!file || !fs.existsSync(file)) return next();
+  res.set("Cache-Control", "public, max-age=31536000, immutable").sendFile(file);
+});
+app.get("/blog/:slug", wrap(async (req, res, next) => {
+  const viewer = await currentUser(req).catch(() => null);
+  const admin = isSuperadmin(viewer);
+  const p = blog.get(req.params.slug, { drafts: admin });   // the superadmin can preview drafts
   if (!p) return next();
-  const all = blog.list();
+  const all = blog.list({ kind: p.kind });
   const i = all.findIndex((x) => x.slug === p.slug);
   const newer = all[i - 1], older = all[i + 1];
   const e = mailer.esc;
@@ -820,18 +931,21 @@ app.get("/blog/:slug", (req, res, next) => {
   @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
 </style></head><body><main class="wrap"><article class="article">
   <a class="back-link" href="/blogs.html">← All blogs</a>
-  <div><span class="eyebrow">Technical</span></div>
+  ${p.status !== "published" ? `<div class="preview-banner" style="display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--y-light);border:2px solid var(--y);border-radius:16px;padding:12px 16px;margin-bottom:18px"><b>📝 ${p.status === "hidden" ? "Hidden" : "Draft"}: only you can see this page.</b><a class="btn small" href="/microtools/admin/blog/?edit=${e(p.slug)}">Edit</a></div>` : admin ? `<p style="text-align:right;margin:-10px 0 0"><a class="btn small ghost" href="/microtools/admin/blog/?edit=${e(p.slug)}">✏️ Edit post</a></p>` : ""}
+  <div><span class="eyebrow">${KIND_LABEL[p.kind] || "Blog"}</span></div>
   <h1>${e(p.title)}</h1>
   <div class="meta"><span>VJ · ${e(date)}</span><span>·</span><span>${p.minutes} min read</span>${(p.tags || []).map((t) => `<span class="pill">#${e(t)}</span>`).join("")}</div>
   <div class="prose">${p.html}</div>
   <nav class="more">${newer ? `<a class="card" href="/blog/${e(newer.slug)}"><small>← Newer</small><b>${e(newer.title)}</b></a>` : "<span></span>"}
     ${older ? `<a class="card" href="/blog/${e(older.slug)}" style="text-align:right"><small>Older →</small><b>${e(older.title)}</b></a>` : ""}</nav>
 </article></main></body></html>`);
-});
+}));
 
 app.get("/api/blogs/:kind", async (req, res) => {
-  if (req.params.kind === "technical" && blog.list().length) {
-    return res.json({ home: "/blogs.html", live: true, local: true, posts: localPosts() });
+  // Posts on vjlabs (copied from Medium or written here). Non-technical also links to the old Blogger blog.
+  if (blog.KINDS.includes(req.params.kind) && blog.list({ kind: req.params.kind }).length) {
+    const more = req.params.kind === "nontechnical" ? (config("blogs.json").nontechnical || {}).home : "";
+    return res.json({ home: "/blogs.html", live: true, local: true, more: more || "", posts: localPosts(req.params.kind) });
   }
   const blogs = config("blogs.json");
   const src = blogs[req.params.kind];
@@ -851,6 +965,9 @@ app.get("/api/blogs/:kind", async (req, res) => {
 });
 
 // ---- static site ----
+// Books and Idea2PoC now live inside the About VJ page
+app.get(["/books", "/books.html"], (req, res) => res.redirect(301, "/about.html#books"));
+app.get(["/idea2poc", "/idea2poc.html"], (req, res) => res.redirect(301, "/about.html#idea2poc"));
 // Setup status (no secrets): open /api/health to see if the database and email are configured
 const SETTINGS = ["NODE_ENV", "APP_URL", "DB_NAME", "DB_USER", "DB_PASSWORD", "SMTP_HOST", "SMTP_PASS", "SUPERADMIN_EMAIL"]; // SMTP_USER defaults to hello@vjlabs.xyz
 app.get("/api/health", (req, res) => res.json({
@@ -894,6 +1011,7 @@ async function ensureSuperadmin() {
 }
 function connectDb() {
   users.init()
+    .then(() => aka.init())
     .then(ensureSuperadmin)
     .then(() => { dbStatus = "ok"; console.log(`Accounts: ${users.kind} ready`); })
     .catch((e) => {

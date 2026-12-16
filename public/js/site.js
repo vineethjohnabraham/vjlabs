@@ -2,8 +2,7 @@
 (function () {
   const NAV = [
     { href: "/", label: "Home" },
-    { href: "/books.html", label: "Books" },
-    { href: "/idea2poc.html", label: "Idea2PoC" },
+    { href: "/about.html", label: "About VJ" },
     { href: "/games.html", label: "Games" },
     { href: "/blogs.html", label: "Blogs" },
     { href: "/microtools/", label: "Microtools" },
@@ -34,6 +33,7 @@
   function isActive(href) {
     const p = location.pathname;
     if (href === "/") return p === "/" || p === "/index.html";
+    if (href === "/microtools/" && p.startsWith("/microtools/admin")) return false;
     return p.startsWith(href.replace(/\.html$/, ""));
   }
 
@@ -60,6 +60,12 @@
     const slot = header.querySelector(".nav-auth");
     me().then((user) => {
       if (user) {
+        if (user.role === "superadmin") {
+          const a = document.createElement("a");
+          a.href = "/microtools/admin/"; a.textContent = "Admin";
+          if (location.pathname.startsWith("/microtools/admin")) a.className = "active";
+          slot.before(a);
+        }
         slot.innerHTML = `<button class="btn ghost small" title="Signed in as ${esc(user.email)}">Sign out</button>`;
         slot.querySelector("button").addEventListener("click", logout);
       } else {
@@ -79,9 +85,9 @@
             <p style="color:var(--muted);max-width:34ch;margin:14px 0 0">Innovation leader, author and builder. Ideas, books, games and handy little tools — all in one place.</p>
           </div>
           <div><h4>Explore</h4><ul>
-            <li><a href="/">About VJ</a></li><li><a href="/books.html">Books</a></li><li><a href="/blogs.html">Blogs</a></li></ul></div>
+            <li><a href="/about.html">About VJ</a></li><li><a href="/about.html#books">Books</a></li><li><a href="/blogs.html">Blogs</a></li></ul></div>
           <div><h4>Build</h4><ul>
-            <li><a href="/idea2poc.html">Idea2PoC</a></li><li><a href="/microtools/">Microtools</a></li><li><a href="/games.html">Games</a></li></ul></div>
+            <li><a href="/about.html#idea2poc">Idea2PoC</a></li><li><a href="/microtools/">Microtools</a></li><li><a href="/games.html">Games</a></li></ul></div>
           <div><h4>Account</h4><ul>
             <li><a href="/login.html">Sign in</a></li><li><a href="/login.html#signup">Create account</a></li><li><a href="/#faq">FAQs</a></li></ul></div>
         </div>
@@ -121,6 +127,16 @@
       const fromHash = location.hash && group.querySelector(`.tab[data-panel="${location.hash.slice(1)}"]`);
       if (fromHash) fromHash.click();
     });
+    // A link to a nested panel (e.g. #nontechnical inside Books) also opens the tabs around it
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    let panel = target && target.parentElement && target.parentElement.closest(".tab-panel");
+    const hash = location.hash;
+    while (panel) {
+      const tab = document.querySelector(`.tab[data-panel="${panel.id}"]`);
+      if (tab && tab.getAttribute("aria-selected") !== "true") tab.click();
+      panel = panel.parentElement && panel.parentElement.closest(".tab-panel");
+    }
+    if (hash && location.hash !== hash) history.replaceState(null, "", hash);
   }
 
   window.VJ = { api, me, esc, logout, logoFallback, tabs };

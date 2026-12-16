@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Blog editor — VJ Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .ed { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; margin-top: 24px; align-items: start; }
+    @media (max-width: 960px) { .ed { grid-template-columns: 1fr; } }
+    .plist { position: sticky; top: 92px; max-height: calc(100vh - 120px); overflow: auto; padding: 16px; }
+    .plist .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .plist .filters button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 10px; font: 600 .78rem var(--font); cursor: pointer; color: var(--text); }
+    .plist .filters button.on { background: var(--accent); border-color: var(--accent); }
+    .pitem { display: block; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; padding: 10px 4px; cursor: pointer; font: 600 .9rem var(--font); color: var(--text); }
+    .pitem:hover, .pitem.on { background: var(--soft); }
+    .pitem small { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+    .st { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); margin-right: 4px; }
+    .st.published { background: var(--accent); border-color: var(--accent); }
+    .st.hidden { opacity: .6; }
+    .row2 { display: grid; grid-template-columns: 1fr 200px; gap: 0 14px; }
+    @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; gap: 4px; flex-wrap: wrap; padding: 8px; border: 1.5px solid var(--line); border-bottom: 0; border-radius: 13px 13px 0 0; background: var(--peach); position: sticky; top: 72px; z-index: 2; }
+    .toolbar button { border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 6px 10px; font: 700 .84rem var(--font); cursor: pointer; color: var(--text); min-width: 34px; }
+    .toolbar button:hover { border-color: var(--accent); }
+    .editor { min-height: 420px; border: 1.5px solid var(--line); border-radius: 0 0 13px 13px; padding: 18px 20px; background: #fff; font-size: 1.05rem; line-height: 1.75; outline: none; }
+    .editor:focus { border-color: var(--accent); }
+    .editor:empty::before { content: "Start writing… Use the toolbar for headings, lists, quotes, code and images."; color: var(--muted); }
+    .editor img { max-width: 100%; border-radius: 12px; }
+    .editor blockquote { border-left: 4px solid var(--y); background: var(--peach); margin: 1em 0; padding: 10px 16px; border-radius: 0 12px 12px 0; }
+    .editor pre { background: var(--ink); color: #fff; padding: 12px 14px; border-radius: 12px; overflow-x: auto; }
+    .cover { display: flex; gap: 12px; align-items: center; }
+    .cover img { width: 120px; height: 68px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; position: sticky; bottom: 0; background: var(--peach); padding: 12px 0; }
+    .meta-line { font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:32px 0 60px">
+  <a class="back-link" href="/blogs.html">← Blogs</a>
+  <div><span class="eyebrow">Superadmin</span></div>
+  <h1 style="font-size:2rem">✍️ <span class="hl">Blog editor</span></h1>
+  <p class="lead">Write and publish posts for the Technical and Non-Technical blogs. Drafts are only visible to you.</p>
+
+  <div class="ed">
+    <aside class="card plist">
+      <button class="btn small" type="button" id="new" style="width:100%;margin-bottom:12px">+ New post</button>
+      <div class="filters" id="filters">
+        <button data-f="all" class="on">All</button><button data-f="technical">Technical</button><button data-f="nontechnical">Non-Technical</button><button data-f="draft">Drafts</button>
+      </div>
+      <div id="list"><div class="spinner"></div></div>
+    </aside>
+
+    <section class="card">
+      <p class="meta-line" id="meta">New post</p>
+      <div class="row2">
+        <div class="field"><label for="title">Title</label><input id="title" maxlength="200" placeholder="A clear, interesting title"></div>
+        <div class="field"><label for="kind">Blog</label><select id="kind"><option value="technical">Technical</option><option value="nontechnical">Non-Technical</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="tags">Tags <small>(comma separated)</small></label><input id="tags" maxlength="200" placeholder="ai, innovation"></div>
+        <div class="field"><label>Cover image</label>
+          <div class="cover"><img id="coverImg" alt="" hidden><label class="btn small ghost" for="coverFile" style="margin:0;width:auto">Upload</label>
+          <button class="btn small ghost" type="button" id="coverClear" hidden>Remove</button></div>
+          <input type="file" id="coverFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden></div>
+      </div>
+      <div class="field" style="margin-bottom:0"><label>Post</label></div>
+      <div class="toolbar" id="tb" role="toolbar" aria-label="Formatting">
+        <button type="button" data-cmd="formatBlock" data-arg="H2" title="Heading">H2</button>
+        <button type="button" data-cmd="formatBlock" data-arg="H3" title="Sub-heading">H3</button>
+        <button type="button" data-cmd="formatBlock" data-arg="P" title="Normal text">¶</button>
+        <button type="button" data-cmd="bold" title="Bold"><b>B</b></button>
+        <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
+        <button type="button" data-cmd="underline" title="Underline"><u>U</u></button>
+        <button type="button" data-cmd="insertUnorderedList" title="Bullets">• List</button>
+        <button type="button" data-cmd="insertOrderedList" title="Numbered">1. List</button>
+        <button type="button" data-cmd="formatBlock" data-arg="BLOCKQUOTE" title="Quote">❝ Quote</button>
+        <button type="button" data-cmd="formatBlock" data-arg="PRE" title="Code block">&lt;/&gt;</button>
+        <button type="button" id="link" title="Link">🔗 Link</button>
+        <button type="button" id="img" title="Insert image">🖼️ Image</button>
+        <button type="button" data-cmd="insertHorizontalRule" title="Divider">―</button>
+        <button type="button" data-cmd="removeFormat" title="Clear formatting">⌫ Clear</button>
+      </div>
+      <div class="editor prose" id="editor" contenteditable="true"></div>
+      <input type="file" id="imgFile" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+      <div class="field" style="margin-top:14px"><label for="excerpt">Summary <small>(optional, shown on the Blogs page; otherwise the first lines are used)</small></label><textarea id="excerpt" rows="2" maxlength="300"></textarea></div>
+      <div class="actions">
+        <button class="btn" type="button" id="publish">Publish</button>
+        <button class="btn ghost" type="button" id="draft">Save draft</button>
+        <a class="btn ghost" id="view" target="_blank" rel="noopener" hidden>View ↗</a>
+        <button class="btn ghost" type="button" id="unpublish" hidden>Unpublish</button>
+        <button class="btn danger" type="button" id="del" hidden>Delete</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = VJ.esc;
+  let posts = [], cur = null, filter = "all", cover = "", dirty = false;
+  const say = (m, k = "") => { $("status").className = "status " + k; $("status").textContent = m; };
+  const LABEL = { technical: "Technical", nontechnical: "Non-Technical" };
+  const fmt = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+  function renderList() {
+    const list = posts.filter((p) => filter === "all" || (filter === "draft" ? p.status !== "published" : p.kind === filter));
+    $("list").innerHTML = list.length ? list.map((p) => `<button class="pitem ${cur && cur.slug === p.slug ? "on" : ""}" data-slug="${esc(p.slug)}">${esc(p.title)}
+      <small><span class="st ${esc(p.status)}">${esc(p.status)}</span>${LABEL[p.kind] || ""} · ${fmt(p.date)}${p.source === "medium" ? " · from Medium" : ""}</small></button>`).join("")
+      : '<p class="status">No posts here yet.</p>';
+  }
+  async function load() { posts = (await VJ.api("/api/admin/blog")).posts; renderList(); }
+
+  function setCover(url) { cover = url || ""; $("coverImg").src = cover; $("coverImg").hidden = !cover; $("coverClear").hidden = !cover; }
+  function fill(p) {
+    cur = p;
+    $("title").value = p ? p.title : ""; $("kind").value = p ? p.kind : (new URLSearchParams(location.search).get("kind") || "technical");
+    $("tags").value = p ? (p.tags || []).join(", ") : ""; $("excerpt").value = p && p.source === "site" ? p.excerpt || "" : "";
+    $("editor").innerHTML = p ? p.html : ""; setCover(p ? p.cover : "");
+    const pub = p && p.status === "published";
+    $("publish").textContent = pub ? "Update" : "Publish";
+    $("unpublish").hidden = !pub;
+    $("view").hidden = !p; if (p) $("view").href = "/blog/" + p.slug;
+    $("del").hidden = !p; $("del").textContent = p && p.source === "medium" ? "Hide" : "Delete";
+    $("meta").textContent = p ? `${p.status === "published" ? "Published" : p.status === "hidden" ? "Hidden" : "Draft"} · /blog/${p.slug}${p.source === "medium" ? " · copied from Medium (edits are saved on vjlabs)" : ""}` : "New post";
+    dirty = false; say(""); renderList();
+  }
+  async function open(slug) {
+    if (dirty && !confirm("Discard unsaved changes?")) return;
+    try { fill((await VJ.api("/api/admin/blog/" + encodeURIComponent(slug))).post); history.replaceState(null, "", "?edit=" + encodeURIComponent(slug)); }
+    catch (e) { say(e.message, "error"); }
+  }
+  $("list").addEventListener("click", (e) => { const b = e.target.closest("[data-slug]"); if (b) open(b.dataset.slug); });
+  $("filters").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("on", x === b)); renderList(); });
+  $("new").addEventListener("click", () => { if (dirty && !confirm("Discard unsaved changes?")) return; fill(null); history.replaceState(null, "", location.pathname); $("title").focus(); });
+  ["title", "kind", "tags", "excerpt"].forEach((id) => $(id).addEventListener("input", () => (dirty = true)));
+  $("editor").addEventListener("input", () => (dirty = true));
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---- formatting ----
+  $("tb").addEventListener("mousedown", (e) => { if (e.target.closest("button")) e.preventDefault(); }); // keep selection
+  $("tb").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cmd]"); if (!b) return;
+    $("editor").focus(); document.execCommand(b.dataset.cmd, false, b.dataset.arg || null); dirty = true;
+  });
+  $("link").addEventListener("click", () => {
+    const url = prompt("Link address (https://…)"); if (!url) return;
+    $("editor").focus(); document.execCommand("createLink", false, /^(https?:|mailto:|\/)/i.test(url) ? url : "https://" + url); dirty = true;
+  });
+
+  // ---- images ----
+  const toDataUrl = (file) => new Promise((r, j) => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = j; f.readAsDataURL(file); });
+  async function upload(file) {
+    if (!file) return null;
+    if (file.size > 8 * 1024 * 1024) { say("Images must be under 8 MB.", "error"); return null; }
+    say("Uploading image…");
+    const { url } = await VJ.api("/api/admin/blog/media", { method: "POST", body: { image: await toDataUrl(file) } });
+    say("");
+    return url;
+  }
+  let range = null;
+  $("img").addEventListener("click", () => { const s = getSelection(); range = s.rangeCount && $("editor").contains(s.anchorNode) ? s.getRangeAt(0) : null; $("imgFile").click(); });
+  $("imgFile").addEventListener("change", async () => {
+    try {
+      const url = await upload($("imgFile").files[0]); $("imgFile").value = "";
+      if (!url) return;
+      $("editor").focus();
+      if (range) { const s = getSelection(); s.removeAllRanges(); s.addRange(range); }
+      document.execCommand("insertHTML", false, `<figure><img src="${esc(url)}" alt=""></figure><p></p>`);
+      if (!cover) setCover(url);
+      dirty = true;
+    } catch (e) { say(e.message, "error"); }
+  });
+  $("coverFile").addEventListener("change", async () => { try { const url = await upload($("coverFile").files[0]); $("coverFile").value = ""; if (url) { setCover(url); dirty = true; } } catch (e) { say(e.message, "error"); } });
+  $("coverClear").addEventListener("click", () => { setCover(""); dirty = true; });
+
+  // ---- save ----
+  async function save(status) {
+    const body = { title: $("title").value, kind: $("kind").value, tags: $("tags").value, excerpt: $("excerpt").value, cover, html: $("editor").innerHTML, status };
+    if (!body.title.trim()) { say("Give the post a title.", "error"); $("title").focus(); return; }
+    document.querySelectorAll(".actions button").forEach((b) => (b.disabled = true));
+    try {
+      const { post } = cur ? await VJ.api("/api/admin/blog/" + encodeURIComponent(cur.slug), { method: "PUT", body }) : await VJ.api("/api/admin/blog", { method: "POST", body });
+      await load();
+      fill((await VJ.api("/api/admin/blog/" + encodeURIComponent(post.slug))).post);
+      history.replaceState(null, "", "?edit=" + encodeURIComponent(post.slug));
+      say(status === "published" ? `Published ✓ — live at /blog/${post.slug}` : status === "hidden" ? "Hidden from the blog." : "Draft saved.", "success");
+    } catch (e) { say(e.message, "error"); }
+    finally { document.querySelectorAll(".actions button").forEach((b) => (b.disabled = false)); }
+  }
+  $("publish").addEventListener("click", () => save("published"));
+  $("draft").addEventListener("click", () => save("draft"));
+  $("unpublish").addEventListener("click", () => save("draft"));
+  $("del").addEventListener("click", async () => {
+    if (!cur) return;
+    if (cur.source === "medium") { if (confirm("Hide this post from the blog? You can publish it again later.")) save("hidden"); return; }
+    if (!confirm(`Delete “${cur.title}”? This can't be undone.`)) return;
+    try { await VJ.api("/api/admin/blog/" + encodeURIComponent(cur.slug), { method: "DELETE" }); dirty = false; fill(null); await load(); say("Deleted.", "success"); }
+    catch (e) { say(e.message, "error"); }
+  });
+
+  load().then(() => { const s = new URLSearchParams(location.search).get("edit"); if (s) open(s); else fill(null); }).catch((e) => say(e.message, "error"));
+</script>
+</body>
+</html>
