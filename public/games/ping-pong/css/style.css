@@ -1,0 +1,542 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 20;
+}
+
+/* Start Screen */
+#startScreen {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+
+#startScreen h1 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Game Mode Selection */
+.game-mode-selection {
+    margin-bottom: 2rem;
+}
+
+.game-mode-selection h3 {
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+.mode-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    padding: 12px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.mode-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mode-btn.active {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    border-color: #4ecdc4;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+/* Difficulty Selection */
+.difficulty-section {
+    margin-bottom: 2rem;
+}
+
+.difficulty-section h3 {
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.difficulty-btn {
+    padding: 10px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.difficulty-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.difficulty-btn.active {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    border-color: #ff6b6b;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.difficulty-info {
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Hide Player 2 input in computer mode */
+#player2Input.hidden {
+    display: none !important;
+}
+
+.input-section {
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 400px;
+}
+
+.player-input {
+    margin-bottom: 1rem;
+}
+
+.player-input label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.player-input input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+.player-input input:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.controls-info {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+.controls-info h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.control-methods {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+}
+
+.desktop-controls, .mobile-controls {
+    flex: 1;
+    text-align: center;
+}
+
+.desktop-controls h4, .mobile-controls h4 {
+    margin-bottom: 0.5rem;
+    color: #ffd700;
+}
+
+/* Game Screen */
+#gameScreen {
+    z-index: 5;
+}
+
+#gameHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 15;
+}
+
+.score-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.player-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.player-score span:first-child {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.player-score span:last-child {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+/* Hide score numbers when display is set to none */
+.player-score span:last-child[style*="display: none"] {
+    display: none !important;
+}
+
+.vs {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+/* Canvas */
+#gameCanvas {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    background: #000;
+    border-top: 2px solid #fff;
+}
+
+/* Touch Controls */
+.touch-controls {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    z-index: 12;
+    pointer-events: none;
+}
+
+.touch-controls.hidden {
+    display: none;
+}
+
+.touch-area {
+    flex: 1;
+    position: relative;
+    pointer-events: all;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    margin: 10px 5px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.touch-area:active {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.touch-area.left {
+    margin-right: 2px;
+}
+
+.touch-area.right {
+    margin-left: 2px;
+}
+
+.touch-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.7;
+}
+
+.touch-arrow {
+    font-size: 2rem;
+    color: #ffd700;
+    animation: pulse 2s infinite;
+}
+
+.player-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Single Player Touch Controls */
+.touch-controls.single-player-mode .touch-area.left {
+    margin-right: 0;
+    flex: 1;
+}
+
+.touch-controls.single-player-mode .touch-area.right {
+    display: none !important;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Buttons */
+.game-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin: 0.5rem;
+    min-height: 44px; /* Minimum touch target size for mobile */
+    min-width: 44px;
+    -webkit-tap-highlight-color: transparent; /* Remove blue highlight on mobile */
+    touch-action: manipulation; /* Improve touch responsiveness */
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.game-btn:active, .game-btn:focus {
+    transform: translateY(0);
+    outline: none;
+}
+
+.game-btn.small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* Pause and Game Over Screens */
+.pause-content, .game-over-content {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.pause-content h2, .game-over-content h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+
+#winnerDisplay {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #ffd700;
+}
+
+#finalScore {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #ccc;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #startScreen h1 {
+        font-size: 2.5rem;
+    }
+    
+    .control-methods {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .score-section {
+        gap: 1rem;
+    }
+    
+    .player-score {
+        min-width: 80px;
+    }
+    
+    .player-score span:first-child {
+        font-size: 0.8rem;
+    }
+    
+    .player-score span:last-child {
+        font-size: 1.5rem;
+    }
+    
+    .vs {
+        font-size: 1.2rem;
+    }
+    
+    #gameHeader {
+        height: 70px;
+        padding: 0 10px;
+    }
+    
+    #gameCanvas {
+        top: 70px;
+    }
+    
+    .touch-controls {
+        top: 70px;
+    }
+    
+    .touch-area {
+        margin: 5px 2px;
+    }
+    
+    .pause-content, .game-over-content {
+        padding: 1.5rem;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #startScreen h1 {
+        font-size: 2rem;
+    }
+    
+    .controls-info {
+        padding: 1rem;
+    }
+    
+    .game-btn {
+        padding: 14px 24px; /* Larger padding for easier touch */
+        font-size: 1.1rem;
+        margin: 0.75rem; /* More spacing between buttons */
+        min-height: 48px; /* Larger minimum touch target */
+        min-width: 120px; /* Minimum width for better touch */
+    }
+    
+    .touch-arrow {
+        font-size: 1.5rem;
+    }
+    
+    .player-name {
+        font-size: 1rem;
+    }
+}
+
+/* Landscape orientation for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    #startScreen h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .input-section {
+        margin-bottom: 1rem;
+    }
+    
+    .controls-info {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .controls-info h3 {
+        margin-bottom: 0.5rem;
+    }
+    
+    .control-methods {
+        flex-direction: row;
+    }
+    
+    #gameHeader {
+        height: 60px;
+    }
+    
+    #gameCanvas {
+        top: 60px;
+    }
+    
+    .touch-controls {
+        top: 60px;
+    }
+}

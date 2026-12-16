@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Prompt Builder — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <script src="/js/tool-gate.js"></script>
+  <style>
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 24px 0 16px; }
+    .bar h1 { font-size: 1.8rem; margin: 0; }
+    .frame { width: 100%; height: calc(100vh - 220px); min-height: 560px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding-bottom:40px">
+  <div class="bar">
+    <div>
+      <a class="back-link" href="/microtools/">← All Microtools</a>
+      <h1>✨ Prompt <span class="hl">Builder</span></h1>
+    </div>
+    <a class="btn ghost small" id="newtab" target="_blank" rel="noopener">Open in new tab ↗</a>
+  </div>
+  <iframe class="frame" id="frame" title="Prompt Builder" src="app/index.html"></iframe>
+</main>
+<script>
+  const frame = document.getElementById("frame");
+  document.getElementById("newtab").href = "app/index.html";
+  // Preview mode: you can fill the form and watch the live preview, but Generate / Copy / Download stay locked
+  function lockFrame(nudge) {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body || doc.body.dataset.vjGate) return;
+    doc.body.dataset.vjGate = "1";
+    const st = doc.createElement("style");
+    st.textContent = '[data-locked]{opacity:.45!important;cursor:not-allowed!important}';
+    doc.head.appendChild(st);
+    const SEL = 'button[type="submit"], .btn-copy, .btn-download, .btn-edit, #newPrompt';
+    const mark = () => doc.querySelectorAll(SEL).forEach((b) => { b.setAttribute("data-locked", ""); b.title = "Sign in to use this"; });
+    mark(); new MutationObserver(mark).observe(doc.body, { childList: true, subtree: true });
+    doc.addEventListener("click", (e) => { if (e.target.closest("[data-locked]")) { e.preventDefault(); e.stopImmediatePropagation(); nudge(); } }, true);
+    doc.addEventListener("submit", (e) => { e.preventDefault(); e.stopImmediatePropagation(); nudge(); }, true);
+  }
+  VJ.gate.then(({ preview }) => {
+    if (!preview) return;
+    const nudge = () => { const b = document.querySelector(".preview-banner"); if (b) { b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); b.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+    const go = () => lockFrame(nudge);
+    frame.addEventListener("load", go);
+    if (frame.contentDocument && frame.contentDocument.readyState === "complete") go();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Blogs — VJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .posts { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .post { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .post .img { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--y-light), var(--peach)); overflow: hidden; display: grid; place-items: center; }
+    .post .img img { width: 100%; height: 100%; object-fit: cover; }
+    .post .img .q { font-family: var(--display); font-size: 4rem; color: var(--y-deep); opacity: .6; }
+    .post .body { padding: 18px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .post time { font-size: .8rem; color: var(--accent); font-weight: 600; letter-spacing: .05em; }
+    .post h3 { font-size: 1.1rem; margin: 6px 0 8px; }
+    .post p { font-size: .9rem; }
+    .blog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .blog-head .note { color: var(--muted); font-size: .88rem; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Writing</span>
+      <h1>Blogs</h1>
+      <p class="lead">Technical deep-dives on AI, devices and the web — plus personal explorations.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:72px">
+    <div class="tabs" data-tabs role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="technical">Technical</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="nontechnical">Non-Technical</button>
+    </div>
+    <div id="technical" class="tab-panel" role="tabpanel"><div class="spinner"></div></div>
+    <div id="nontechnical" class="tab-panel" role="tabpanel" hidden><div class="spinner"></div></div>
+  </section>
+</main>
+<script>
+  const LABEL = { technical: "Medium", nontechnical: "Blogger" };
+  const fmt = (d) => d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const ext = (u) => /^https?:/i.test(u);
+  const post = (p) => `
+    <a class="card post" href="${VJ.esc(p.link)}" ${ext(p.link) ? 'target="_blank" rel="noopener"' : ""}>
+      <div class="img">${p.image ? `<img src="${VJ.esc(p.image)}" alt="" loading="lazy">` : `<span class="q">“</span>`}</div>
+      <div class="body">
+        <time>${fmt(p.date)}${p.minutes ? ` · ${p.minutes} min read` : ""}</time>
+        <h3>${VJ.esc(p.title)}</h3>
+        <p>${VJ.esc(p.excerpt)}</p>
+      </div>
+    </a>`;
+
+  for (const kind of ["technical", "nontechnical"]) {
+    const el = document.getElementById(kind);
+    VJ.api("/api/blogs/" + kind).then((d) => {
+      const head = d.local
+        ? `<div class="blog-head"><span class="note">${d.posts.length} posts</span></div>`
+        : `<div class="blog-head">
+        <span class="note">${d.live ? "Latest posts from " + LABEL[kind] : d.posts.length ? "Selected posts" : ""}</span>
+        <a class="btn ghost small" href="${VJ.esc(d.home)}" target="_blank" rel="noopener">Open ${LABEL[kind]} ↗</a></div>`;
+      el.innerHTML = head + (d.posts.length
+        ? `<div class="grid posts">${d.posts.map(post).join("")}</div>`
+        : `<div class="empty">Read my latest posts directly on ${LABEL[kind]}.<br><br><a class="btn" href="${VJ.esc(d.home)}" target="_blank" rel="noopener">Visit the blog ↗</a></div>`);
+      el.querySelectorAll(".post .img img").forEach((i) => i.addEventListener("error", () => { i.outerHTML = '<span class="q">“</span>'; }));
+    }).catch(() => { el.innerHTML = `<p class="empty">Couldn't load posts right now.</p>`; });
+  }
+</script>
+</body>
+</html>

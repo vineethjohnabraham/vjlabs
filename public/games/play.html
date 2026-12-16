@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Play — VJ Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 28px 0 18px; }
+    .bar h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0; }
+    .bar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stage { border-radius: 28px; padding: 14px; box-shadow: var(--shadow); }
+    .stage iframe {
+      display: block; width: 100%; height: calc(100vh - 250px); min-height: 520px;
+      border: 0; border-radius: 18px; background: var(--ink);
+    }
+    .stage:fullscreen { padding: 0; border-radius: 0; }
+    .stage:fullscreen iframe { height: 100vh; border-radius: 0; }
+    .more { padding: 44px 0 72px; }
+    .more h2 { font-size: 1.5rem; }
+    .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 200px); gap: 16px; overflow-x: auto; padding-bottom: 10px; }
+    .strip a { padding: 0; overflow: hidden; }
+    .strip img { aspect-ratio: 4/3; width: 100%; object-fit: cover; }
+    .strip span { display: block; padding: 10px 14px; font-weight: 700; }
+    .strip a.on { outline: 3px solid var(--ink); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar">
+    <div>
+      <a class="back-link" href="/games.html">← All games</a>
+      <h1>🎮 <span class="hl" id="title">Game</span></h1>
+    </div>
+    <div class="actions">
+      <button class="btn ghost small" id="restart" type="button">↻ Restart</button>
+      <button class="btn small" id="full" type="button">⛶ Full screen</button>
+    </div>
+  </div>
+  <div class="stage dark" id="stage"><iframe id="frame" title="Game" allow="fullscreen; autoplay; gamepad"></iframe></div>
+
+  <section class="more">
+    <h2>More games</h2>
+    <div class="strip" id="strip"></div>
+  </section>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get("g");
+  VJ.api("/api/site").then(({ games }) => {
+    const game = games.find((g) => g.id === id) || games[0];
+    document.title = game.name + " — VJ Games";
+    document.getElementById("title").textContent = game.name;
+    const frame = document.getElementById("frame");
+    frame.title = game.name;
+    frame.src = game.src; // local, same-origin copy from config/site.json
+    frame.addEventListener("load", () => frame.focus());
+
+    document.getElementById("restart").onclick = () => { frame.src = game.src; };
+    document.getElementById("full").onclick = () => {
+      const st = document.getElementById("stage");
+      document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen?.();
+    };
+
+    document.getElementById("strip").innerHTML = games.map((g) => `
+      <a class="card ${g.id === game.id ? "on" : ""}" href="/games/play.html?g=${encodeURIComponent(g.id)}">
+        <img src="${VJ.esc(g.image)}" alt="" loading="lazy"><span>${VJ.esc(g.name)}</span>
+      </a>`).join("");
+  });
+</script>
+</body>
+</html>

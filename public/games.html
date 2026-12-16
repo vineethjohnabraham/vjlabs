@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Games — VJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .games { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .game { padding: 0; overflow: hidden; }
+    .game .thumb { aspect-ratio: 4 / 3; background: var(--soft); overflow: hidden; }
+    .game .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+    .game:hover .thumb img { transform: scale(1.06); }
+    .game .meta { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+    .game h3 { margin: 0; font-size: 1.05rem; }
+    .game .play { background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .8rem; padding: 6px 12px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Arcade</span>
+      <h1>Games</h1>
+      <p class="lead">Quick games I've built for fun — tap one and play right in your browser.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding:40px 0 72px">
+    <div id="games"><div class="spinner"></div></div>
+  </section>
+</main>
+<script>
+  VJ.api("/api/site").then(({ games }) => {
+    const el = document.getElementById("games");
+    el.innerHTML = `<div class="grid games">${games.map((g) => {
+      const external = /^https?:/.test(g.url);
+      return `<a class="card game" href="${VJ.esc(g.url)}" ${external ? 'target="_blank" rel="noopener"' : ""}>
+        <div class="thumb"><img src="${VJ.esc(g.image)}" alt="${VJ.esc(g.name)} preview" loading="lazy" data-fallback="${VJ.esc(g.name)}"></div>
+        <div class="meta"><h3>${VJ.esc(g.name)}</h3><span class="play">Play ▶</span></div>
+      </a>`;
+    }).join("")}</div>`;
+    VJ.logoFallback(el);
+  });
+</script>
+</body>
+</html>

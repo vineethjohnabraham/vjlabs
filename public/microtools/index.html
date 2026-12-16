@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Microtools — VJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .tools { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .search { position: relative; max-width: 560px; margin: 0 auto 28px; }
+    .search input { padding-left: 46px; padding-right: 60px; height: 52px; border-radius: 999px; font-size: 1.02rem; margin: 0; }
+    .search .ic { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 1.1rem; pointer-events: none; }
+    .search kbd { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font: 600 .78rem var(--font); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; background: var(--white); }
+    .tool mark { background: var(--y-light); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .tool { display: flex; flex-direction: column; min-height: 200px; }
+    .tool .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 18px; }
+    .tool.locked { opacity: .85; }
+    .tool.locked .ico { filter: grayscale(.6); }
+    .request-band { margin-top: 40px; display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 28px 32px; border-radius: 26px; background: linear-gradient(135deg, var(--y-light), var(--peach)); border: 2px solid var(--y); }
+    .request-band h2 { font-size: 1.6rem; margin: 0 0 4px; }
+    .request-band p { margin: 0; color: var(--muted); max-width: 60ch; }
+    .tool .open { margin-top: auto; padding-top: 16px; color: var(--link); font-weight: 600; font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Microtools</span>
+      <h1 id="title">Small tools. <span class="hl">Big time-savers.</span></h1>
+      <p class="lead" id="sub">Open any tool to see what it does. Using it takes a free account — whatever you save stays private to you.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><span id="cta" style="display:contents"></span><a class="btn ghost" href="/microtools/build-a-tool/">🛠️ Request a Microtool</a></div>
+    </div>
+  </section>
+  <section class="wrap" style="padding:40px 0 72px">
+    <div class="search" role="search">
+      <span class="ic" aria-hidden="true">🔎</span>
+      <input id="q" type="search" placeholder="Search tools — e.g. QR, WhatsApp, links, prompt…" aria-label="Search Microtools" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <p class="status" id="count" style="text-align:center;margin:-16px 0 18px"></p>
+    <div id="tools"><div class="spinner"></div></div>
+    <div class="request-band">
+      <div><h2>🛠️ Don't see the tool you need?</h2><p>Tell VJ about a task you repeat every week. The best ideas become new Microtools. No account needed.</p></div>
+      <a class="btn" href="/microtools/build-a-tool/">Request a Microtool</a>
+    </div>
+  </section>
+</main>
+<script>
+  Promise.all([VJ.me().catch(() => null), VJ.api("/api/tools")]).then(([user, tools]) => {
+    const $ = (id) => document.getElementById(id);
+    if (user) {
+      $("title").innerHTML = `Hi <span class="hl">${VJ.esc(user.name.split(" ")[0])}</span> 👋`;
+      $("sub").textContent = "Pick a tool to get started. Everything you save is private to your account.";
+    } else {
+      $("cta").innerHTML = `<a class="btn" href="/login.html?next=/microtools/#signup">Create free account</a>
+        <a class="btn ghost" href="/login.html?next=/microtools/">Sign in</a>`;
+    }
+    const locked = new URLSearchParams(location.search).get("locked");
+    const lockedTool = tools.find((t) => t.id === locked);
+    if (user && lockedTool) $("sub").textContent = lockedTool.requested
+      ? `You've asked for ${lockedTool.name} — you'll be able to open it as soon as VJ grants access.`
+      : `You don't have access to ${lockedTool.name} yet — click “Request access” on it below and VJ will be notified.`;
+    // Tools you can use first, then the rest
+    // Tools you can use first, then locked ones; "Request a Microtool" always last
+    const rank = (t) => (t.public ? 2 : t.access ? 0 : 1);
+    tools.sort((a, b) => rank(a) - rank(b));
+    const card = (t) => {
+      const head = `<span class="ico">${VJ.esc(t.icon || "🧩")}</span><h3>${VJ.esc(t.name)}</h3><p>${VJ.esc(t.desc)}</p>`;
+      if (t.public) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Open →</span></a>`;
+      if (!user) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Explore →</span></a>`;
+      if (t.access) return `<a class="card tool" href="${VJ.esc(t.url)}">${head}<span class="open">Open tool →</span></a>`;
+      return `<div class="card tool locked">${head}<span class="open" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn small ghost" href="${VJ.esc(t.url)}">Preview</a>${t.requested
+        ? "<span>⏳ Requested — waiting for VJ</span>"
+        : `<button class="btn small ghost" data-request="${VJ.esc(t.id)}">🔒 Request access</button>`}</span></div>`;
+    };
+    // ---- search: name, description and a few extra keywords per tool ----
+    const KEYWORDS = {
+      "prompt-builder": "ai chatgpt claude gpt llm prompt write", contacts: "address book people phone family crm",
+      "ping-whatsapp": "whatsapp message chat number wa", "teams-tag": "microsoft teams chat ping email excel group",
+      links: "short link url bookmark aka shortener", "linkedin-post": "linkedin social post hashtag composer write",
+      "qr-code": "qr code barcode scan wifi vcard logo", "build-a-tool": "request idea suggest feedback contact form",
+    };
+    const norm = (s) => String(s || "").toLowerCase();
+    const hay = (t) => norm([t.name, t.desc, KEYWORDS[t.id]].join(" "));
+    const mark = (text, q) => {
+      const safe = VJ.esc(text);
+      if (!q) return safe;
+      const re = new RegExp("(" + q.split(/\s+/).filter(Boolean).map((w) => VJ.esc(w).replace(/[.*+?^${}()|[\]\\]/g, (c) => "\\" + c)).join("|") + ")", "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    };
+    function show() {
+      const q = norm($("q").value).trim();
+      const words = q.split(/\s+/).filter(Boolean);
+      const list = words.length ? tools.filter((t) => words.every((w) => hay(t).includes(w))) : tools;
+      $("count").textContent = words.length ? `${list.length} of ${tools.length} tools` : "";
+      if (!list.length) {
+        $("tools").innerHTML = `<div class="empty">No tool matches “${VJ.esc($("q").value)}”.<br><br><a class="btn" href="/microtools/build-a-tool/">🛠️ Request a Microtool</a></div>`;
+        return;
+      }
+      $("tools").innerHTML = `<div class="grid tools">${list.map((t) => card({ ...t, _q: words.join(" ") })).join("")}</div>`;
+      if (words.length) $("tools").querySelectorAll(".tool").forEach((el, i) => {
+        const t = list[i];
+        el.querySelector("h3").innerHTML = mark(t.name, words.join(" "));
+        el.querySelector("p").innerHTML = mark(t.desc, words.join(" "));
+      });
+    }
+    $("q").addEventListener("input", show);
+    $("q").addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { $("q").value = ""; show(); }
+      if (e.key === "Enter") { const first = $("tools").querySelector(".tool[href]"); if (first) location.href = first.getAttribute("href"); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== $("q") && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+    });
+    const initial = new URLSearchParams(location.search).get("q");
+    if (initial) $("q").value = initial;
+    show();
+    $("tools").addEventListener("click", async (e) => {
+      const id = e.target.dataset.request;
+      if (!id) return;
+      e.target.disabled = true;
+      try {
+        const r = await VJ.api("/api/access/request", { method: "POST", body: { tool: id } });
+        e.target.parentElement.textContent = "⏳ " + r.message;
+      } catch (err) { e.target.disabled = false; alert(err.message); }
+    });
+  }).catch(() => { document.getElementById("tools").innerHTML = "<p class=\"empty\">Could not load tools. Please refresh.</p>"; });
+</script>
+</body>
+</html>

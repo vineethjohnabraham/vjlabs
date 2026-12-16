@@ -1,0 +1,17 @@
+{
+  "technical": {
+    "home": "https://medium.com/@veejeah",
+    "feed": "https://medium.com/feed/@veejeah",
+    "fallback": [
+      { "title": "The New World of Reactions", "link": "https://medium.com/@veejeah/the-new-world-of-reactions-612abbdd3361", "date": "2025-01-31", "excerpt": "How emoji and GIF reactions became a quick, meaningful way to acknowledge each other.", "image": "" },
+      { "title": "Exploring Apple Vision Pro: Transforming Reality with Spatial Computing", "link": "https://medium.com/@veejeah/exploring-apple-vision-pro-transforming-reality-with-spatial-computing-3ec24f84b9ef", "date": "2024-02-06", "excerpt": "Spatial mapping, mixed reality use cases and the languages used to build for Vision Pro.", "image": "" },
+      { "title": "Evolution of Storage Technologies: From Punched Cards to Cloud Storage and Beyond", "link": "https://medium.com/@veejeah/evolution-of-storage-technologies-from-punched-cards-to-cloud-storage-and-beyond-b6149109dc32", "date": "2024-02-02", "excerpt": "From punched cards and magnetic drums to SSDs and the cloud.", "image": "" },
+      { "title": "Python Summarization — A Comparative Exploration", "link": "https://medium.com/@veejeah/python-summarization-a-comparative-exploration-62c030bd28e1", "date": "2024-01-06", "excerpt": "Extractive vs abstractive summarization with SUMY, BERT, BART and T5.", "image": "" }
+    ]
+  },
+  "nontechnical": {
+    "home": "https://exploration2k7.blogspot.com/",
+    "feed": "https://exploration2k7.blogspot.com/feeds/posts/default?alt=rss&max-results=12",
+    "fallback": []
+  }
+}

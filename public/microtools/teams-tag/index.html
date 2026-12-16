@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Teams Tag — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <script src="/js/tool-gate.js"></script>
+  <style>
+    .layout { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+    .drop { border: 2px dashed var(--line); border-radius: 14px; padding: 18px; text-align: center; color: var(--muted); cursor: pointer; margin: 12px 0; transition: border-color .2s, background .2s; }
+    .drop:hover, .drop.over { border-color: var(--accent); background: var(--soft); color: var(--text); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meta { color: var(--muted); font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+    th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+    td.email { word-break: break-all; }
+    tr.done td { opacity: .45; text-decoration: line-through; }
+    tr.done td:last-child { text-decoration: none; }
+    .row-btns { display: flex; gap: 6px; justify-content: flex-end; }
+    input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Microtool</span></div>
+  <h1 style="font-size:2rem">👥 Teams <span class="hl">Tag</span></h1>
+  <p class="lead" style="margin-bottom:28px">Paste one or many email IDs (or drop an Excel sheet with Name &amp; Email columns) and ping them in Microsoft Teams — individually or as a group chat.</p>
+
+  <div class="layout">
+    <section class="card">
+      <div class="field">
+        <label for="emails">Email IDs</label>
+        <textarea id="emails" rows="6" placeholder="alex@contoso.com, sam@contoso.com&#10;jamie@contoso.com"></textarea>
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <input id="msg" value="Hi">
+      </div>
+      <input id="file" type="file" accept=".xlsx,.xls,.csv" hidden data-preview-ok>
+      <div class="drop" id="drop" tabindex="0" role="button">📄 Drop Excel / CSV here or click to choose</div>
+      <div class="actions">
+        <button class="btn" id="load" data-preview-ok>Load emails</button>
+        <button class="btn ghost" id="clear" data-preview-ok>Clear</button>
+      </div>
+      <p class="status" id="status" role="status">Ready.</p>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <div><h3 style="margin:0">People</h3><span class="meta" id="meta">0 loaded</span></div>
+        <div class="actions">
+          <button class="btn small ghost" id="selAll" data-preview-ok>Select all</button>
+          <button class="btn small teams" id="group" disabled>Group chat with selected</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th style="width:36px"></th><th>Name</th><th>Email</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="4" class="meta" style="text-align:center;padding:36px">No emails loaded yet</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+  const state = { people: [], selected: new Set(), done: new Set() };
+
+  const status = (t, tone = "") => { $("status").textContent = t; $("status").className = "status " + tone; };
+  const teamsLink = (emails) =>
+    "https://teams.microsoft.com/l/chat/0/0?users=" + emails.map(encodeURIComponent).join(",") +
+    ($("msg").value.trim() ? "&message=" + encodeURIComponent($("msg").value.trim()) : "");
+  const open = (emails) => window.open(teamsLink(emails), "_blank", "noopener");
+
+  function merge(list) {
+    const map = new Map(state.people.map((p) => [p.email, p]));
+    list.forEach(({ name, email }) => {
+      email = email.toLowerCase();
+      if (!map.has(email)) map.set(email, { name: name || "", email });
+      else if (!map.get(email).name && name) map.get(email).name = name;
+    });
+    const before = state.people.length;
+    state.people = [...map.values()];
+    state.people.slice(before).forEach((p) => state.selected.add(p.email));
+    return state.people.length - before;
+  }
+
+  function render() {
+    const n = state.people.length;
+    $("meta").textContent = n ? `${n} loaded · ${state.done.size} done · ${state.selected.size} selected` : "0 loaded";
+    $("group").disabled = state.selected.size < 1;
+    $("group").textContent = state.selected.size > 1 ? `Group chat with ${state.selected.size}` : "Chat with selected";
+    if (!n) { $("rows").innerHTML = `<tr><td colspan="4" class="meta" style="text-align:center;padding:36px">No emails loaded yet</td></tr>`; return; }
+    $("rows").innerHTML = state.people.map((p, i) => `
+      <tr class="${state.done.has(p.email) ? "done" : ""}">
+        <td><input type="checkbox" data-i="${i}" ${state.selected.has(p.email) ? "checked" : ""} aria-label="Select ${VJ.esc(p.email)}"></td>
+        <td>${VJ.esc(p.name || "—")}</td>
+        <td class="email">${VJ.esc(p.email)}</td>
+        <td><div class="row-btns">
+          <button class="btn small teams" data-ping="${i}">Ping</button>
+          <button class="btn small ghost" data-done="${i}">${state.done.has(p.email) ? "Undo" : "Done"}</button>
+        </div></td>
+      </tr>`).join("");
+  }
+
+  $("rows").addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.dataset.ping) { const p = state.people[t.dataset.ping]; open([p.email]); status("Opened Teams for " + p.email, "success"); }
+    if (t.dataset.done) { const p = state.people[t.dataset.done]; state.done.has(p.email) ? state.done.delete(p.email) : state.done.add(p.email); render(); }
+    if (t.type === "checkbox") { const p = state.people[t.dataset.i]; t.checked ? state.selected.add(p.email) : state.selected.delete(p.email); render(); }
+  });
+
+  $("load").addEventListener("click", () => {
+    const found = ($("emails").value.match(EMAIL) || []).map((email) => ({ email }));
+    if (!found.length) return status("No valid email IDs found.", "error");
+    const added = merge(found); render();
+    status(`Loaded ${added} new email${added === 1 ? "" : "s"}.`, "success");
+  });
+  $("clear").addEventListener("click", () => {
+    state.people = []; state.selected.clear(); state.done.clear(); $("emails").value = ""; render(); status("Cleared.");
+  });
+  $("selAll").addEventListener("click", () => {
+    const all = state.selected.size === state.people.length;
+    state.selected = new Set(all ? [] : state.people.map((p) => p.email)); render();
+  });
+  $("group").addEventListener("click", () => {
+    const list = [...state.selected];
+    if (!list.length) return;
+    open(list);
+    status(list.length > 1 ? `Opened group chat with ${list.length} people.` : "Opened Teams for " + list[0], "success");
+  });
+
+  // ---- Excel / CSV ----
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+  async function loadFile(file) {
+    if (!file) return;
+    try {
+      if (/\.csv$/i.test(file.name)) {
+        const text = await file.text();
+        const added = merge((text.match(EMAIL) || []).map((email) => ({ email })));
+        render(); return status(`Loaded ${added} new from ${file.name}.`, "success");
+      }
+      if (typeof XLSX === "undefined") return status("Excel reader is still loading — try again in a moment.", "error");
+      const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+      const people = rows.map((r) => {
+        const keys = Object.keys(r);
+        const ek = keys.find((k) => ["email", "emailid", "mail", "emailaddress"].includes(norm(k)));
+        const nk = keys.find((k) => ["name", "fullname", "person", "employee"].includes(norm(k)));
+        const raw = ek ? r[ek] : Object.values(r).find((v) => /@[^\s@]+\.[a-z]{2,}/i.test(String(v)));
+        const email = (String(raw || "").match(EMAIL) || [])[0];
+        return email ? { email, name: nk ? String(r[nk]).trim() : "" } : null;
+      }).filter(Boolean);
+      if (!people.length) return status("No email column found in that sheet.", "error");
+      const added = merge(people); render();
+      status(`Loaded ${added} new from ${file.name}.`, "success");
+    } catch { status("Couldn't read that file.", "error"); }
+  }
+  const drop = $("drop");
+  drop.addEventListener("click", () => $("file").click());
+  drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
+  $("file").addEventListener("change", (e) => loadFile(e.target.files[0]));
+  ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove("over")));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Request a Microtool — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 28px; margin-top: 28px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+    .steps li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; }
+    .steps b.n { width: 36px; height: 36px; border-radius: 12px; background: var(--accent); display: grid; place-items: center; }
+    .ideas { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .ideas button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 5px 12px; font: 600 .82rem var(--font); cursor: pointer; color: var(--text); }
+    .ideas button:hover { border-color: var(--accent); background: var(--soft); }
+    .done { text-align: center; padding: 40px 20px; }
+    .done .big { font-size: 3rem; }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Microtool</span></div>
+  <h1 style="font-size:2rem">🛠️ <span class="hl">Request a Microtool</span></h1>
+  <p class="lead">Got a task you repeat every week that a small tool could do in seconds? Describe it here. VJ reads every idea, and the best ones become new Microtools. No account needed.</p>
+
+  <div class="layout">
+    <section class="card">
+      <form id="form" novalidate>
+        <div class="two">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+        </div>
+        <div class="field"><label for="title">Tool idea, in a few words *</label><input id="title" name="title" maxlength="140" placeholder="e.g. Meeting time-zone planner" required>
+          <div class="ideas" id="ideas" aria-label="Example ideas"></div></div>
+        <div class="field"><label for="details">What should it do? *</label><textarea id="details" name="details" rows="6" maxlength="4000" placeholder="What do you do today, what's annoying about it, and what would the perfect tool do instead?" required></textarea></div>
+        <div class="field"><label for="often">How often would you use it?</label>
+          <select id="often" name="often"><option value="daily">Every day</option><option value="weekly" selected>Every week</option><option value="monthly">Every month</option><option value="sometimes">Now and then</option></select></div>
+        <div class="field"><label for="extra">Anything else? <small>(links, examples, tools you've tried)</small></label><textarea id="extra" name="extra" rows="3" maxlength="1500"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit" id="send">Send my idea</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <div class="done" id="done" hidden>
+        <div class="big">🎉</div>
+        <h2 style="font-size:1.6rem">Idea received!</h2>
+        <p class="lead" id="doneMsg" style="margin:0 auto 20px"></p>
+        <button class="btn ghost" type="button" id="another">Send another idea</button>
+      </div>
+    </section>
+    <aside class="card">
+      <h3 style="font-size:1.15rem">How it works</h3>
+      <ol class="steps">
+        <li><b class="n">1</b><div><b>You describe the problem</b><p>The more real the example, the better.</p></div></li>
+        <li><b class="n">2</b><div><b>VJ reviews it</b><p>You'll get a confirmation email, and a reply if it's a fit.</p></div></li>
+        <li><b class="n">3</b><div><b>It becomes a Microtool</b><p>Built ideas appear on the Microtools page for everyone.</p></div></li>
+      </ol>
+    </aside>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const IDEAS = ["Meeting time-zone planner", "Expense splitter", "Daily stand-up notes", "Birthday reminders", "Invoice generator"];
+  $("ideas").innerHTML = IDEAS.map((i) => `<button type="button">${VJ.esc(i)}</button>`).join("");
+  $("ideas").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { $("title").value = e.target.textContent; $("details").focus(); } });
+  VJ.me().then((u) => { if (u) { $("name").value ||= u.name; if (u.email.includes("@")) $("email").value ||= u.email; } });
+  const say = (m, k = "") => { $("status").className = "status " + k; $("status").textContent = m; };
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("send").disabled = true; say("Sending…");
+    try {
+      const r = await VJ.api("/api/tool-requests", { method: "POST", body: Object.fromEntries(new FormData($("form"))) });
+      $("doneMsg").textContent = r.message;
+      $("form").hidden = true; $("done").hidden = false;
+    } catch (err) { say(err.message, "error"); }
+    finally { $("send").disabled = false; }
+  });
+  $("another").addEventListener("click", () => {
+    ["title", "details", "extra"].forEach((id) => ($(id).value = ""));
+    $("done").hidden = true; $("form").hidden = false; say(""); $("title").focus();
+  });
+</script>
+</body>
+</html>

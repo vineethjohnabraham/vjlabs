@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Links — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <script src="/js/tool-gate.js"></script>
+  <style>
+    .quick { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; margin: 24px 0 8px; padding: 18px; border-radius: var(--radius); }
+    .quick input[type=url], .quick input[type=text] { margin: 0; }
+    .quick label.chk { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .quick label.chk input { width: auto; }
+    @media (max-width: 680px) { .quick { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 10px; }
+    .toolbar input { flex: 1; min-width: 220px; margin: 0; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tagbtn { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 5px 12px; font: 600 .82rem var(--font); cursor: pointer; color: var(--text); }
+    .tagbtn.on { background: var(--accent); border-color: var(--accent); }
+    .links { display: grid; gap: 12px; }
+    .link { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; }
+    .fav { width: 44px; height: 44px; border-radius: 12px; background: var(--white); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+    .fav { font-weight: 800; font-size: 1.1rem; background: var(--accent); border-color: var(--accent); }
+    .link h3 { font-size: 1.02rem; margin: 0 0 2px; word-break: break-word; }
+    .link .url { color: var(--muted); font-size: .86rem; word-break: break-all; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: .84rem; }
+    .short { display: inline-flex; gap: 6px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px 3px 12px; font-weight: 700; }
+    .short button { border: 0; background: var(--accent); border-radius: 999px; padding: 3px 10px; font: 700 .78rem var(--font); cursor: pointer; }
+    .l-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 680px) { .link { grid-template-columns: 1fr; } .fav { display: none; } .l-actions { justify-content: flex-start; } }
+    dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 0; width: min(600px, 94vw); }
+    dialog::backdrop { background: rgba(29, 26, 23, .55); backdrop-filter: blur(3px); }
+    dialog form { padding: 28px; }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .slugrow { display: flex; align-items: center; gap: 6px; }
+    .slugrow span { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .slugrow input { margin: 0; }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Microtool</span></div>
+  <h1 style="font-size:2rem">🔗 <span class="hl">Links</span></h1>
+  <p class="lead">Save the links you keep coming back to, and turn any of them into a short link you can share. Only you can see your saved links; short links work for anyone you send them to.</p>
+
+  <form class="card quick" id="quick" novalidate>
+    <input id="q-url" type="url" placeholder="Paste a link — e.g. https://example.com/a/very/long/page" aria-label="Link to save" required>
+    <label class="chk"><input type="checkbox" id="q-short" checked> Make a short link</label>
+    <button class="btn" type="submit" id="q-save">Save</button>
+  </form>
+  <p class="status" id="q-status"></p>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search title, link, tags, notes…" aria-label="Search links">
+    <button class="btn ghost" id="export" type="button">Export CSV</button>
+  </div>
+  <div class="tags" id="tags"></div>
+  <p class="status" id="count"></p>
+  <div id="list"><div class="spinner"></div></div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" novalidate>
+    <h2 style="font-size:1.4rem">Edit link</h2>
+    <div class="field"><label for="f-url">Link *</label><input id="f-url" name="url" type="url" required maxlength="2000"></div>
+    <div class="field"><label for="f-title">Title</label><input id="f-title" name="title" maxlength="200" placeholder="What is this link?"></div>
+    <div class="field"><label for="f-tags">Tags</label><input id="f-tags" name="tags" maxlength="300" placeholder="work, reading, tools (comma separated)"></div>
+    <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" rows="3" maxlength="1000"></textarea></div>
+    <div class="field">
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="f-short" style="width:auto"> Short link</label>
+      <div class="slugrow" id="slugrow"><span id="slugBase"></span><input id="f-slug" maxlength="40" placeholder="auto"></div>
+    </div>
+    <p class="status" id="formStatus"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" type="button" id="cancel">Cancel</button>
+      <button class="btn" type="submit" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = VJ.esc;
+  const BASE = location.origin + "/aka/";
+  let links = [], editing = null, tagFilter = "";
+  const toLogin = () => (location.href = "/login.html?next=" + encodeURIComponent(location.pathname));
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+  const setStatus = (el, msg, kind = "") => { el.className = "status " + kind; el.textContent = msg; };
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = Object.assign(document.createElement("textarea"), { value: text }); document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    if (btn) { const o = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = o), 1400); }
+  }
+
+  function row(l) {
+    const short = l.slug ? BASE + l.slug : "";
+    return `<article class="card link">
+      <span class="fav">${esc(host(l.url).charAt(0).toUpperCase() || "🔗")}</span>
+      <div>
+        <h3>${esc(l.title || host(l.url))}</h3>
+        <a class="url" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.url)}</a>
+        <div class="meta">
+          ${short ? `<span class="short">${esc(short.replace(/^https?:\/\//, ""))} <button type="button" data-copy="${esc(short)}">Copy</button></span>
+            <span class="pill">${l.clicks || 0} click${l.clicks === 1 ? "" : "s"}</span>` : ""}
+          ${l.tags.map((t) => `<span class="pill">#${esc(t)}</span>`).join("")}
+        </div>
+        ${l.notes ? `<p style="margin:8px 0 0;font-size:.88rem">${esc(l.notes)}</p>` : ""}
+      </div>
+      <div class="l-actions">
+        <a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener">Open ↗</a>
+        <button class="btn small ghost" data-edit="${l.id}">Edit</button>
+        <button class="btn small danger" data-del="${l.id}">Delete</button>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const all = [...new Set(links.flatMap((l) => l.tags))].sort();
+    if (tagFilter && !all.includes(tagFilter)) tagFilter = "";
+    $("tags").innerHTML = all.length ? [`<button class="tagbtn ${tagFilter ? "" : "on"}" data-tag="">All</button>`,
+      ...all.map((t) => `<button class="tagbtn ${t === tagFilter ? "on" : ""}" data-tag="${esc(t)}">#${esc(t)}</button>`)].join("") : "";
+    const q = $("q").value.trim().toLowerCase();
+    const list = links.filter((l) => (!tagFilter || l.tags.includes(tagFilter)) &&
+      (!q || [l.title, l.url, l.notes, l.slug, ...l.tags].join(" ").toLowerCase().includes(q)));
+    $("count").textContent = links.length ? `${list.length} of ${links.length} link${links.length === 1 ? "" : "s"}` : "";
+    $("list").innerHTML = list.length ? `<div class="links">${list.map(row).join("")}</div>`
+      : `<div class="empty">${links.length ? "No links match." : "No links yet. Paste one above and hit <b class='hl'>Save</b>."}</div>`;
+  }
+
+  $("quick").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const url = $("q-url").value.trim();
+    if (!url) return setStatus($("q-status"), "Paste a link first.", "error");
+    $("q-save").disabled = true;
+    try {
+      const { link } = await VJ.api("/api/links", { method: "POST", body: { url, short: $("q-short").checked } });
+      links.unshift(link);
+      $("q-url").value = "";
+      render();
+      if (link.slug) { await copy(BASE + link.slug); setStatus($("q-status"), `Saved. Short link ${BASE + link.slug} copied to your clipboard.`, "success"); }
+      else setStatus($("q-status"), "Saved.", "success");
+    } catch (err) {
+      if (err.status === 401) return toLogin();
+      setStatus($("q-status"), err.message, "error");
+    } finally { $("q-save").disabled = false; }
+  });
+
+  function openForm(l) {
+    editing = l.id;
+    $("f-url").value = l.url; $("f-title").value = l.title; $("f-tags").value = l.tags.join(", "); $("f-notes").value = l.notes || "";
+    $("f-short").checked = !!l.slug; $("f-slug").value = l.slug || "";
+    $("slugBase").textContent = BASE.replace(/^https?:\/\//, "");
+    $("slugrow").hidden = !l.slug;
+    setStatus($("formStatus"), "");
+    $("dlg").showModal();
+  }
+  $("f-short").addEventListener("change", () => { $("slugrow").hidden = !$("f-short").checked; });
+  $("cancel").addEventListener("click", () => $("dlg").close());
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("save").disabled = true;
+    try {
+      const body = { url: $("f-url").value, title: $("f-title").value, tags: $("f-tags").value, notes: $("f-notes").value,
+        short: $("f-short").checked, slug: $("f-slug").value.trim() };
+      const { link } = await VJ.api("/api/links/" + editing, { method: "PUT", body });
+      links = links.map((x) => (x.id === editing ? link : x));
+      $("dlg").close(); render();
+    } catch (err) {
+      if (err.status === 401) return toLogin();
+      setStatus($("formStatus"), err.message, "error");
+    } finally { $("save").disabled = false; }
+  });
+
+  $("tags").addEventListener("click", (e) => { if (e.target.dataset.tag !== undefined) { tagFilter = e.target.dataset.tag; render(); } });
+  $("q").addEventListener("input", render);
+  $("list").addEventListener("click", async (e) => {
+    const d = e.target.dataset;
+    if (d.copy) copy(d.copy, e.target);
+    if (d.edit) openForm(links.find((l) => l.id === d.edit));
+    if (d.del) {
+      const l = links.find((x) => x.id === d.del);
+      if (!confirm(`Delete "${l.title || host(l.url)}"?${l.slug ? " Its short link will stop working." : ""} This can't be undone.`)) return;
+      try { await VJ.api("/api/links/" + d.del, { method: "DELETE" }); links = links.filter((x) => x.id !== d.del); render(); }
+      catch (err) { alert(err.message); }
+    }
+  });
+
+  $("export").addEventListener("click", () => {
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [["title", "url", "short_link", "clicks", "tags", "notes"].join(","),
+      ...links.map((l) => [l.title, l.url, l.slug ? BASE + l.slug : "", l.clicks || 0, l.tags.join(" "), l.notes].map(cell).join(","))].join("\r\n");
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })), download: "links.csv" });
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  VJ.gate.then(({ preview }) => {
+    if (preview) return render();
+    VJ.api("/api/links").then((d) => { links = d.links; render(); }).catch(toLogin);
+  });
+</script>
+</body>
+</html>

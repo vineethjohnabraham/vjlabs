@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Books — VJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .books { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+    .book { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+    .cover { aspect-ratio: 2 / 3; background: var(--soft); position: relative; overflow: hidden; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .book:hover .cover img { transform: scale(1.04); }
+    .cover .new { position: absolute; top: 12px; left: 12px; }
+    .faux {
+      width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 26px 22px; background: linear-gradient(160deg, #1b1b1b 0%, #0d0d0d 100%);
+      border-left: 10px solid var(--y);
+    }
+    .faux b { font-family: var(--display); font-size: 1.5rem; line-height: 1.15; color: var(--text); }
+    .faux small { color: var(--y); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; }
+    .book .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .book h3 { font-size: 1.08rem; margin: 8px 0 4px; }
+    .book .sub { color: var(--muted); font-size: .88rem; margin: 0 0 8px; }
+    .book .desc { font-size: .88rem; color: var(--muted); margin-bottom: 16px; }
+    .book .btn { margin-top: auto; align-self: flex-start; }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Library</span>
+      <h1>Books by <span class="hl">VJ</span></h1>
+      <p class="lead">Fourteen books across innovation, artificial intelligence, memoir and faith. Pick a shelf.</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:72px">
+    <div class="tabs" data-tabs role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="technical">Technical</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="nontechnical">Non-Technical</button>
+    </div>
+    <div id="technical" class="tab-panel" role="tabpanel"><div class="spinner"></div></div>
+    <div id="nontechnical" class="tab-panel" role="tabpanel" hidden><div class="spinner"></div></div>
+  </section>
+</main>
+<script>
+  const card = (b) => `
+    <article class="card book hover">
+      <a class="cover" href="${VJ.esc(b.link)}" target="_blank" rel="noopener" aria-label="${VJ.esc(b.title)}">
+        ${b.cover
+          ? `<img src="${VJ.esc(b.cover)}" alt="Cover of ${VJ.esc(b.title)}" loading="lazy">`
+          : `<div class="faux"><small>${VJ.esc(b.tag || "Book")}</small><b>${VJ.esc(b.title)}</b><small>Vineeth John Abraham</small></div>`}
+        ${b.isNew ? `<span class="pill solid new">New</span>` : ""}
+      </a>
+      <div class="body">
+        <span class="pill">${VJ.esc(b.tag || "")}</span>
+        <h3>${VJ.esc(b.title)}</h3>
+        ${b.sub ? `<p class="sub">${VJ.esc(b.sub)}</p>` : ""}
+        ${b.desc ? `<p class="desc">${VJ.esc(b.desc)}</p>` : ""}
+        <a class="btn small" href="${VJ.esc(b.link)}" target="_blank" rel="noopener">Get the book ↗</a>
+      </div>
+    </article>`;
+
+  VJ.api("/api/site").then(({ books }) => {
+    for (const key of ["technical", "nontechnical"]) {
+      const list = books[key] || [];
+      document.getElementById(key).innerHTML = list.length
+        ? `<div class="grid books">${list.map(card).join("")}</div>`
+        : `<p class="empty">Books coming soon.</p>`;
+    }
+    // If a remote cover fails, fall back to the typographic cover
+    document.querySelectorAll(".cover img").forEach((img) => img.addEventListener("error", () => {
+      const b = img.closest(".book").querySelector("h3").textContent;
+      img.outerHTML = `<div class="faux"><small>Book</small><b>${VJ.esc(b)}</b><small>Vineeth John Abraham</small></div>`;
+    }));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,888 @@
+// VJ Labs — portfolio + Microtools server
+// Run: npm install && npm start  → http://localhost:3000
+const express = require("express");
+const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
+const users = require("./lib/users");
+const mailer = require("./lib/mailer");
+const blog = require("./lib/blog");
+
+const PORT = process.env.PORT || 3000;
+const ROOT = __dirname;
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
+const CONTACTS_DIR = path.join(DATA_DIR, "contacts");
+const SECRET_FILE = path.join(DATA_DIR, ".secret");
+const COOKIE = "vjl_session";
+let dbStatus = "starting"; // "ok" once the accounts store is ready
+const SESSION_DAYS = 14;
+
+fs.mkdirSync(CONTACTS_DIR, { recursive: true });
+
+// ---------- helpers ----------
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
+}
+function writeJson(file, value) {
+  const tmp = file + "." + process.pid + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(value, null, 2));
+  fs.renameSync(tmp, file);
+}
+const config = (name) => readJson(path.join(ROOT, "config", name), {});
+
+const SECRET = process.env.SESSION_SECRET || (() => {
+  if (fs.existsSync(SECRET_FILE)) return fs.readFileSync(SECRET_FILE, "utf8").trim();
+  const s = crypto.randomBytes(48).toString("hex");
+  fs.writeFileSync(SECRET_FILE, s, { mode: 0o600 });
+  return s;
+})();
+
+// ---------- passwords + sessions ----------
+function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
+  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+  return { salt, hash };
+}
+function verifyPassword(password, user) {
+  const { hash } = hashPassword(password, user.salt);
+  return crypto.timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(user.hash, "hex"));
+}
+function sign(payload) {
+  const body = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const mac = crypto.createHmac("sha256", SECRET).update(body).digest("base64url");
+  return body + "." + mac;
+}
+function unsign(token) {
+  const [body, mac] = String(token || "").split(".");
+  if (!body || !mac) return null;
+  const expected = crypto.createHmac("sha256", SECRET).update(body).digest("base64url");
+  if (mac.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected))) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(body, "base64url").toString());
+    return payload.exp > Date.now() ? payload : null;
+  } catch { return null; }
+}
+function parseCookies(header) {
+  const out = {};
+  String(header || "").split(";").forEach((part) => {
+    const i = part.indexOf("=");
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  });
+  return out;
+}
+function setSession(req, res, user) {
+  const token = sign({ uid: user.id, exp: Date.now() + SESSION_DAYS * 864e5 });
+  res.cookie(COOKIE, token, {
+    // Secure (HTTPS-only) whenever the visit itself is over HTTPS, so sign-in still works on plain
+    // http while a certificate is being set up. Set FORCE_SECURE_COOKIE=1 to always require HTTPS.
+    httpOnly: true, sameSite: "lax", secure: req.secure || process.env.FORCE_SECURE_COOKIE === "1",
+    maxAge: SESSION_DAYS * 864e5, path: "/",
+  });
+}
+// Only approved, verified accounts (or superadmins) have a working session
+async function currentUser(req) {
+  const session = unsign(parseCookies(req.headers.cookie)[COOKIE]);
+  if (!session || !session.uid) return null;
+  let u;
+  try { u = await users.byId(session.uid); } catch (e) { console.error("currentUser:", e.code || e.message); return null; }
+  if (!u) return null;
+  return u.role === "superadmin" || (u.emailVerified && u.status === "approved") ? u : null;
+}
+const publicUser = (u) => ({ id: u.id, name: u.name, email: u.email || u.username || "", role: u.role || "user", tools: userTools(u) });
+const isSuperadmin = (u) => u && u.role === "superadmin";
+
+// ---- per-user Microtools access ----
+// Tools anyone can be granted (role-restricted ones such as Admin are excluded)
+const grantableTools = () => { const t = config("microtools.json"); return (Array.isArray(t) ? t : []).filter((x) => !x.role && !x.public); };
+const cleanToolIds = (ids) => {
+  const valid = new Set(grantableTools().map((t) => t.id));
+  return [...new Set((Array.isArray(ids) ? ids : ids ? [ids] : []).map(String))].filter((id) => valid.has(id));
+};
+// tools === null means "every tool" (accounts from before access control, and superadmins)
+const hasTool = (u, id) => !!u && (isSuperadmin(u) || u.tools === null || (u.tools || []).includes(id));
+const userTools = (u) => grantableTools().filter((t) => hasTool(u, t.id)).map((t) => t.id);
+const toolNames = (ids) => grantableTools().filter((t) => ids.includes(t.id)).map((t) => t.name);
+function toolForPath(p) {           // "/contacts/..." -> tool whose url is /microtools/contacts/
+  const seg = p.split("/")[1];
+  return seg ? grantableTools().find((t) => t.url === `/microtools/${seg}/`) : null;
+}
+const requireTool = (id) => (req, res, next) =>
+  hasTool(req.user, id) ? next() : res.status(403).json({ error: "You don't have access to this tool yet. Ask VJ from the Microtools page.", code: "no-access" });
+
+// Simple in-memory throttle for auth endpoints
+const attempts = new Map();
+function throttle(req, res, next) {
+  const key = req.ip;
+  const now = Date.now();
+  const rec = attempts.get(key) || { n: 0, t: now };
+  if (now - rec.t > 15 * 60e3) { rec.n = 0; rec.t = now; }
+  rec.n++;
+  attempts.set(key, rec);
+  if (rec.n > 30) return res.status(429).json({ error: "Too many attempts. Try again in a few minutes." });
+  next();
+}
+
+// ---------- app ----------
+const app = express();
+app.disable("x-powered-by");
+// Behind Apache/Passenger (cPanel) or any reverse proxy: use the real client IP for rate limiting
+app.set("trust proxy", process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) : 1);
+const smallJson = express.json({ limit: "200kb" });
+// QR uploads carry an image, so that one route has its own larger limit
+app.use((req, res, next) => (req.path === "/api/qr" && req.method === "POST" ? next() : smallJson(req, res, next)));
+
+async function requireApi(req, res, next) {
+  try {
+    const user = await currentUser(req);
+    if (!user) return res.status(401).json({ error: "Please sign in." });
+    req.user = user;
+    next();
+  } catch (e) { next(e); }
+}
+
+// Microtools pages: anyone can open a tool to see what it does (preview mode — /js/tool-gate.js
+// locks its buttons in the browser). Using a tool is enforced on the server: every data API needs
+// sign-in plus access to that tool. Admin needs a superadmin.
+app.use("/microtools", async (req, res, next) => {
+  let user;
+  try { user = await currentUser(req); } catch (e) { return next(e); }
+  if (req.path.startsWith("/admin")) {
+    if (!user) return res.redirect("/login.html?next=" + encodeURIComponent(req.originalUrl));
+    if (!isSuperadmin(user)) return res.redirect("/microtools/");
+  }
+  // Embedded tool apps (e.g. Prompt Builder's /app/) may only be opened directly by people with
+  // access; everyone else sees them inside the tool page, where preview mode locks the buttons.
+  const tool = toolForPath(req.path);
+  const embedded = tool && /^\/[^/]+\/app(\/|$)/.test(req.path);
+  const dest = req.get("sec-fetch-dest");
+  const openedAsPage = dest ? dest === "document" : /(\/|\.html?)$/.test(req.path);
+  if (embedded && openedAsPage && !hasTool(user, tool.id)) {
+    return res.redirect(tool.url);
+  }
+  next();
+});
+
+// While the database is unavailable, account features answer clearly instead of crashing
+app.use(["/api/auth", "/api/admin", "/api/contacts", "/api/links", "/api/drafts", "/api/access", "/verify", "/review"], (req, res, next) => {
+  if (dbStatus === "ok" || users.kind === "file") return next();
+  if (req.path === "/me" && req.baseUrl === "/api/auth") return res.json({ user: null });
+  res.status(503).json({ error: "Sign-in is temporarily unavailable — the database isn't connected yet. Please try again shortly." });
+});
+
+// ---- auth API ----
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const VERIFY_HOURS = 48;
+const REVIEW_DAYS = 7;
+// Where approval requests and Microtool requests are emailed (set in the hosting environment)
+const SUPERADMIN_EMAIL = process.env.SUPERADMIN_EMAIL || "";
+const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
+const baseUrl = (req) => (process.env.APP_URL || `${req.protocol}://${req.get("host")}`).replace(/\/+$/, "");
+const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+
+async function sendVerification(req, user) {
+  const token = crypto.randomBytes(32).toString("base64url");
+  await users.update(user.id, { verifyTokenHash: sha256(token), verifyExpires: new Date(Date.now() + VERIFY_HOURS * 36e5).toISOString() });
+  const link = `${baseUrl(req)}/verify?token=${token}`;
+  await mailer.send({
+    to: user.email,
+    subject: "Verify your email for VJ Labs Microtools",
+    text: `Hi ${user.name},\n\nPlease verify your email by opening this link (valid for ${VERIFY_HOURS} hours):\n${link}\n\nIf you didn't sign up, ignore this email.`,
+    html: mailer.layout("Verify your email", `
+      <p>Hi ${mailer.esc(user.name)},</p>
+      <p>Thanks for signing up for VJ Labs Microtools. Please confirm this is your email address:</p>
+      <p>${mailer.button(link, "Verify my email")}</p>
+      <p style="font-size:13px;color:#7a6f66">This link works for ${VERIFY_HOURS} hours. If you didn't sign up, you can ignore this email.</p>`),
+  });
+}
+
+function reviewLink(req, user, action) {
+  const t = sign({ rv: user.id, exp: Date.now() + REVIEW_DAYS * 864e5 });
+  return `${baseUrl(req)}/review?t=${encodeURIComponent(t)}&a=${action}`;
+}
+async function notifySuperadmin(req, user) {
+  await mailer.send({
+    to: SUPERADMIN_EMAIL,
+    subject: `New VJ Labs sign-up waiting for approval: ${user.name}`,
+    text: `${user.name} (${user.email}) verified their email and is waiting for approval.\nWants: ${toolNames(user.requestedTools).join(", ")}\nApprove: ${reviewLink(req, user, "approve")}\nReject: ${reviewLink(req, user, "reject")}`,
+    html: mailer.layout("New sign-up waiting for approval", `
+      <p><b>${mailer.esc(user.name)}</b> has signed up and verified their email.</p>
+      <table style="font-size:14px;margin:8px 0 16px">
+        <tr><td style="color:#7a6f66;padding-right:12px">Email</td><td>${mailer.esc(user.email)}</td></tr>
+        <tr><td style="color:#7a6f66;padding-right:12px">Signed up</td><td>${mailer.esc(new Date(user.createdAt).toUTCString())}</td></tr>
+        <tr><td style="color:#7a6f66;padding-right:12px;vertical-align:top">Wants</td><td>${mailer.esc(toolNames(user.requestedTools).join(", ") || "—")}</td></tr>
+      </table>
+      <p>${mailer.button(reviewLink(req, user, "approve"), "Approve")} ${mailer.button(reviewLink(req, user, "reject"), "Reject")}</p>
+      <p style="font-size:13px;color:#7a6f66">Each button opens a confirmation page first, where you can tick exactly which tools they get. Links work for ${REVIEW_DAYS} days — you can also manage everyone in Microtools → Admin.</p>`),
+  });
+}
+async function notifyDecision(req, user, status) {
+  const approved = status === "approved";
+  await mailer.send({
+    to: user.email,
+    subject: approved ? "You're in — your VJ Labs account is approved" : "About your VJ Labs account",
+    text: approved ? `Hi ${user.name}, your account is approved. Sign in: ${baseUrl(req)}/login.html` : `Hi ${user.name}, your VJ Labs Microtools account request was not approved.`,
+    html: approved
+      ? mailer.layout("Your account is approved 🎉", `<p>Hi ${mailer.esc(user.name)},</p><p>Your VJ Labs Microtools account is ready. You have access to: <b>${mailer.esc(toolNames(userTools(user)).join(", "))}</b>.</p><p>Sign in any time:</p><p>${mailer.button(baseUrl(req) + "/login.html", "Sign in")}</p>`)
+      : mailer.layout("About your account", `<p>Hi ${mailer.esc(user.name)},</p><p>Your VJ Labs Microtools account request was not approved this time. If you think this is a mistake, just reply to this email.</p>`),
+  });
+}
+async function setStatus(req, user, status, byId, grant) {
+  const fields = { status, approvedAt: new Date().toISOString(), approvedBy: byId || null };
+  if (status === "approved") {
+    // Grant what the superadmin ticked; otherwise keep existing access, or give what they asked for
+    if (grant) fields.tools = cleanToolIds(grant);
+    else if (Array.isArray(user.tools) && !user.tools.length) fields.tools = user.requestedTools;
+  }
+  const updated = await users.update(user.id, fields);
+  if (user.email) await notifyDecision(req, updated, status).catch((e) => console.error("[mail] decision email failed:", e.message));
+  return updated;
+}
+
+app.post("/api/auth/signup", throttle, wrap(async (req, res) => {
+  const name = String(req.body.name || "").trim().slice(0, 80);
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const password = String(req.body.password || "");
+  if (!name) return res.status(400).json({ error: "Please enter your name." });
+  if (!EMAIL_RE.test(email) || email.length > 254) return res.status(400).json({ error: "Please enter a valid email." });
+  if (password.length < 8) return res.status(400).json({ error: "Password must be at least 8 characters." });
+  const requestedTools = cleanToolIds(req.body.tools);
+  if (!requestedTools.length) return res.status(400).json({ error: "Pick at least one Microtool you'd like to use." });
+  if (await users.byLogin(email)) return res.status(409).json({ error: "An account with this email already exists. Sign in instead." });
+  const user = await users.create({
+    id: crypto.randomUUID(), name, email, username: null, ...hashPassword(password), role: "user",
+    status: "pending", emailVerified: false, createdAt: new Date().toISOString(),
+    requestedTools, tools: [],
+  });
+  try { await sendVerification(req, user); }
+  catch (e) {
+    console.error("[mail] verification email failed:", e.message);
+    return res.json({ pending: true, message: "Account created, but we couldn't send the verification email just now. Use “Resend verification email” in a few minutes." });
+  }
+  res.json({ pending: true, message: `Almost there! We've sent a verification link to ${email}. Open it to confirm your email — then VJ will approve your account.` });
+}));
+
+app.post("/api/auth/resend", throttle, wrap(async (req, res) => {
+  const email = String(req.body.email || "").trim().toLowerCase();
+  const user = EMAIL_RE.test(email) && (await users.byLogin(email));
+  if (user && user.email && !user.emailVerified) await sendVerification(req, user).catch((e) => console.error("[mail] resend failed:", e.message));
+  res.json({ ok: true, message: "If that account is waiting for verification, a new link is on its way." });
+}));
+
+app.get("/verify", wrap(async (req, res) => {
+  const token = String(req.query.token || "");
+  const user = token && (await users.byVerifyHash(sha256(token)));
+  if (!user) return res.redirect("/login.html?notice=badlink");
+  if (new Date(user.verifyExpires) < new Date()) return res.redirect("/login.html?notice=expired&email=" + encodeURIComponent(user.email));
+  const updated = await users.update(user.id, { emailVerified: true, verifyTokenHash: null, verifyExpires: null });
+  if (updated.status === "pending") await notifySuperadmin(req, updated).catch((e) => console.error("[mail] superadmin email failed:", e.message));
+  res.redirect("/login.html?notice=" + (updated.status === "approved" ? "verified-approved" : "verified"));
+}));
+
+app.post("/api/auth/login", throttle, wrap(async (req, res) => {
+  // Accepts an email address or a username (e.g. "superadmin")
+  const login = String(req.body.email || "").trim().toLowerCase();
+  const password = String(req.body.password || "");
+  const user = login && (await users.byLogin(login));
+  if (!user || !verifyPassword(password, user)) return res.status(401).json({ error: "Username/email or password is incorrect." });
+  if (!isSuperadmin(user)) {
+    if (!user.emailVerified) return res.status(403).json({ code: "unverified", error: "Please verify your email first — open the link we emailed you." });
+    if (user.status === "pending") return res.status(403).json({ code: "pending", error: "Thanks for verifying! Your account is waiting for approval — you'll get an email as soon as it's approved." });
+    if (user.status !== "approved") return res.status(403).json({ code: "rejected", error: "This account wasn't approved." });
+  }
+  await users.update(user.id, { lastLoginAt: new Date().toISOString() });
+  setSession(req, res, user);
+  res.json({ user: publicUser(user) });
+}));
+
+app.post("/api/auth/logout", (req, res) => {
+  res.clearCookie(COOKIE, { path: "/" });
+  res.json({ ok: true });
+});
+
+app.get("/api/auth/me", wrap(async (req, res) => {
+  const user = await currentUser(req);
+  res.json({ user: user ? publicUser(user) : null });
+}));
+
+// ---- one-click approval from the superadmin email (confirmation page, then POST) ----
+const page = (title, body) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${mailer.esc(title)} — VJ Labs</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/css/theme.css"><script src="/js/site.js"></script></head>
+<body><main class="wrap" style="padding:72px 0;max-width:620px"><div class="card" style="padding:36px">${body}</div></main></body></html>`;
+async function reviewTarget(t) {
+  const p = unsign(t);
+  return p && p.rv ? users.byId(p.rv) : null;
+}
+app.get("/review", wrap(async (req, res) => {
+  const t = String(req.query.t || "");
+  const action = req.query.a === "reject" ? "reject" : "approve";
+  const user = await reviewTarget(t);
+  if (!user) return res.status(400).send(page("Link expired", `<h1 style="font-size:1.6rem">This link has expired</h1><p class="lead">Manage sign-ups in <a href="/microtools/admin/">Microtools → Admin</a> instead.</p>`));
+  const e = mailer.esc;
+  const current = user.status === "approved" ? "approved" : user.status === "rejected" ? "rejected" : "waiting for approval";
+  res.send(page("Review sign-up", `
+    <span class="eyebrow">Superadmin</span>
+    <h1 style="font-size:1.8rem">${action === "approve" ? "Approve" : "Reject"} <span class="hl">${e(user.name)}</span>?</h1>
+    <p class="lead">${e(user.email)} · email ${user.emailVerified ? "verified ✓" : "not verified yet"} · currently <b>${current}</b></p>
+    <form method="post" action="/review" style="margin-top:22px">
+      <input type="hidden" name="t" value="${e(t)}">
+      <p style="font-weight:700;margin:0 0 8px">Tools they can use <small style="font-weight:400;color:var(--muted)">(★ = they asked for it)</small></p>
+      <div style="display:grid;gap:8px;margin-bottom:22px">${grantableTools().map((tool) => {
+        const asked = user.requestedTools.includes(tool.id);
+        const on = Array.isArray(user.tools) && user.tools.length ? user.tools.includes(tool.id) : user.tools === null || asked;
+        return `<label style="display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" name="tools" value="${e(tool.id)}" ${on ? "checked" : ""} style="width:auto"> ${e(tool.icon || "")} ${e(tool.name)} ${asked ? "★" : ""}</label>`;
+      }).join("")}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" name="a" value="approve" type="submit">Approve with these tools</button>
+      <button class="btn danger" name="a" value="reject" type="submit">Reject</button>
+      </div>
+    </form>`));
+}));
+app.post("/review", express.urlencoded({ extended: false }), wrap(async (req, res) => {
+  const user = await reviewTarget(String(req.body.t || ""));
+  if (!user) return res.status(400).send(page("Link expired", `<h1 style="font-size:1.6rem">This link has expired</h1><p class="lead">Manage sign-ups in <a href="/microtools/admin/">Microtools → Admin</a> instead.</p>`));
+  if (isSuperadmin(user)) return res.status(400).send(page("Not allowed", `<h1 style="font-size:1.6rem">Superadmin accounts can't be changed here.</h1>`));
+  const status = req.body.a === "reject" ? "rejected" : "approved";
+  const updated = await setStatus(req, user, status, null, status === "approved" ? [].concat(req.body.tools || []) : undefined);
+  const granted = toolNames(userTools(updated)).join(", ");
+  res.send(page("Done", `<span class="eyebrow">Superadmin</span><h1 style="font-size:1.8rem">${mailer.esc(user.name)} is <span class="hl">${status}</span></h1>
+    <p class="lead">${status === "approved" ? `They can use: ${mailer.esc(granted || "no tools yet")}. They've been emailed that they can sign in now.` : "They've been emailed that their request wasn't approved."}</p>
+    <p><a class="btn ghost" href="/microtools/admin/">Open Admin</a></p>`));
+}));
+
+// ---- site + tools config ----
+app.get("/api/site", (req, res) => res.json(config("site.json")));
+// Public: anyone can see which tools exist; role-restricted tools only show to that role
+app.get("/api/tools", wrap(async (req, res) => {
+  const user = await currentUser(req);
+  const tools = config("microtools.json");
+  res.json((Array.isArray(tools) ? tools : [])
+    .filter((t) => !t.role || (user && t.role === user.role))
+    .map((t) => ({ ...t, access: t.public ? true : user ? t.role ? true : hasTool(user, t.id) : false, requested: !!user && (user.requestedTools || []).includes(t.id) })));
+}));
+// A signed-in user asks for another tool: remember it and tell the superadmin
+app.post("/api/access/request", requireApi, throttle, wrap(async (req, res) => {
+  const [id] = cleanToolIds(req.body.tool);
+  if (!id) return res.status(400).json({ error: "Unknown tool." });
+  if (hasTool(req.user, id)) return res.json({ ok: true, message: "You already have access." });
+  const requestedTools = [...new Set([...(req.user.requestedTools || []), id])];
+  await users.update(req.user.id, { requestedTools });
+  const [name] = toolNames([id]);
+  await mailer.send({
+    to: SUPERADMIN_EMAIL,
+    subject: `Access request: ${req.user.name} wants ${name}`,
+    text: `${req.user.name} (${req.user.email}) asked for access to ${name}. Manage access: ${baseUrl(req)}/microtools/admin/`,
+    html: mailer.layout("Tool access request", `<p><b>${mailer.esc(req.user.name)}</b> (${mailer.esc(req.user.email)}) would like access to <b>${mailer.esc(name)}</b>.</p>
+      <p>${mailer.button(baseUrl(req) + "/microtools/admin/", "Open Admin")}</p>`),
+  }).catch((e) => console.error("[mail] access request email failed:", e.message));
+  res.json({ ok: true, message: "Request sent — you'll be able to open it once VJ grants access." });
+}));
+
+// ---- "Build a tool for me" requests (anyone can send one) ----
+const REQUESTS_FILE = path.join(DATA_DIR, "tool-requests.json");
+const OFTEN = { daily: "Every day", weekly: "Every week", monthly: "Every month", sometimes: "Now and then" };
+app.post("/api/tool-requests", throttle, wrap(async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true }); // honeypot: bots fill hidden fields
+  const r = {
+    id: crypto.randomUUID(),
+    name: String(b.name || "").trim().slice(0, 120),
+    email: String(b.email || "").trim().toLowerCase().slice(0, 254),
+    title: String(b.title || "").trim().slice(0, 140),
+    details: String(b.details || "").trim().slice(0, 4000),
+    often: OFTEN[b.often] ? b.often : "sometimes",
+    extra: String(b.extra || "").trim().slice(0, 1500),
+    createdAt: new Date().toISOString(),
+    status: "new",
+  };
+  if (!r.name) return res.status(400).json({ error: "Please tell us your name." });
+  if (!EMAIL_RE.test(r.email)) return res.status(400).json({ error: "Please enter a valid email so VJ can reply." });
+  if (r.title.length < 3) return res.status(400).json({ error: "Give your tool idea a short name." });
+  if (r.details.length < 10) return res.status(400).json({ error: "Describe what the tool should do (a sentence or two is fine)." });
+  const me = await currentUser(req).catch(() => null);
+  if (me) r.userId = me.id;
+  const list = readJson(REQUESTS_FILE, []);
+  if (list.length >= 5000) list.pop();
+  list.unshift(r);
+  writeJson(REQUESTS_FILE, list);
+  const e = mailer.esc;
+  const row = (k, v) => `<tr><td style="color:#7a6f66;padding:4px 12px 4px 0;vertical-align:top">${k}</td><td style="padding:4px 0">${v}</td></tr>`;
+  await mailer.send({
+    to: SUPERADMIN_EMAIL, replyTo: r.email,
+    subject: `Microtool request: ${r.title} — from ${r.name}`,
+    text: `${r.name} <${r.email}> requested a Microtool.\n\n${r.title}\n\n${r.details}\n\nHow often: ${OFTEN[r.often]}\n${r.extra ? "Also: " + r.extra : ""}`,
+    html: mailer.layout("New Microtool request 🛠️", `<table style="font-size:14px;margin-bottom:14px">
+      ${row("From", `${e(r.name)} &lt;${e(r.email)}&gt;`)}${row("Tool", `<b>${e(r.title)}</b>`)}${row("How often", e(OFTEN[r.often]))}</table>
+      <p style="white-space:pre-wrap">${e(r.details)}</p>${r.extra ? `<p style="white-space:pre-wrap;color:#7a6f66">${e(r.extra)}</p>` : ""}
+      <p style="font-size:13px;color:#7a6f66">Reply to this email to answer ${e(r.name)} directly. All ideas are also listed in Microtools → Admin.</p>`),
+  }).catch((err) => console.error("[mail] tool request email failed:", err.message));
+  await mailer.send({
+    to: r.email,
+    subject: "Thanks for your tool idea — VJ Labs",
+    text: `Hi ${r.name}, thanks for suggesting "${r.title}". VJ reads every idea and will get back to you if it's a fit.`,
+    html: mailer.layout("Thanks for your idea!", `<p>Hi ${e(r.name)},</p><p>Thanks for suggesting <b>${e(r.title)}</b>. VJ reads every idea and will reply if it's a good fit for VJ Labs Microtools.</p>
+      <p>${mailer.button(baseUrl(req) + "/microtools/", "See the Microtools")}</p>`),
+  }).catch((err) => console.error("[mail] tool request thank-you failed:", err.message));
+  res.json({ ok: true, message: `Thanks, ${r.name}! VJ has your idea and you'll get a confirmation email shortly.` });
+}));
+
+// ---- superadmin ----
+function requireSuperadmin(req, res, next) {
+  if (!isSuperadmin(req.user)) return res.status(403).json({ error: "Superadmin access only." });
+  next();
+}
+app.get("/api/admin/users", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const list = (await users.all()).map((u) => ({
+    ...publicUser(u),
+    status: u.status,
+    emailVerified: u.emailVerified,
+    createdAt: u.createdAt,
+    lastLoginAt: u.lastLoginAt || null,
+    requestedTools: u.requestedTools,
+    allTools: isSuperadmin(u) || u.tools === null,
+    contacts: readJson(contactsFile(u.id), []).length,
+  }));
+  res.json({ users: list });
+}));
+app.put("/api/admin/users/:id/role", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const role = req.body.role === "superadmin" ? "superadmin" : "user";
+  if (req.params.id === req.user.id) return res.status(400).json({ error: "You can't change your own role." });
+  const u = await users.byId(req.params.id);
+  if (!u) return res.status(404).json({ error: "User not found." });
+  res.json({ user: publicUser(await users.update(u.id, { role })) });
+}));
+app.put("/api/admin/users/:id/tools", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const u = await users.byId(req.params.id);
+  if (!u) return res.status(404).json({ error: "User not found." });
+  if (isSuperadmin(u)) return res.status(400).json({ error: "Superadmins always have every tool." });
+  res.json({ user: publicUser(await users.update(u.id, { tools: cleanToolIds(req.body.tools) })) });
+}));
+app.get("/api/admin/tool-requests", requireApi, requireSuperadmin, (req, res) => res.json({ requests: readJson(REQUESTS_FILE, []) }));
+app.put("/api/admin/tool-requests/:id", requireApi, requireSuperadmin, (req, res) => {
+  const list = readJson(REQUESTS_FILE, []);
+  const r = list.find((x) => x.id === req.params.id);
+  if (!r) return res.status(404).json({ error: "Request not found." });
+  r.status = ["new", "planned", "built", "declined"].includes(req.body.status) ? req.body.status : r.status;
+  writeJson(REQUESTS_FILE, list);
+  res.json({ request: r });
+});
+app.delete("/api/admin/tool-requests/:id", requireApi, requireSuperadmin, (req, res) => {
+  const list = readJson(REQUESTS_FILE, []);
+  writeJson(REQUESTS_FILE, list.filter((x) => x.id !== req.params.id));
+  res.json({ ok: true });
+});
+app.get("/api/admin/tools", requireApi, requireSuperadmin, (req, res) => res.json({ tools: grantableTools() }));
+app.put("/api/admin/users/:id/status", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  const status = { approved: "approved", rejected: "rejected" }[req.body.status];
+  if (!status) return res.status(400).json({ error: "Status must be approved or rejected." });
+  if (req.params.id === req.user.id) return res.status(400).json({ error: "You can't change your own status." });
+  const u = await users.byId(req.params.id);
+  if (!u) return res.status(404).json({ error: "User not found." });
+  res.json({ user: publicUser(await setStatus(req, u, status, req.user.id)) });
+}));
+app.delete("/api/admin/users/:id", requireApi, requireSuperadmin, wrap(async (req, res) => {
+  if (req.params.id === req.user.id) return res.status(400).json({ error: "You can't delete your own account." });
+  if (!(await users.remove(req.params.id))) return res.status(404).json({ error: "User not found." });
+  fs.rmSync(contactsFile(req.params.id), { force: true });
+  fs.rmSync(linksFile(req.params.id), { force: true });
+  fs.rmSync(draftsFile(req.params.id), { force: true });
+  dropUserSlugs(req.params.id);
+  dropUserQr(req.params.id);
+  res.json({ ok: true });
+}));
+
+// ---- contacts (one file per user) ----
+const CONTACT_FIELDS = ["name", "email", "phone", "linkedin", "company", "family", "notes"];
+const contactsFile = (uid) => path.join(CONTACTS_DIR, uid.replace(/[^a-f0-9-]/gi, "") + ".json");
+function cleanContact(body) {
+  const c = {};
+  CONTACT_FIELDS.forEach((f) => { c[f] = String(body[f] || "").trim().slice(0, f === "notes" ? 5000 : 300); });
+  return c;
+}
+
+app.get("/api/contacts", requireApi, requireTool("contacts"), (req, res) => {
+  res.json({ contacts: readJson(contactsFile(req.user.id), []) });
+});
+app.post("/api/contacts", requireApi, requireTool("contacts"), (req, res) => {
+  const c = cleanContact(req.body);
+  if (!c.name) return res.status(400).json({ error: "Name is required." });
+  const list = readJson(contactsFile(req.user.id), []);
+  const now = new Date().toISOString();
+  const contact = { id: crypto.randomUUID(), ...c, createdAt: now, updatedAt: now };
+  list.push(contact);
+  writeJson(contactsFile(req.user.id), list);
+  res.json({ contact });
+});
+app.put("/api/contacts/:id", requireApi, requireTool("contacts"), (req, res) => {
+  const c = cleanContact(req.body);
+  if (!c.name) return res.status(400).json({ error: "Name is required." });
+  const list = readJson(contactsFile(req.user.id), []);
+  const i = list.findIndex((x) => x.id === req.params.id);
+  if (i < 0) return res.status(404).json({ error: "Contact not found." });
+  list[i] = { ...list[i], ...c, updatedAt: new Date().toISOString() };
+  writeJson(contactsFile(req.user.id), list);
+  res.json({ contact: list[i] });
+});
+app.delete("/api/contacts/:id", requireApi, requireTool("contacts"), (req, res) => {
+  const list = readJson(contactsFile(req.user.id), []);
+  const next = list.filter((x) => x.id !== req.params.id);
+  if (next.length === list.length) return res.status(404).json({ error: "Contact not found." });
+  writeJson(contactsFile(req.user.id), next);
+  res.json({ ok: true });
+});
+
+// ---- saved links + short links (one file per user, plus a global slug index) ----
+const LINKS_DIR = path.join(DATA_DIR, "links");
+const DRAFTS_DIR = path.join(DATA_DIR, "drafts");
+const SLUGS_FILE = path.join(DATA_DIR, "shortlinks.json");
+fs.mkdirSync(LINKS_DIR, { recursive: true });
+fs.mkdirSync(DRAFTS_DIR, { recursive: true });
+const safeId = (uid) => String(uid).replace(/[^a-f0-9-]/gi, "");
+const linksFile = (uid) => path.join(LINKS_DIR, safeId(uid) + ".json");
+const draftsFile = (uid) => path.join(DRAFTS_DIR, safeId(uid) + ".json");
+const SLUG_RE = /^[a-z0-9][a-z0-9-_]{2,39}$/;
+
+function cleanUrl(raw) {
+  let s = String(raw || "").trim().slice(0, 2000);
+  if (!s) return "";
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = "https://" + s;
+  try {
+    const u = new URL(s);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch { return ""; }
+}
+function cleanLink(body) {
+  return {
+    url: cleanUrl(body.url),
+    title: String(body.title || "").trim().slice(0, 200),
+    tags: (Array.isArray(body.tags) ? body.tags : String(body.tags || "").split(","))
+      .map((t) => String(t).trim().toLowerCase().slice(0, 30)).filter(Boolean).slice(0, 10),
+    notes: String(body.notes || "").trim().slice(0, 1000),
+  };
+}
+function newSlug(index) {
+  for (;;) {
+    const s = crypto.randomBytes(4).toString("base64url").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 6);
+    if (s.length === 6 && !index[s]) return s;
+  }
+}
+// Returns { slug } or { error }. Pass slug "" to remove a short link.
+function setSlug(uid, linkId, wanted, current) {
+  const index = readJson(SLUGS_FILE, {});
+  if (current && index[current] && index[current].uid === uid) delete index[current];
+  let slug = "";
+  if (wanted === true) slug = newSlug(index);
+  else if (wanted) {
+    slug = String(wanted).trim().toLowerCase();
+    if (!SLUG_RE.test(slug)) return { error: "Custom short name: 3–40 letters, numbers, - or _." };
+    if (index[slug]) return { error: "That short name is already taken." };
+  }
+  if (slug) index[slug] = { uid, id: linkId };
+  writeJson(SLUGS_FILE, index);
+  return { slug };
+}
+function dropUserSlugs(uid) {
+  const index = readJson(SLUGS_FILE, {});
+  for (const k of Object.keys(index)) if (index[k].uid === uid) delete index[k];
+  writeJson(SLUGS_FILE, index);
+}
+
+app.get("/api/links", requireApi, requireTool("links"), (req, res) => {
+  res.json({ links: readJson(linksFile(req.user.id), []) });
+});
+app.post("/api/links", requireApi, requireTool("links"), (req, res) => {
+  const l = cleanLink(req.body);
+  if (!l.url) return res.status(400).json({ error: "Enter a valid http(s) link." });
+  const list = readJson(linksFile(req.user.id), []);
+  if (list.length >= 2000) return res.status(400).json({ error: "Link limit reached (2000)." });
+  const now = new Date().toISOString();
+  const link = { id: crypto.randomUUID(), ...l, slug: "", clicks: 0, createdAt: now, updatedAt: now };
+  if (req.body.short) {
+    const r = setSlug(req.user.id, link.id, req.body.slug ? req.body.slug : true, "");
+    if (r.error) return res.status(400).json({ error: r.error });
+    link.slug = r.slug;
+  }
+  list.unshift(link);
+  writeJson(linksFile(req.user.id), list);
+  res.json({ link });
+});
+app.put("/api/links/:id", requireApi, requireTool("links"), (req, res) => {
+  const l = cleanLink(req.body);
+  if (!l.url) return res.status(400).json({ error: "Enter a valid http(s) link." });
+  const list = readJson(linksFile(req.user.id), []);
+  const i = list.findIndex((x) => x.id === req.params.id);
+  if (i < 0) return res.status(404).json({ error: "Link not found." });
+  const cur = list[i];
+  if ("short" in req.body) {
+    const wanted = !req.body.short ? "" : (req.body.slug ? String(req.body.slug).trim().toLowerCase() : (cur.slug || true));
+    if (wanted !== cur.slug) {
+      const r = setSlug(req.user.id, cur.id, wanted, cur.slug);
+      if (r.error) return res.status(400).json({ error: r.error });
+      cur.slug = r.slug;
+      if (!r.slug) cur.clicks = 0;
+    }
+  }
+  list[i] = { ...cur, ...l, updatedAt: new Date().toISOString() };
+  writeJson(linksFile(req.user.id), list);
+  res.json({ link: list[i] });
+});
+app.delete("/api/links/:id", requireApi, requireTool("links"), (req, res) => {
+  const list = readJson(linksFile(req.user.id), []);
+  const link = list.find((x) => x.id === req.params.id);
+  if (!link) return res.status(404).json({ error: "Link not found." });
+  if (link.slug) setSlug(req.user.id, link.id, "", link.slug);
+  writeJson(linksFile(req.user.id), list.filter((x) => x !== link));
+  res.json({ ok: true });
+});
+// Public short-link redirect
+// Short links live at /aka/<name>; /s/<name> still works for links shared earlier
+app.get(["/aka/:slug", "/s/:slug"], (req, res) => {
+  const slug = String(req.params.slug).toLowerCase();
+  const hit = readJson(SLUGS_FILE, {})[slug];
+  const list = hit ? readJson(linksFile(hit.uid), []) : [];
+  const link = list.find((x) => x.id === hit?.id && x.slug === slug);
+  if (!link || !cleanUrl(link.url)) return res.status(404).sendFile(path.join(ROOT, "public", "404.html"));
+  link.clicks = (link.clicks || 0) + 1;
+  link.lastClickAt = new Date().toISOString();
+  writeJson(linksFile(hit.uid), list);
+  res.redirect(302, link.url);
+});
+
+// ---- hosted QR codes: index per user + PNG files served publicly at /qr/<id>.png ----
+const QR_DIR = path.join(DATA_DIR, "qr");
+const QR_FILES = path.join(QR_DIR, "files");
+fs.mkdirSync(QR_FILES, { recursive: true });
+const qrIndexFile = (uid) => path.join(QR_DIR, safeId(uid) + ".json");
+app.get("/api/qr", requireApi, requireTool("qr-code"), (req, res) => res.json({ qr: readJson(qrIndexFile(req.user.id), []) }));
+app.post("/api/qr", express.json({ limit: "6mb" }), requireApi, requireTool("qr-code"), (req, res) => {
+  const m = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(String(req.body.png || ""));
+  if (!m) return res.status(400).json({ error: "Expected a PNG image." });
+  const buf = Buffer.from(m[1], "base64");
+  if (buf.length > 4 * 1024 * 1024) return res.status(400).json({ error: "That image is too large (max 4 MB)." });
+  if (buf.slice(0, 8).toString("hex") !== "89504e470d0a1a0a") return res.status(400).json({ error: "That isn't a valid PNG." });
+  const list = readJson(qrIndexFile(req.user.id), []);
+  if (list.length >= 500) return res.status(400).json({ error: "You've hosted 500 QR codes — delete some first." });
+  const id = crypto.randomBytes(9).toString("base64url");
+  fs.writeFileSync(path.join(QR_FILES, id + ".png"), buf);
+  const qr = {
+    id, url: `/qr/${id}.png`,
+    name: String(req.body.name || "QR code").trim().slice(0, 80),
+    kind: String(req.body.kind || "").slice(0, 20),
+    content: String(req.body.content || "").slice(0, 2000),
+    createdAt: new Date().toISOString(),
+  };
+  list.unshift(qr);
+  writeJson(qrIndexFile(req.user.id), list);
+  res.json({ qr });
+});
+app.delete("/api/qr/:id", requireApi, requireTool("qr-code"), (req, res) => {
+  const list = readJson(qrIndexFile(req.user.id), []);
+  const q = list.find((x) => x.id === req.params.id);
+  if (!q) return res.status(404).json({ error: "QR code not found." });
+  fs.rmSync(path.join(QR_FILES, q.id + ".png"), { force: true });
+  writeJson(qrIndexFile(req.user.id), list.filter((x) => x !== q));
+  res.json({ ok: true });
+});
+function dropUserQr(uid) {
+  for (const q of readJson(qrIndexFile(uid), [])) fs.rmSync(path.join(QR_FILES, q.id + ".png"), { force: true });
+  fs.rmSync(qrIndexFile(uid), { force: true });
+}
+app.get("/qr/:id.png", (req, res, next) => {
+  const id = String(req.params.id);
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return next();
+  const file = path.join(QR_FILES, id + ".png");
+  if (!fs.existsSync(file)) return next();
+  res.set("Cache-Control", "public, max-age=31536000, immutable").type("png").sendFile(file);
+});
+
+// ---- LinkedIn post drafts (one file per user) ----
+app.get("/api/drafts", requireApi, requireTool("linkedin-post"), (req, res) => {
+  res.json({ drafts: readJson(draftsFile(req.user.id), []) });
+});
+app.post("/api/drafts", requireApi, requireTool("linkedin-post"), (req, res) => {
+  const text = String(req.body.text || "").slice(0, 5000);
+  if (!text.trim()) return res.status(400).json({ error: "Nothing to save yet." });
+  const title = String(req.body.title || "").trim().slice(0, 120) || text.trim().split("\n")[0].slice(0, 60);
+  const list = readJson(draftsFile(req.user.id), []);
+  const now = new Date().toISOString();
+  let d = req.body.id && list.find((x) => x.id === req.body.id);
+  if (d) Object.assign(d, { title, text, updatedAt: now });
+  else {
+    if (list.length >= 500) return res.status(400).json({ error: "Draft limit reached (500)." });
+    d = { id: crypto.randomUUID(), title, text, createdAt: now, updatedAt: now };
+    list.unshift(d);
+  }
+  writeJson(draftsFile(req.user.id), list);
+  res.json({ draft: d });
+});
+app.delete("/api/drafts/:id", requireApi, requireTool("linkedin-post"), (req, res) => {
+  const list = readJson(draftsFile(req.user.id), []);
+  const next = list.filter((x) => x.id !== req.params.id);
+  if (next.length === list.length) return res.status(404).json({ error: "Draft not found." });
+  writeJson(draftsFile(req.user.id), next);
+  res.json({ ok: true });
+});
+
+// ---- blogs: live RSS with cache + fallback ----
+const blogCache = {};
+const decode = (s) => String(s || "")
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const tag = (xml, name) => { const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)); return m ? decode(m[1]) : ""; };
+
+function parseFeed(xml) {
+  const items = xml.match(/<item[\s>][\s\S]*?<\/item>/g) || xml.match(/<entry[\s>][\s\S]*?<\/entry>/g) || [];
+  return items.slice(0, 12).map((it) => {
+    const html = tag(it, "content:encoded") || tag(it, "description") || tag(it, "content") || tag(it, "summary");
+    const imgs = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]).filter((u) => !/\/_\/stat|[?&]event=|width="1"/.test(u));
+    const img = imgs[0] || (it.match(/<media:thumbnail[^>]+url="([^"]+)"/) || [])[1] || "";
+    const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    let link = tag(it, "link");
+    if (!link) link = (it.match(/<link[^>]+rel="alternate"[^>]+href="([^"]+)"/) || [])[1] || "";
+    const date = tag(it, "pubDate") || tag(it, "published") || tag(it, "updated");
+    return {
+      title: tag(it, "title").trim(),
+      link: link.split("?")[0],
+      date: date ? new Date(date).toISOString().slice(0, 10) : "",
+      excerpt: text.length > 160 ? text.slice(0, 157) + "…" : text,
+      image: img,
+    };
+  }).filter((p) => p.title && p.link);
+}
+
+// Technical posts are copied from Medium into content/blog/ and read here, on vjlabs.xyz
+const localPosts = () => blog.list().map((p) => ({
+  title: p.title, link: "/blog/" + p.slug, date: p.date, excerpt: p.excerpt, image: p.cover, tags: p.tags, minutes: p.minutes,
+}));
+app.get("/blog", (req, res) => res.redirect("/blogs.html"));
+app.get("/blog/:slug", (req, res, next) => {
+  const p = blog.get(req.params.slug);
+  if (!p) return next();
+  const all = blog.list();
+  const i = all.findIndex((x) => x.slug === p.slug);
+  const newer = all[i - 1], older = all[i + 1];
+  const e = mailer.esc;
+  const date = new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(p.title)} — VJ</title><meta name="description" content="${e(p.excerpt)}">
+<meta property="og:title" content="${e(p.title)}"><meta property="og:description" content="${e(p.excerpt)}">${p.cover ? `<meta property="og:image" content="${e(p.cover)}">` : ""}
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/theme.css"><script src="/js/site.js"></script>
+<style>
+  .article { max-width: 760px; margin: 0 auto; padding: 48px 0 72px; }
+  .article h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin: 12px 0 14px; }
+  .meta { color: var(--muted); font-size: .92rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 28px; }
+  .prose { font-size: 1.08rem; line-height: 1.8; }
+  .prose h2, .prose h3 { font-size: 1.5rem; margin: 1.8em 0 .5em; line-height: 1.25; }
+  .prose h4 { font-size: 1.2rem; margin: 1.6em 0 .4em; }
+  .prose p { margin: 0 0 1.15em; }
+  .prose img { border-radius: 16px; margin: 0 auto; height: auto; }
+  .prose figure { margin: 1.8em 0; }
+  .prose figcaption { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  .prose blockquote { margin: 1.4em 0; padding: 14px 20px; border-left: 4px solid var(--y); background: var(--peach); border-radius: 0 14px 14px 0; font-style: italic; }
+  .prose pre { background: var(--ink); color: #fff; padding: 16px 18px; border-radius: 14px; overflow-x: auto; font-size: .9rem; line-height: 1.55; }
+  .prose code { font-size: .92em; background: var(--soft); padding: 1px 6px; border-radius: 6px; }
+  .prose pre code { background: none; padding: 0; }
+  .prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1.15em; }
+  .prose li { margin: .3em 0; }
+  .prose a { color: var(--link); text-decoration: underline; }
+  .prose table { border-collapse: collapse; width: 100%; margin: 1.4em 0; font-size: .95rem; }
+  .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
+  .more a { display: block; padding: 18px; } .more small { color: var(--muted); display: block; margin-bottom: 4px; }
+  @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
+</style></head><body><main class="wrap"><article class="article">
+  <a class="back-link" href="/blogs.html">← All blogs</a>
+  <div><span class="eyebrow">Technical</span></div>
+  <h1>${e(p.title)}</h1>
+  <div class="meta"><span>VJ · ${e(date)}</span><span>·</span><span>${p.minutes} min read</span>${(p.tags || []).map((t) => `<span class="pill">#${e(t)}</span>`).join("")}</div>
+  <div class="prose">${p.html}</div>
+  <nav class="more">${newer ? `<a class="card" href="/blog/${e(newer.slug)}"><small>← Newer</small><b>${e(newer.title)}</b></a>` : "<span></span>"}
+    ${older ? `<a class="card" href="/blog/${e(older.slug)}" style="text-align:right"><small>Older →</small><b>${e(older.title)}</b></a>` : ""}</nav>
+</article></main></body></html>`);
+});
+
+app.get("/api/blogs/:kind", async (req, res) => {
+  if (req.params.kind === "technical" && blog.list().length) {
+    return res.json({ home: "/blogs.html", live: true, local: true, posts: localPosts() });
+  }
+  const blogs = config("blogs.json");
+  const src = blogs[req.params.kind];
+  if (!src) return res.status(404).json({ error: "Unknown blog." });
+  const cached = blogCache[req.params.kind];
+  if (cached && Date.now() - cached.t < 30 * 60e3) return res.json(cached.data);
+  let posts = [];
+  try {
+    const r = await fetch(src.feed, { headers: { "User-Agent": "VJLabsFeedReader/1.0" }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) posts = parseFeed(await r.text());
+  } catch { /* fall back below */ }
+  const live = posts.length > 0;
+  if (!live) posts = src.fallback || [];
+  const data = { home: src.home, live, posts };
+  blogCache[req.params.kind] = { t: live ? Date.now() : Date.now() - 25 * 60e3, data };
+  res.json(data);
+});
+
+// ---- static site ----
+// Setup status (no secrets): open /api/health to see if the database and email are configured
+const SETTINGS = ["NODE_ENV", "APP_URL", "DB_NAME", "DB_USER", "DB_PASSWORD", "SMTP_HOST", "SMTP_PASS", "SUPERADMIN_EMAIL"]; // SMTP_USER defaults to hello@vjlabs.xyz
+app.get("/api/health", (req, res) => res.json({
+  ok: dbStatus === "ok", node: process.version, accounts: users.kind, database: dbStatus,
+  email: mailer.enabled() ? "smtp" : "not configured (SMTP_PASS missing)",
+  lastEmail: mailer.lastResult(),
+  appUrl: process.env.APP_URL ? "set" : "not set", mode: process.env.NODE_ENV || "development",
+  // names only — never values
+  missingSettings: SETTINGS.filter((k) => !process.env[k]),
+}));
+app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"] }));
+app.use((req, res) => res.status(404).sendFile(path.join(ROOT, "public", "404.html")));
+
+// Errors: log, and return JSON for API calls
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) return next(err);
+  res.status(500);
+  if (req.path.startsWith("/api/")) return res.json({ error: "Something went wrong on our side. Please try again." });
+  res.send("Something went wrong on our side. Please try again.");
+});
+
+// Start the web server even if the database is down, so the portfolio pages always work.
+// Sign-in retries the database every 30 seconds until it connects.
+// If SUPERADMIN_PASSWORD is set (Setup Node.js App → environment variables), make sure the
+// "superadmin" login exists with that password. Remove the variable afterwards if you like.
+async function ensureSuperadmin() {
+  const pw = process.env.SUPERADMIN_PASSWORD;
+  if (!pw) return;
+  if (pw.length < 8) return console.error("SUPERADMIN_PASSWORD must be at least 8 characters — ignored.");
+  const login = (process.env.SUPERADMIN_LOGIN || "superadmin").trim().toLowerCase();
+  const fields = { ...hashPassword(pw), role: "superadmin", status: "approved", emailVerified: true };
+  const existing = await users.byLogin(login);
+  if (existing) {
+    if (!verifyPassword(pw, existing) || existing.role !== "superadmin") await users.update(existing.id, fields);
+  } else {
+    const isEmail = login.includes("@");
+    await users.create({ id: crypto.randomUUID(), name: "Superadmin", email: isEmail ? login : null, username: isEmail ? null : login, ...fields, createdAt: new Date().toISOString() });
+  }
+  console.log(`Superadmin "${login}" is ready.`);
+}
+function connectDb() {
+  users.init()
+    .then(ensureSuperadmin)
+    .then(() => { dbStatus = "ok"; console.log(`Accounts: ${users.kind} ready`); })
+    .catch((e) => {
+      dbStatus = `error ${e.code || ""}`.trim();
+      const msg = `Database error: ${e.code || ""} ${e.message || ""}`.trim() + " (check DB_NAME, DB_USER, DB_PASSWORD and that the user has ALL PRIVILEGES on the database). Retrying in 30s.";
+      console.error(msg);
+      try { fs.appendFileSync(path.join(ROOT, "startup.log"), `[${new Date().toISOString()}] ERROR: ${msg}\n`); } catch {}
+      setTimeout(connectDb, 30e3);
+    });
+}
+connectDb();
+// Pick up new Medium posts automatically (on start, then twice a day). Set BLOG_SYNC=off to stop.
+function syncBlog() {
+  blog.sync({ log: () => {} })
+    .then((r) => { if (r.added || r.updated) console.log(`Blog sync: ${r.added} added, ${r.updated} updated.`); })
+    .catch((e) => console.error("Blog sync failed:", e.message));
+}
+if (process.env.BLOG_SYNC !== "off") { setTimeout(syncBlog, 15e3); setInterval(syncBlog, 12 * 36e5).unref(); }
+app.listen(PORT, () => console.log(`VJ Labs running at http://localhost:${PORT} (accounts: ${users.kind}, email: ${mailer.enabled() ? "SMTP" : "outbox folder"})`));

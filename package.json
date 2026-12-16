@@ -1,0 +1,22 @@
+{
+  "name": "vjlabs",
+  "version": "1.0.0",
+  "description": "VJ portfolio, books, blogs, Idea2PoC, games and login-protected Microtools",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-superadmin.js",
+    "check": "node scripts/check-setup.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.26.3",
+    "nodemailer": "^10.6.5",
+    "sanitize-html": "^2.18.2"
+  }
+}

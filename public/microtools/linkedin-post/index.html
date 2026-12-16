@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>LinkedIn Post Composer — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <script src="/js/tool-gate.js"></script>
+  <style>
+    .composer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px; margin-top: 28px; align-items: start; }
+    @media (max-width: 960px) { .composer { grid-template-columns: 1fr; } }
+    .bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .bar button { border: 1px solid var(--line); background: var(--white); border-radius: 10px; padding: 7px 11px; font: 600 .86rem var(--font); cursor: pointer; color: var(--text); }
+    .bar button:hover { background: var(--soft); border-color: var(--accent); }
+    .bar .sep { width: 1px; background: var(--line); margin: 0 4px; }
+    #text { min-height: 340px; resize: vertical; font-size: 1rem; line-height: 1.55; margin: 0; }
+    .counts { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+    .counts b { color: var(--text); }
+    .counts .over { color: var(--danger); }
+    .meter { height: 6px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .meter i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+    .emojis { display: flex; gap: 4px; flex-wrap: wrap; }
+    .emojis button { font-size: 1.1rem; padding: 4px 7px; }
+    .tips { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: .88rem; }
+    .tips li { display: flex; gap: 8px; }
+    .preview { position: sticky; top: 92px; }
+    .post { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .who { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+    .who .av { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 800; }
+    .who b { display: block; line-height: 1.2; }
+    .who small { color: var(--muted); }
+    .body { white-space: pre-wrap; word-break: break-word; font-size: .95rem; line-height: 1.5; }
+    .body .more { color: var(--muted); font-weight: 700; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; }
+    .body .tag { color: var(--link); font-weight: 600; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .drafts { margin-top: 24px; }
+    .draft { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+    .draft button.open { background: none; border: 0; text-align: left; font: 600 .92rem var(--font); color: var(--text); cursor: pointer; padding: 0; flex: 1; }
+    .draft small { color: var(--muted); display: block; font-weight: 400; }
+    select { margin: 0; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .row > * { flex: 1; min-width: 180px; }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Microtool</span></div>
+  <h1 style="font-size:2rem">✍️ <span class="hl">LinkedIn Post Composer</span></h1>
+  <p class="lead">Write, format and preview a LinkedIn post — bold and italic text, bullets, emojis and hashtags — then copy it or open LinkedIn with it filled in. Drafts save to your account.</p>
+
+  <div class="composer">
+    <section class="card">
+      <div class="row" style="margin-bottom:12px">
+        <select id="template" aria-label="Start from a template">
+          <option value="">Start from a template…</option>
+          <option value="announce">📣 Announcement</option>
+          <option value="lesson">💡 Lesson learned</option>
+          <option value="event">🎤 Event recap</option>
+          <option value="hiring">🤝 We're hiring</option>
+          <option value="launch">🚀 Product launch</option>
+        </select>
+        <button class="btn small ghost" type="button" id="new" style="flex:0" data-preview-ok>New post</button>
+      </div>
+      <div class="bar" role="toolbar" aria-label="Formatting">
+        <button type="button" data-style="bold" title="Bold the selected text"><b>B</b> Bold</button>
+        <button type="button" data-style="italic" title="Italicise the selected text"><i>I</i> Italic</button>
+        <button type="button" data-style="bolditalic" title="Bold italic"><b><i>BI</i></b></button>
+        <button type="button" data-style="plain" title="Remove bold/italic from selection">Clear</button>
+        <span class="sep"></span>
+        <button type="button" data-list="•" title="Bullet the selected lines">• Bullets</button>
+        <button type="button" data-list="→" title="Arrow list">→ Arrows</button>
+        <button type="button" data-list="num" title="Numbered list">1. Numbers</button>
+        <button type="button" id="spacer" title="Add a blank line between paragraphs">¶ Space out</button>
+      </div>
+      <div class="bar emojis" id="emojis" aria-label="Insert emoji"></div>
+      <textarea id="text" placeholder="Start with a strong first line — it's all people see before “…see more”." aria-label="Post text"></textarea>
+      <div class="meter"><i id="meter"></i></div>
+      <p class="counts" id="counts"></p>
+      <div class="field" style="margin-top:14px">
+        <label for="tags">Hashtags</label>
+        <div class="row"><input id="tags" placeholder="innovation, ai, startups" style="margin:0"><button class="btn small ghost" type="button" id="addTags" style="flex:0" data-preview-ok>Add to post</button></div>
+      </div>
+      <ul class="tips" id="tips"></ul>
+    </section>
+
+    <aside class="preview">
+      <span class="pill" style="margin-bottom:10px;display:inline-block">Preview</span>
+      <div class="post">
+        <div class="who"><span class="av" id="av">VJ</span><div><b id="pname">You</b><small>now · 🌐</small></div></div>
+        <div class="body" id="body"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="copy">Copy post</button>
+        <button class="btn ghost" type="button" id="share">Open in LinkedIn ↗</button>
+        <button class="btn ghost" type="button" id="save">Save draft</button>
+      </div>
+      <p class="status" id="status"></p>
+      <div class="card drafts">
+        <h3 style="font-size:1.05rem;margin:0 0 6px">Your drafts</h3>
+        <div id="drafts"><p class="status">Loading…</p></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = VJ.esc;
+  const LIMIT = 3000, FOLD = 210;
+  const ta = $("text");
+  let drafts = [], draftId = null, KEY = null; // autosave key is per user
+  const toLogin = () => (location.href = "/login.html?next=" + encodeURIComponent(location.pathname));
+  const setStatus = (msg, kind = "") => { $("status").className = "status " + kind; $("status").textContent = msg; };
+
+  // ---- Unicode styling (sans-serif bold / italic / bold-italic) ----
+  const STYLES = { bold: [0x1d5d4, 0x1d5ee, 0x1d7ec], italic: [0x1d608, 0x1d622, null], bolditalic: [0x1d63c, 0x1d656, 0x1d7ec] };
+  const toPlain = new Map();
+  for (const [A, a, d] of Object.values(STYLES)) {
+    for (let i = 0; i < 26; i++) { toPlain.set(String.fromCodePoint(A + i), String.fromCharCode(65 + i)); toPlain.set(String.fromCodePoint(a + i), String.fromCharCode(97 + i)); }
+    if (d) for (let i = 0; i < 10; i++) toPlain.set(String.fromCodePoint(d + i), String(i));
+  }
+  const plain = (s) => [...s].map((c) => toPlain.get(c) || c).join("");
+  function stylize(s, style) {
+    s = plain(s);
+    if (style === "plain") return s;
+    const [A, a, d] = STYLES[style];
+    return [...s].map((c) => {
+      const n = c.charCodeAt(0);
+      if (n >= 65 && n <= 90) return String.fromCodePoint(A + n - 65);
+      if (n >= 97 && n <= 122) return String.fromCodePoint(a + n - 97);
+      if (d && n >= 48 && n <= 57) return String.fromCodePoint(d + n - 48);
+      return c;
+    }).join("");
+  }
+  function replaceSelection(fn, wholeLines = false) {
+    let s = ta.selectionStart, e = ta.selectionEnd;
+    if (wholeLines) { s = ta.value.lastIndexOf("\n", s - 1) + 1; const n = ta.value.indexOf("\n", e); e = n < 0 ? ta.value.length : n; }
+    if (s === e && !wholeLines) return setStatus("Select some text first, then pick a style.", "error");
+    const out = fn(ta.value.slice(s, e));
+    ta.setRangeText(out, s, e, "select");
+    ta.focus(); update();
+  }
+  document.querySelectorAll("[data-style]").forEach((b) => b.addEventListener("click", () => replaceSelection((t) => stylize(t, b.dataset.style))));
+  document.querySelectorAll("[data-list]").forEach((b) => b.addEventListener("click", () => replaceSelection((t) => {
+    let i = 0;
+    return t.split("\n").map((line) => {
+      const clean = line.replace(/^\s*(•|→|\d+\.)\s*/, "");
+      if (!clean.trim()) return line;
+      return (b.dataset.list === "num" ? `${++i}.` : b.dataset.list) + " " + clean;
+    }).join("\n");
+  }, true)));
+  $("spacer").addEventListener("click", () => { ta.value = ta.value.replace(/\n{2,}/g, "\n").replace(/\n/g, "\n\n"); update(); });
+
+  const EMOJI = ["🚀", "💡", "🎯", "✅", "🙌", "👏", "🔥", "📣", "🤝", "📈", "🧠", "❤️", "🙏", "👉", "⭐", "🎉"];
+  $("emojis").innerHTML = EMOJI.map((e) => `<button type="button" data-emoji="${e}" aria-label="Insert ${e}">${e}</button>`).join("");
+  $("emojis").addEventListener("click", (e) => { const em = e.target.closest("[data-emoji]"); if (em) { ta.setRangeText(em.dataset.emoji, ta.selectionStart, ta.selectionEnd, "end"); ta.focus(); update(); } });
+
+  $("addTags").addEventListener("click", () => {
+    const tags = $("tags").value.split(/[,\s]+/).map((t) => t.replace(/^#/, "").replace(/[^\p{L}\p{N}_]/gu, "")).filter(Boolean);
+    if (!tags.length) return;
+    const have = new Set((ta.value.match(/#[\p{L}\p{N}_]+/gu) || []).map((t) => t.toLowerCase()));
+    const add = tags.map((t) => "#" + t).filter((t) => !have.has(t.toLowerCase()));
+    if (add.length) ta.value = ta.value.replace(/\s+$/, "") + "\n\n" + add.join(" ");
+    $("tags").value = ""; update();
+  });
+
+  // ---- templates ----
+  const TPL = {
+    announce: "📣 Some news I'm excited to share:\n\n[What happened, in one sentence]\n\nWhy it matters:\n• [Reason 1]\n• [Reason 2]\n• [Reason 3]\n\nThank you to [people] for making this possible. 🙏",
+    lesson: "I got [something] wrong for years.\n\nHere's what I learned:\n\n1. [Lesson]\n2. [Lesson]\n3. [Lesson]\n\nThe biggest one? [Takeaway].\n\nWhat would you add? 👇",
+    event: "🎤 Had a great time at [event] today.\n\nMy top 3 takeaways:\n\n→ [Takeaway]\n→ [Takeaway]\n→ [Takeaway]\n\nThanks [organisers] for having me — and to everyone who stopped by to chat.",
+    hiring: "🤝 We're hiring!\n\nRole: [Title]\nWhere: [City / Remote]\n\nYou'll:\n• [Responsibility]\n• [Responsibility]\n\nYou might be a fit if:\n• [Skill]\n• [Skill]\n\nDM me or apply here: [link]",
+    launch: "🚀 Today we're launching [product].\n\nThe problem: [one line]\nOur answer: [one line]\n\nWhat you can do with it:\n✅ [Feature]\n✅ [Feature]\n✅ [Feature]\n\nTry it: [link] — I'd love your feedback.",
+  };
+  $("template").addEventListener("change", (e) => {
+    const t = TPL[e.target.value]; e.target.value = "";
+    if (!t) return;
+    if (ta.value.trim() && !confirm("Replace what you've written with this template?")) return;
+    ta.value = t; draftId = null; update(); ta.focus();
+  });
+  $("new").addEventListener("click", () => {
+    if (ta.value.trim() && !confirm("Start a new post? Unsaved changes will be lost.")) return;
+    ta.value = ""; draftId = null; update(); ta.focus();
+  });
+
+  // ---- preview + counts ----
+  let expanded = false;
+  const fmt = (s) => s.split(/(#[\p{L}\p{N}_]+)/u).map((p, i) => i % 2 ? `<span class="tag">${esc(p)}</span>` : esc(p)).join("");
+  function update() {
+    const v = ta.value, n = [...v].length;
+    const words = (plain(v).match(/\S+/g) || []).length;
+    const firstLine = v.split("\n")[0];
+    $("meter").style.width = Math.min(100, (n / LIMIT) * 100) + "%";
+    $("counts").innerHTML = `<span class="${n > LIMIT ? "over" : ""}"><b>${n}</b> / ${LIMIT} characters</span><span><b>${words}</b> words</span><span><b>${Math.max(1, Math.round(words / 230))}</b> min read</span><span><b>${(v.match(/#[\p{L}\p{N}_]+/gu) || []).length}</b> hashtags</span>`;
+    const tips = [];
+    if (n > LIMIT) tips.push(["⚠️", `Too long — LinkedIn allows ${LIMIT} characters. Trim ${n - LIMIT}.`]);
+    if (firstLine.length > 120) tips.push(["💡", "Your first line is long. A short hook (under ~120 characters) gets more people to tap “see more”."]);
+    if ((v.match(/#[\p{L}\p{N}_]+/gu) || []).length > 5) tips.push(["💡", "More than 5 hashtags can look spammy — 3 to 5 is plenty."]);
+    if (/[\u{1d5d4}-\u{1d7ff}]/u.test(v)) tips.push(["♿", "Bold/italic are special Unicode letters: screen readers may read them oddly and they don't show in search. Use them sparingly."]);
+    $("tips").innerHTML = tips.map(([i, t]) => `<li><span>${i}</span><span>${esc(t)}</span></li>`).join("");
+    const chars = [...v];
+    const folded = !expanded && (chars.length > FOLD || v.split("\n").length > 3);
+    let shown = v;
+    if (folded) { shown = chars.slice(0, FOLD).join(""); shown = shown.split("\n").slice(0, 3).join("\n").replace(/\s+$/, ""); }
+    $("body").innerHTML = v.trim() ? fmt(shown) + (folded ? `… <button class="more" id="more">see more</button>` : "")
+      : `<span style="color:var(--muted)">Your post preview appears here.</span>`;
+    if (KEY) localStorage.setItem(KEY, JSON.stringify({ text: v, draftId }));
+  }
+  $("body").addEventListener("click", (e) => { if (e.target.id === "more") { expanded = true; update(); } });
+  ta.addEventListener("input", () => { expanded = false; update(); });
+
+  // ---- copy / share ----
+  async function copyText() {
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch { ta.select(); document.execCommand("copy"); }
+  }
+  $("copy").addEventListener("click", async () => {
+    if (!ta.value.trim()) return setStatus("Write something first.", "error");
+    await copyText(); setStatus("Copied — paste it into LinkedIn.", "success");
+  });
+  $("share").addEventListener("click", async () => {
+    if (!ta.value.trim()) return setStatus("Write something first.", "error");
+    await copyText();
+    window.open("https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(ta.value), "_blank", "noopener");
+    setStatus("Opened LinkedIn. The text is also copied, in case it doesn't fill in — just paste.", "success");
+  });
+
+  // ---- drafts ----
+  const when = (iso) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  function renderDrafts() {
+    $("drafts").innerHTML = drafts.length ? drafts.map((d) => `<div class="draft">
+        <button class="open" data-open="${d.id}">${esc(plain(d.title))}<small>${when(d.updatedAt)}${d.id === draftId ? " · editing" : ""}</small></button>
+        <button class="btn small danger" data-del="${d.id}">Delete</button></div>`).join("")
+      : `<p class="status">No drafts yet. Click “Save draft” to keep one.</p>`;
+  }
+  $("save").addEventListener("click", async () => {
+    if (!ta.value.trim()) return setStatus("Write something first.", "error");
+    try {
+      const { draft } = await VJ.api("/api/drafts", { method: "POST", body: { id: draftId, text: ta.value } });
+      drafts = [draft, ...drafts.filter((d) => d.id !== draft.id)];
+      draftId = draft.id; renderDrafts(); update();
+      setStatus("Draft saved.", "success");
+    } catch (err) { if (err.status === 401) return toLogin(); setStatus(err.message, "error"); }
+  });
+  $("drafts").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button"); if (!btn) return;
+    if (btn.dataset.open) {
+      if (ta.value.trim() && draftId !== btn.dataset.open && !confirm("Open this draft? Unsaved changes will be lost.")) return;
+      const d = drafts.find((x) => x.id === btn.dataset.open);
+      ta.value = d.text; draftId = d.id; expanded = false; update(); renderDrafts();
+    }
+    if (btn.dataset.del) {
+      if (!confirm("Delete this draft? This can't be undone.")) return;
+      try {
+        await VJ.api("/api/drafts/" + btn.dataset.del, { method: "DELETE" });
+        drafts = drafts.filter((d) => d.id !== btn.dataset.del);
+        if (draftId === btn.dataset.del) draftId = null;
+        renderDrafts();
+      } catch (err) { alert(err.message); }
+    }
+  });
+
+  // ---- init ----
+  update();
+  VJ.gate.then(({ user: u, preview }) => {
+    if (preview) { $("drafts").innerHTML = '<p class="status">Sign in to save and reopen drafts.</p>'; return; }
+    KEY = "vj-li-current-" + u.id;
+    try { const cur = JSON.parse(localStorage.getItem(KEY) || "null"); if (cur && !ta.value) { ta.value = cur.text || ""; draftId = cur.draftId || null; update(); } } catch {}
+    $("pname").textContent = u.name;
+    $("av").textContent = u.name.trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  });
+  VJ.gate.then(({ preview }) => { if (!preview) VJ.api("/api/drafts").then((d) => { drafts = d.drafts; renderDrafts(); }).catch(toLogin); });
+</script>
+</body>
+</html>

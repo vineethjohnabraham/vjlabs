@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Admin — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0; }
+    .kpis .card b { display: block; font-size: 2.2rem; line-height: 1; }
+    .kpis .card span { color: var(--muted); font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); font-size: .93rem; }
+    th { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+    td.actions { text-align: right; white-space: nowrap; }
+    .you { font-size: .75rem; margin-left: 6px; }
+    tr.main td { border-bottom: 0; padding-bottom: 4px; }
+    tr.tools-row td { padding-top: 0; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .chips .lbl { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+    .chip { border: 1px solid var(--line); background: var(--white); color: var(--muted); border-radius: 999px; padding: 4px 11px; font: 600 .8rem var(--font); cursor: pointer; }
+    .chip:hover { border-color: var(--accent); }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+    .chip.asked:not(.on) { border-style: dashed; border-color: var(--y-deep); color: var(--y-deep); }
+    .legend { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
+    @media (max-width: 700px) { .kpis { grid-template-columns: 1fr; } .hide-sm { display: none; } }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Superadmin</span></div>
+  <h1 style="font-size:2rem">🛡️ <span class="hl">Admin</span></h1>
+  <p class="lead">Everyone who has signed up for Microtools. New accounts verify their email, then wait here for your approval. You can see account details and contact counts, but not anyone's contacts.</p>
+
+  <div class="kpis">
+    <div class="card"><b id="kPending">–</b><span>Waiting for approval</span></div>
+    <div class="card"><b id="kUsers">–</b><span>Accounts</span></div>
+    <div class="card"><b id="kAdmins">–</b><span>Superadmins</span></div>
+    <div class="card"><b id="kContacts">–</b><span>Contacts saved (all users)</span></div>
+  </div>
+
+  <div class="card" style="overflow-x:auto">
+    <p class="legend">Click a tool to give or take away access. <span class="chip on" style="cursor:default">Has access</span> <span class="chip asked" style="cursor:default">★ Asked for it</span> <span class="chip" style="cursor:default">No access</span></p>
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Role</th><th class="hide-sm">Joined</th><th class="hide-sm">Contacts</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7"><div class="spinner"></div></td></tr></tbody>
+    </table>
+    <p class="status" id="status"></p>
+  </div>
+  <h2 style="font-size:1.5rem;margin:40px 0 6px">🛠️ Microtool requests</h2>
+  <p class="lead" style="margin-bottom:16px">Requests sent through “Request a Microtool”. Reply from your email — each one came with the sender as reply-to.</p>
+  <div id="ideas"><div class="spinner"></div></div>
+</main>
+<script>
+  const esc = VJ.esc;
+  let me = null, users = [], tools = [];
+  function toolChips(u) {
+    if (u.role === "superadmin") return '<div class="chips"><span class="lbl">Tools</span><span class="chip on" style="cursor:default">All tools (superadmin)</span></div>';
+    return `<div class="chips"><span class="lbl">Tools</span>${tools.map((t) => {
+      const on = u.tools.includes(t.id), asked = (u.requestedTools || []).includes(t.id);
+      return `<button class="chip ${on ? "on" : ""} ${asked ? "asked" : ""}" data-user="${u.id}" data-tool="${esc(t.id)}" title="${on ? "Click to remove access" : "Click to give access"}">${esc(t.icon || "")} ${esc(t.name)}${asked ? " ★" : ""}</button>`;
+    }).join("")}</div>`;
+  }
+
+  function statusPill(u) {
+    if (u.role === "superadmin") return '<span class="pill solid">active</span>';
+    if (u.status === "approved") return '<span class="pill solid">approved</span>';
+    if (u.status === "rejected") return '<span class="pill">rejected</span>';
+    return u.emailVerified ? '<span class="pill" style="border-color:var(--y-deep);color:var(--y-deep)">waiting for you</span>' : '<span class="pill">email not verified</span>';
+  }
+
+  function render() {
+    document.getElementById("kUsers").textContent = users.length;
+    document.getElementById("kPending").textContent = users.filter((u) => u.status === "pending" && u.emailVerified).length;
+    const order = (u) => (u.status === "pending" ? (u.emailVerified ? 0 : 1) : 2);
+    users.sort((a, b) => order(a) - order(b) || String(b.createdAt).localeCompare(String(a.createdAt)));
+    document.getElementById("kAdmins").textContent = users.filter((u) => u.role === "superadmin").length;
+    document.getElementById("kContacts").textContent = users.reduce((s, u) => s + u.contacts, 0);
+    document.getElementById("rows").innerHTML = users.map((u) => {
+      const self = me && u.id === me.id;
+      return `<tr class="main">
+        <td>${esc(u.name)}${self ? '<span class="pill solid you">You</span>' : ""}</td>
+        <td>${esc(u.email)}</td>
+        <td>${statusPill(u)}</td>
+        <td><span class="pill ${u.role === "superadmin" ? "solid" : ""}">${esc(u.role)}</span></td>
+        <td class="hide-sm">${u.createdAt ? new Date(u.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
+        <td class="hide-sm">${u.contacts}</td>
+        <td class="actions">${self ? "" : `
+          ${u.status !== "approved" ? `<button class="btn small" data-status="${u.id}" data-to="approved">Approve</button>` : ""}
+          ${u.status === "pending" ? `<button class="btn small ghost" data-status="${u.id}" data-to="rejected">Reject</button>` : ""}
+          ${u.status === "approved" && u.role !== "superadmin" ? `<button class="btn small ghost" data-status="${u.id}" data-to="rejected">Revoke</button>` : ""}
+          <button class="btn small ghost" data-role="${u.id}" data-to="${u.role === "superadmin" ? "user" : "superadmin"}">${u.role === "superadmin" ? "Make user" : "Make superadmin"}</button>
+          <button class="btn small danger" data-del="${u.id}">Delete</button>`}</td>
+      </tr>
+      <tr class="tools-row"><td colspan="7">${toolChips(u)}</td></tr>`;
+    }).join("");
+  }
+
+  async function load() {
+    try {
+      me = await VJ.me();
+      [users, tools] = await Promise.all([
+        VJ.api("/api/admin/users").then((d) => d.users),
+        VJ.api("/api/admin/tools").then((d) => d.tools),
+      ]);
+      render();
+    } catch (e) {
+      if (e.status === 403) location.href = "/microtools/";
+      else document.getElementById("status").textContent = e.message;
+    }
+  }
+
+  document.getElementById("rows").addEventListener("click", async (e) => {
+    const chip = e.target.closest(".chip[data-tool]");
+    if (chip) {
+      const u = users.find((x) => x.id === chip.dataset.user);
+      const id = chip.dataset.tool;
+      const next = u.tools.includes(id) ? u.tools.filter((x) => x !== id) : [...u.tools, id];
+      chip.disabled = true;
+      try {
+        const r = await VJ.api(`/api/admin/users/${u.id}/tools`, { method: "PUT", body: { tools: next } });
+        u.tools = r.user.tools; render();
+        const st = document.getElementById("status"); st.className = "status success";
+        st.textContent = `${u.name}: ${u.tools.length ? tools.filter((t) => u.tools.includes(t.id)).map((t) => t.name).join(", ") : "no tools"}`;
+      } catch (err) { chip.disabled = false; alert(err.message); }
+      return;
+    }
+    const { role, to, del, status } = e.target.dataset;
+    const st = document.getElementById("status");
+    try {
+      if (role) {
+        await VJ.api(`/api/admin/users/${role}/role`, { method: "PUT", body: { role: to } });
+      }
+      if (status) {
+        await VJ.api(`/api/admin/users/${status}/status`, { method: "PUT", body: { status: to } });
+      }
+      if (del) {
+        const u = users.find((x) => x.id === del);
+        if (!confirm(`Delete ${u.email} and all of their data (contacts, links, drafts)? This can't be undone.`)) return;
+        await VJ.api(`/api/admin/users/${del}`, { method: "DELETE" });
+      }
+      if (role || del || status) { st.className = "status success"; st.textContent = "Saved."; load(); }
+    } catch (err) { st.className = "status error"; st.textContent = err.message; }
+  });
+
+  load();
+
+  // ---- tool ideas ----
+  const STATUS = ["new", "planned", "built", "declined"];
+  async function loadIdeas() {
+    const box = document.getElementById("ideas");
+    try {
+      const { requests } = await VJ.api("/api/admin/tool-requests");
+      box.innerHTML = requests.length ? requests.map((r) => `<div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:start">
+          <div><b style="font-size:1.05rem">${esc(r.title)}</b><br><small style="color:var(--muted)">${esc(r.name)} · <a href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your tool idea: " + r.title)}">${esc(r.email)}</a> · ${new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })} · ${esc({ daily: "every day", weekly: "every week", monthly: "every month", sometimes: "now and then" }[r.often] || "")}</small></div>
+          <div style="display:flex;gap:6px;align-items:center"><select data-idea="${r.id}" style="width:auto;margin:0;padding:6px 10px">${STATUS.map((s) => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select>
+          <button class="btn small danger" data-idea-del="${r.id}">Delete</button></div></div>
+        <p style="white-space:pre-wrap;margin:10px 0 0;color:var(--text)">${esc(r.details)}</p>${r.extra ? `<p style="white-space:pre-wrap;margin:8px 0 0">${esc(r.extra)}</p>` : ""}</div>`).join("")
+        : '<p class="empty">No ideas yet. Share /microtools/build-a-tool/ to collect some.</p>';
+    } catch (e) { box.innerHTML = `<p class="status error">${esc(e.message)}</p>`; }
+  }
+  document.getElementById("ideas").addEventListener("change", async (e) => {
+    if (!e.target.dataset.idea) return;
+    await VJ.api("/api/admin/tool-requests/" + e.target.dataset.idea, { method: "PUT", body: { status: e.target.value } }).catch((err) => alert(err.message));
+  });
+  document.getElementById("ideas").addEventListener("click", async (e) => {
+    const id = e.target.dataset.ideaDel;
+    if (!id || !confirm("Delete this idea? This can't be undone.")) return;
+    await VJ.api("/api/admin/tool-requests/" + id, { method: "DELETE" }).catch((err) => alert(err.message));
+    loadIdeas();
+  });
+  loadIdeas();
+</script>
+</body>
+</html>

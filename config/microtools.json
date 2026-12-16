@@ -1,0 +1,67 @@
+[
+  {
+    "id": "prompt-builder",
+    "name": "Prompt Builder",
+    "icon": "✨",
+    "desc": "Compose structured, high-quality prompts for AI assistants.",
+    "url": "/microtools/prompt-builder/"
+  },
+  {
+    "id": "contacts",
+    "name": "Contacts",
+    "icon": "📇",
+    "desc": "Your private address book — name, phone, LinkedIn, company, family and notes.",
+    "url": "/microtools/contacts/"
+  },
+  {
+    "id": "ping-whatsapp",
+    "name": "PingWhatsApp",
+    "icon": "💬",
+    "desc": "Type a number and jump straight into a WhatsApp chat — no need to save it.",
+    "url": "/microtools/ping-whatsapp/"
+  },
+  {
+    "id": "teams-tag",
+    "name": "Teams Tag",
+    "icon": "👥",
+    "desc": "Paste one or many emails (or an Excel sheet) and ping them in Microsoft Teams.",
+    "url": "/microtools/teams-tag/"
+  },
+  {
+    "id": "links",
+    "name": "Links",
+    "icon": "🔗",
+    "desc": "Save the links you use every day and turn any of them into a short link you can share, with click counts.",
+    "url": "/microtools/links/"
+  },
+  {
+    "id": "linkedin-post",
+    "name": "LinkedIn Post Composer",
+    "icon": "✍️",
+    "desc": "Write, format and preview LinkedIn posts — bold, bullets, emojis, hashtags — and save drafts.",
+    "url": "/microtools/linkedin-post/"
+  },
+  {
+    "id": "qr-code",
+    "name": "QR Code Creator",
+    "icon": "🔳",
+    "desc": "Make good-looking QR codes for links, Wi-Fi, contacts and more — pick a design, add your logo, download or host it.",
+    "url": "/microtools/qr-code/"
+  },
+  {
+    "id": "build-a-tool",
+    "name": "Request a Microtool",
+    "icon": "🛠️",
+    "desc": "Don't see what you need? Describe the tool you wish existed and VJ may build it.",
+    "url": "/microtools/build-a-tool/",
+    "public": true
+  },
+  {
+    "id": "admin",
+    "name": "Admin",
+    "icon": "🛡️",
+    "desc": "Superadmin only — see everyone who has signed up, manage roles and remove accounts.",
+    "url": "/microtools/admin/",
+    "role": "superadmin"
+  }
+]

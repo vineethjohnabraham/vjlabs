@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Sign in — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    .auth { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 72px 0; }
+    .auth-card { max-width: 440px; width: 100%; justify-self: end; padding: 32px; }
+    .auth-card .tabs { margin: 0 0 24px; width: 100%; }
+    .auth-card .tab { flex: 1; }
+    .auth-card .btn { width: 100%; margin-top: 6px; }
+    .toolpick { border: 0; padding: 0; margin: 0 0 14px; }
+    .toolpick legend { font-size: .86rem; font-weight: 700; margin-bottom: 8px; padding: 0; }
+    #toolList { display: grid; gap: 6px; }
+    #toolList label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; font-size: .9rem; margin: 0; cursor: pointer; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+    #toolList label:has(input:checked) { border-color: var(--accent); background: var(--soft); }
+    #toolList input { width: auto; margin-top: 3px; }
+    #toolList small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+    .perks { list-style: none; padding: 0; margin: 24px 0 0; }
+    .perks li { padding: 10px 0 10px 34px; position: relative; color: var(--muted); }
+    .perks li::before { content: "✓"; position: absolute; left: 0; top: 9px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+    @media (max-width: 860px) { .auth { grid-template-columns: 1fr; } .auth-card { justify-self: stretch; max-width: none; } }
+  </style>
+</head>
+<body>
+<main class="wrap auth">
+  <div>
+    <span class="eyebrow">Microtools</span>
+    <h1 style="font-size:clamp(2rem,4.5vw,3rem)">Small tools.<br><span class="hl">Big time-savers.</span></h1>
+    <p class="lead">Create a free account to use the Microtools — verify your email and you'll be approved shortly. Your data stays in your own private space — nobody else can see it.</p>
+    <ul class="perks">
+      <li>Private contacts book, stored separately for every user</li>
+      <li>One-tap WhatsApp and Microsoft Teams pings</li>
+      <li>Prompt Builder for better AI conversations</li>
+    </ul>
+  </div>
+
+  <div class="card auth-card">
+    <div class="tabs" data-tabs role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-panel="signin">Sign in</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="signup">Sign up</button>
+    </div>
+
+    <form id="signin" class="tab-panel" novalidate>
+      <div class="field"><label for="li-email">Email or username</label><input id="li-email" name="email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="status" role="status"></p>
+      <button class="btn ghost small" type="button" id="resend" hidden>Resend verification email</button>
+    </form>
+
+    <form id="signup" class="tab-panel" hidden novalidate>
+      <div class="field"><label for="su-name">Full name</label><input id="su-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="su-pass">Password <small>(min 8 characters)</small></label><input id="su-pass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+      <fieldset class="field toolpick">
+        <legend>Which Microtools would you like to use?</legend>
+        <div id="toolList"><span class="status">Loading tools…</span></div>
+      </fieldset>
+      <button class="btn" type="submit">Create account</button>
+      <p class="status" role="status"></p>
+      <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">We'll email you a link to verify your address. Then VJ approves your account and the tools you picked — you'll get an email when you're in.</p>
+    </form>
+  </div>
+</main>
+<script>
+  const params = new URLSearchParams(location.search);
+  const next = (() => {
+    const n = params.get("next") || "/microtools/";
+    return n.startsWith("/") && !n.startsWith("//") ? n : "/microtools/";
+  })();
+  const say = (form, msg, kind = "") => { const st = document.querySelector("#" + form + " .status"); st.className = "status " + kind; st.textContent = msg; };
+
+  VJ.me().then((u) => { if (u) location.replace(next); });
+
+  // Tools to choose from at sign-up (pre-tick one if they came from a tool's page)
+  const wanted = (next.match(/^\/microtools\/([^/]+)\//) || [])[1];
+  VJ.api("/api/tools").then((tools) => {
+    document.getElementById("toolList").innerHTML = tools.map((t) => {
+      const on = t.url === `/microtools/${wanted}/`;
+      return `<label><input type="checkbox" name="tools" value="${VJ.esc(t.id)}" ${on ? "checked" : ""}><span>${VJ.esc(t.icon || "")} ${VJ.esc(t.name)}<small>${VJ.esc(t.desc)}</small></span></label>`;
+    }).join("");
+  }).catch(() => { document.getElementById("toolList").textContent = "Couldn't load the tool list — please refresh."; });
+
+  // Messages after clicking an email link
+  const NOTICES = {
+    verified: ["success", "Email verified ✓ Your account is now waiting for approval — you'll get an email as soon as it's approved."],
+    "verified-approved": ["success", "Email verified ✓ You can sign in now."],
+    badlink: ["error", "That verification link isn't valid any more. Sign in to request a new one."],
+    expired: ["error", "That verification link has expired. Use “Resend verification email” below."],
+  };
+  const notice = NOTICES[params.get("notice")];
+  if (notice) say("signin", notice[1], notice[0]);
+  if (params.get("email")) document.getElementById("li-email").value = params.get("email");
+  if (params.get("notice") === "expired") document.getElementById("resend").hidden = false;
+
+  document.getElementById("resend").addEventListener("click", async () => {
+    const email = document.getElementById("li-email").value.trim();
+    if (!email.includes("@")) return say("signin", "Type your email above, then click “Resend verification email”.", "error");
+    try { const r = await VJ.api("/api/auth/resend", { method: "POST", body: { email } }); say("signin", r.message, "success"); }
+    catch (err) { say("signin", err.message, "error"); }
+  });
+
+  for (const [id, url] of [["signin", "/api/auth/login"], ["signup", "/api/auth/signup"]]) {
+    const form = document.getElementById(id);
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      say(id, "Please wait…");
+      try {
+        const fd = new FormData(form);
+        const body = Object.fromEntries(fd);
+        if (id === "signup") {
+          body.tools = fd.getAll("tools");
+          if (!body.tools.length) throw new Error("Pick at least one Microtool you'd like to use.");
+        }
+        const r = await VJ.api(url, { method: "POST", body });
+        if (r.pending) {           // signed up: needs email verification + approval
+          say(id, r.message, "success");
+          form.reset();
+          return;
+        }
+        say(id, "Welcome! Redirecting…", "success");
+        location.href = next;
+      } catch (err) {
+        say(id, err.message, "error");
+        if (id === "signin") document.getElementById("resend").hidden = err.message.indexOf("verify") < 0;
+      } finally { btn.disabled = false; }
+    });
+  }
+</script>
+</body>
+</html>

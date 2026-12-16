@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Contacts — VJ Microtools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <script src="/js/tool-gate.js"></script>
+  <style>
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 24px 0; }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .contacts { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .contact { display: flex; flex-direction: column; gap: 10px; }
+    .c-head { display: flex; gap: 14px; align-items: center; }
+    .avatar { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .c-head h3 { margin: 0; font-size: 1.1rem; }
+    .c-head .co { color: var(--muted); font-size: .88rem; }
+    .lines { font-size: .9rem; display: grid; gap: 4px; }
+    .lines div { display: flex; gap: 8px; color: var(--muted); word-break: break-word; }
+    .lines div b { color: var(--text); font-weight: 500; }
+    .lines a { color: var(--text); }
+    .lines a:hover { color: var(--accent); }
+    .notes { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; white-space: pre-wrap; }
+    .c-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    dialog { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); padding: 0; width: min(640px, 94vw); }
+    dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(3px); }
+    dialog form { padding: 28px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+    .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<main class="wrap" style="padding:40px 0 72px">
+  <a class="back-link" href="/microtools/">← All Microtools</a>
+  <div><span class="eyebrow">Microtool</span></div>
+  <h1 style="font-size:2rem">📇 <span class="hl">Contacts</span></h1>
+  <p class="lead">Your private address book — everything about the people you know, in one place. Only you can see your contacts.</p>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search name, company, family, notes…" aria-label="Search contacts">
+    <button class="btn" id="add">+ Add contact</button>
+    <button class="btn ghost" id="export">Export CSV</button>
+  </div>
+  <p class="status" id="count"></p>
+  <div id="list"><div class="spinner"></div></div>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog" novalidate>
+    <h2 id="dlgTitle" style="font-size:1.4rem">Add contact</h2>
+    <div class="two">
+      <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required maxlength="300"></div>
+      <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" maxlength="300"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="300"></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" maxlength="300"></div>
+    </div>
+    <div class="field"><label for="f-linkedin">LinkedIn</label><input id="f-linkedin" name="linkedin" placeholder="https://www.linkedin.com/in/…" maxlength="300"></div>
+    <div class="field"><label for="f-family">Family names</label><input id="f-family" name="family" placeholder="Spouse: Anu · Kids: Sam, Mia" maxlength="300"></div>
+    <div class="field"><label for="f-notes">Other details</label><textarea id="f-notes" name="notes" rows="4" placeholder="Where you met, birthdays, interests, follow-ups…" maxlength="5000"></textarea></div>
+    <p class="status" id="formStatus"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" type="button" id="cancel">Cancel</button>
+      <button class="btn" type="submit" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = VJ.esc;
+  let contacts = [];
+  let editing = null;
+
+  const initials = (n) => n.trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  const safeUrl = (u) => {
+    if (!u) return "";
+    const url = /^https?:\/\//i.test(u) ? u : "https://" + u;
+    try { return ["http:", "https:"].includes(new URL(url).protocol) ? url : ""; } catch { return ""; }
+  };
+
+  function card(c) {
+    const li = safeUrl(c.linkedin);
+    const tel = c.phone.replace(/[^\d+]/g, "");
+    return `<article class="card contact">
+      <div class="c-head"><span class="avatar">${esc(initials(c.name))}</span>
+        <div><h3>${esc(c.name)}</h3>${c.company ? `<span class="co">${esc(c.company)}</span>` : ""}</div></div>
+      <div class="lines">
+        ${c.email ? `<div>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>` : ""}
+        ${c.phone ? `<div>📞 <a href="tel:${esc(tel)}">${esc(c.phone)}</a></div>` : ""}
+        ${li ? `<div>🔗 <a href="${esc(li)}" target="_blank" rel="noopener">LinkedIn profile</a></div>` : ""}
+        ${c.family ? `<div>👪 <b>${esc(c.family)}</b></div>` : ""}
+      </div>
+      ${c.notes ? `<div class="notes">${esc(c.notes)}</div>` : ""}
+      <div class="c-actions">
+        <button class="btn small ghost" data-edit="${c.id}">Edit</button>
+        ${tel ? `<a class="btn small ghost" href="https://wa.me/${esc(tel.replace(/\D/g, ""))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+        ${c.email ? `<a class="btn small ghost" href="https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(c.email)}" target="_blank" rel="noopener">Teams</a>` : ""}
+        <button class="btn small danger" data-del="${c.id}">Delete</button>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const q = $("q").value.trim().toLowerCase();
+    const list = contacts
+      .filter((c) => !q || Object.values(c).some((v) => String(v).toLowerCase().includes(q)))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    $("count").textContent = contacts.length ? `${list.length} of ${contacts.length} contact${contacts.length === 1 ? "" : "s"}` : "";
+    $("list").innerHTML = list.length
+      ? `<div class="grid contacts">${list.map(card).join("")}</div>`
+      : `<div class="empty">${contacts.length ? "No contacts match your search." : "No contacts yet. Click <b class='hl'>+ Add contact</b> to save your first one."}</div>`;
+  }
+
+  function openForm(c) {
+    editing = c ? c.id : null;
+    $("dlgTitle").textContent = c ? "Edit contact" : "Add contact";
+    ["name", "company", "email", "phone", "linkedin", "family", "notes"].forEach((f) => { $("f-" + f).value = c ? c[f] || "" : ""; });
+    $("formStatus").textContent = "";
+    $("dlg").showModal();
+    $("f-name").focus();
+  }
+
+  $("add").addEventListener("click", () => openForm(null));
+  $("cancel").addEventListener("click", () => $("dlg").close());
+  $("q").addEventListener("input", render);
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData($("form")));
+    if (!body.name.trim()) { $("formStatus").className = "status error"; $("formStatus").textContent = "Name is required."; return; }
+    $("save").disabled = true;
+    try {
+      if (editing) {
+        const { contact } = await VJ.api("/api/contacts/" + editing, { method: "PUT", body });
+        contacts = contacts.map((c) => (c.id === editing ? contact : c));
+      } else {
+        const { contact } = await VJ.api("/api/contacts", { method: "POST", body });
+        contacts.push(contact);
+      }
+      $("dlg").close();
+      render();
+    } catch (err) {
+      if (err.status === 401) return (location.href = "/login.html?next=" + encodeURIComponent(location.pathname));
+      $("formStatus").className = "status error"; $("formStatus").textContent = err.message;
+    } finally { $("save").disabled = false; }
+  });
+
+  $("list").addEventListener("click", async (e) => {
+    const { edit, del } = e.target.dataset;
+    if (edit) openForm(contacts.find((c) => c.id === edit));
+    if (del) {
+      const c = contacts.find((x) => x.id === del);
+      if (!confirm(`Delete ${c.name}? This can't be undone.`)) return;
+      try {
+        await VJ.api("/api/contacts/" + del, { method: "DELETE" });
+        contacts = contacts.filter((x) => x.id !== del);
+        render();
+      } catch (err) { alert(err.message); }
+    }
+  });
+
+  $("export").addEventListener("click", () => {
+    const cols = ["name", "email", "phone", "linkedin", "company", "family", "notes"];
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const csv = [cols.join(","), ...contacts.map((c) => cols.map((k) => cell(c[k])).join(","))].join("\r\n");
+    const a = Object.assign(document.createElement("a"), {
+      href: URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })),
+      download: "contacts.csv",
+    });
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // Preview mode (signed out / no access): show the empty book instead of loading data
+  VJ.gate.then(({ preview }) => {
+    if (preview) return render();
+    VJ.api("/api/contacts")
+      .then((d) => { contacts = d.contacts; render(); })
+      .catch(() => (location.href = "/login.html?next=" + encodeURIComponent(location.pathname)));
+  });
+</script>
+</body>
+</html>

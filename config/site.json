@@ -1,0 +1,182 @@
+{
+  "readMoreUrl": "#",
+  "testimonials": [],
+  "faq": [
+    {
+      "q": "Who is VJ?",
+      "a": "Vineeth John Abraham (VJ) is the Site Lead and Director of Garage in Bengaluru & Middle East at Microsoft, with over 20 years across engineering, product management and innovation. He has filed 36 patents and authored 14 books."
+    },
+    {
+      "q": "What is Open Innovation India?",
+      "a": "A community VJ founded that connects startups, corporates and tech enthusiasts so they can collaborate and grow together."
+    },
+    {
+      "q": "What is Idea2PoC?",
+      "a": "It's where ideas become working proofs of concept — and some of them become products, like ClinixPro, BookMyHour, Amatya, One Page Me and SkillsA2Z."
+    },
+    {
+      "q": "What are Microtools?",
+      "a": "Small, focused tools that save time every day — a private contacts book, one-tap WhatsApp and Microsoft Teams pings, and a Prompt Builder for AI. Create a free account to use them."
+    },
+    {
+      "q": "Is my data private in Microtools?",
+      "a": "Yes. Every account has its own separate storage on the server, and only you can see what you save. Passwords are stored as secure hashes, never in plain text."
+    },
+    {
+      "q": "Where can I buy VJ's books?",
+      "a": "Every title on the Books page links to where you can buy it — Amazon or Notion Press. Technical titles can also be ordered directly from VJ, often for less."
+    }
+  ],
+  "books": {
+    "technical": [
+      {
+        "title": "The 3i Innovation Framework",
+        "sub": "A Leader's Guide to Repeatable Innovation",
+        "tag": "Innovation",
+        "isNew": true,
+        "cover": "https://vineethjohnabraham.github.io/vjbooks/images/3i-framework.jpg",
+        "link": "https://www.amazon.in/dp/B0HNRY9M71",
+        "desc": "A practical operating system for leaders who want innovation to be a repeatable part of how their organisation works — one foundation, three pillars."
+      },
+      {
+        "title": "AI Is the New Electricity",
+        "sub": "",
+        "tag": "AI & Technology",
+        "cover": "https://vineethjohnabraham.github.io/vjbooks/images/ai-new-electricity.jpg",
+        "link": "https://www.amazon.in/dp/B0GG9CDJ2Q",
+        "desc": "From ancient myths and early automata to Turing's question — how intelligence evolved from hand-written rules to learning systems that create and reason."
+      },
+      {
+        "title": "Innovate365",
+        "sub": "The Innovator's Yearbook",
+        "tag": "Innovation",
+        "cover": "https://vineethjohnabraham.github.io/vjbooks/images/innovate365.jpg",
+        "link": "https://www.amazon.in/dp/B0DFWRSRY5",
+        "desc": "An innovation, invention or technology story for every day of the year — a celebration of human ingenuity."
+      },
+      {
+        "title": "The Innovation Encyclopedia",
+        "sub": "A Comprehensive Guide to 99 Groundbreaking Methods",
+        "tag": "Innovation",
+        "cover": "https://vineethjohnabraham.github.io/vjbooks/images/innovation-encyclopedia.jpg",
+        "link": "https://www.amazon.in/dp/B0CWMKJFFS",
+        "desc": "99 innovation methods in one place, from Design Thinking to Crowdsourcing."
+      }
+    ],
+    "nontechnical": [
+      {
+        "title": "When Life Was Slow",
+        "sub": "An '80s Kid's Diary",
+        "tag": "Memoir",
+        "isNew": true,
+        "cover": "https://vineethjohnabraham.github.io/vjbooks/images/when-life-was-slow.jpg",
+        "link": "https://amzn.in/d/0bHSRsAS",
+        "desc": "A 1980s Kerala childhood — muddy floods and banana rafts, chalk-dusted classrooms and cassette tapes on loop."
+      },
+      {
+        "title": "Secrets in Solitude",
+        "tag": "Reflections",
+        "cover": "/assets/books/secrets-in-solitude.webp",
+        "link": "https://notionpress.com/in/read/secrets-in-solitude",
+        "desc": ""
+      }
+    ]
+  },
+  "ventures": [
+    {
+      "name": "ClinixPro",
+      "tagline": "Clinic management, simplified",
+      "logo": "/assets/logos/clinixpro.svg",
+      "link": "https://clinixpro.xyz/"
+    },
+    {
+      "name": "BookMyHour",
+      "tagline": "Book time with experts",
+      "logo": "/assets/logos/bookmyhour.svg",
+      "link": "https://bookmyhour.in/"
+    },
+    {
+      "name": "Amatya",
+      "tagline": "by Ryde Labs",
+      "logo": "/assets/logos/amatya.svg",
+      "link": "https://rydelabs.xyz/amatya"
+    },
+    {
+      "name": "One Page Me",
+      "tagline": "Your story. One tag.",
+      "logo": "/assets/logos/onepage.png",
+      "link": "/apps/onepage/"
+    },
+    {
+      "name": "SkillsA2Z",
+      "tagline": "Skills from A to Z",
+      "logo": "/assets/logos/skillsa2z.jpg",
+      "link": "https://www.linkedin.com/company/skillsa2z/"
+    }
+  ],
+  "games": [
+    {
+      "id": "cricket-trumps",
+      "name": "Cricket Trumps",
+      "image": "/games/images/cricket-trump-card.png",
+      "src": "/games/cricket-trumps/index.html",
+      "url": "/games/play.html?g=cricket-trumps"
+    },
+    {
+      "id": "flags",
+      "name": "Flags",
+      "image": "/games/images/flags.png",
+      "src": "/games/flags/index.html",
+      "url": "/games/play.html?g=flags"
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "image": "/games/images/cricket.png",
+      "src": "/games/cricket/index.html",
+      "url": "/games/play.html?g=cricket"
+    },
+    {
+      "id": "ping-pong",
+      "name": "Ping Pong",
+      "image": "/games/images/ping-pong.png",
+      "src": "/games/ping-pong/index.html",
+      "url": "/games/play.html?g=ping-pong"
+    },
+    {
+      "id": "tetris",
+      "name": "Tetris",
+      "image": "/games/images/tetris.png",
+      "src": "/games/tetris/index.html",
+      "url": "/games/play.html?g=tetris"
+    },
+    {
+      "id": "snake",
+      "name": "Snake",
+      "image": "/games/images/snake.png",
+      "src": "/games/snake/snake.html",
+      "url": "/games/play.html?g=snake"
+    },
+    {
+      "id": "pac",
+      "name": "Pac",
+      "image": "/games/images/pac.png",
+      "src": "/games/pac/index.html",
+      "url": "/games/play.html?g=pac"
+    },
+    {
+      "id": "turbo-racer",
+      "name": "Turbo Racer",
+      "image": "/games/images/turbo-racer.png",
+      "src": "/games/turbo-racer/index.html",
+      "url": "/games/play.html?g=turbo-racer"
+    },
+    {
+      "id": "snake-ladder",
+      "name": "Snake & Ladder",
+      "image": "/games/images/snake-and-ladder.png",
+      "src": "/games/snake-ladder/index.html",
+      "url": "/games/play.html?g=snake-ladder"
+    }
+  ]
+}

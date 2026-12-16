@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# accounts, contacts, links, drafts, QR codes, outbox, secrets — the live database
+data/
+
+# local environment / secrets
+.env
+.env.*
+
+# logs
+startup.log
+*.log
+
+# build output
+vjlabs-deploy.zip
+
+# editor / tool settings
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>VJ — Vineeth John Abraham</title>
+  <meta name="description" content="Site Lead & Director of Garage, Bengaluru & Middle East at Microsoft. Innovator, author of 14 books and 36 patents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script src="/js/site.js"></script>
+  <style>
+    /* ---------- hero ---------- */
+    .hero { text-align: center; padding: 88px 0 0; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; left: 50%; top: 40px; width: 1100px; height: 700px; transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(255,255,255,.55), transparent 62%); pointer-events: none;
+    }
+    .hero > .wrap { position: relative; }
+    .hero h1 { font-size: clamp(2.8rem, 7.4vw, 5.6rem); margin: 0 auto .22em; max-width: 14ch; }
+    .hero .lead { margin: 0 auto 36px; font-size: 1.22rem; }
+    .ask {
+      max-width: 760px; margin: 0 auto; text-align: left; border-radius: 26px; padding: 18px 18px 14px;
+      box-shadow: 0 30px 70px -30px rgba(0,0,0,.7);
+    }
+    .ask form { display: flex; gap: 10px; align-items: center; }
+    .ask input { background: transparent; border: 0; font-size: 1.1rem; padding: 12px 8px; box-shadow: none; }
+    .ask input:focus { box-shadow: none; }
+    .ask .btn { flex-shrink: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 6px 4px; border-top: 1px solid var(--line); margin-top: 8px; }
+    .chips button {
+      font: 600 .86rem var(--font); background: var(--soft); color: var(--text); border: 1px solid var(--line);
+      border-radius: 999px; padding: 7px 14px; cursor: pointer;
+    }
+    .chips button:hover { background: var(--accent); color: var(--accent-ink); }
+    .ask-hint { font-size: .85rem; color: var(--muted); padding: 4px 8px 0; min-height: 1.3em; }
+
+    /* showcase: headshot + intro */
+    .showcase { margin: 64px auto 0; border-radius: 32px 32px 0 0; padding: 56px; display: grid; grid-template-columns: 380px 1fr; gap: 56px; align-items: center; text-align: left; }
+    .portrait { position: relative; }
+    .portrait img { border-radius: 26px; aspect-ratio: 1; object-fit: cover; width: 100%; }
+    .portrait .badge {
+      position: absolute; right: -16px; bottom: 26px; background: var(--y); color: var(--ink);
+      font-weight: 800; padding: 10px 16px; border-radius: 14px; font-size: .9rem; box-shadow: var(--shadow);
+    }
+    .showcase h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+    .showcase .role { font-size: 1.1rem; font-weight: 600; margin: 0 0 20px; }
+    .showcase .bio p { color: var(--muted); margin: 0 0 14px; }
+    .showcase .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+    .stat { border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+    .stat b { display: block; font-size: 2.2rem; line-height: 1; letter-spacing: -.03em; }
+    .stat span { color: var(--muted); font-size: .86rem; }
+
+    /* ---------- sticky section switcher ---------- */
+    .subnav { position: sticky; top: 84px; z-index: 40; display: flex; justify-content: center; margin: -28px 0 0; pointer-events: none; }
+    .subnav nav {
+      pointer-events: auto; display: flex; gap: 4px; padding: 6px; border-radius: 999px;
+      background: #ffffff; border: 1px solid var(--line); box-shadow: 0 12px 30px -16px rgba(184,84,0,.4); overflow-x: auto; max-width: 94vw; scrollbar-width: none;
+    }
+    .subnav nav::-webkit-scrollbar { display: none; }
+    .subnav a { color: var(--ink); font-weight: 700; font-size: .92rem; padding: 9px 18px; border-radius: 999px; white-space: nowrap; }
+    .subnav a:hover { text-decoration: none; background: var(--soft); }
+    .subnav a.on { background: var(--y); color: var(--ink); }
+
+    /* ---------- steps ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+    .step { text-align: center; padding: 34px 26px; border-radius: var(--radius); border: 2px solid var(--y); background: var(--peach); }
+    .step .icon-tile { margin: 0 auto 18px; }
+    .step .num { font-size: .78rem; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+    .step h3 { font-size: 1.3rem; margin: 6px 0 8px; }
+    .step p { color: var(--muted); margin: 0; }
+
+    /* ---------- expertise (dark band) ---------- */
+    .band { border-radius: 40px; padding: 88px 56px; }
+    .features { grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .feature { padding: 30px 28px; border-top: 1px solid var(--line); }
+    .feature:nth-child(-n+3) { border-top: 0; }
+    .feature:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+    .feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .feature p { color: var(--muted); margin: 0; }
+
+    /* ---------- journey wall ---------- */
+    .wall { columns: 3 300px; column-gap: 22px; }
+    .wall .card { break-inside: avoid; margin-bottom: 22px; }
+    .wall .org { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .wall .org .mono { width: 44px; height: 44px; border-radius: 12px; background: var(--y); color: var(--ink); font-weight: 800; display: grid; place-items: center; }
+    .wall .org b { display: block; font-size: 1.05rem; }
+    .wall .org small { color: var(--muted); }
+    .wall .card p { color: var(--muted); }
+    .wall .card.feature-card { --surface: var(--y-light); border: 2px solid var(--y); }
+    .wall .card.feature-card .mono { background: var(--y); color: var(--ink); }
+
+    /* ---------- explore tabs ---------- */
+    .explore-panel { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; border-radius: 32px; padding: 44px; }
+    .explore-panel h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .explore-panel ul { list-style: none; padding: 0; margin: 18px 0 28px; display: grid; gap: 10px; }
+    .explore-panel li { padding-left: 32px; position: relative; color: var(--muted); }
+    .explore-panel li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: .75rem; font-weight: 800; display: grid; place-items: center; }
+    .preview { border-radius: 22px; background: var(--white); border: 1px solid var(--line); padding: 18px; min-height: 280px; display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); align-content: start; }
+    .preview .tile { border-radius: 14px; overflow: hidden; background: #222; aspect-ratio: 3/4; }
+    .preview .tile img { width: 100%; height: 100%; object-fit: cover; }
+    .preview.wide .tile { aspect-ratio: 4/3; }
+    .preview .tile .monogram { font-size: 1.4rem; }
+    .preview .row { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; padding: 14px; border-radius: 14px; background: #1f1f1f; }
+    .preview .row .icon-tile { margin: 0; width: 42px; height: 42px; font-size: 1.2rem; }
+    .preview .row b { display: block; }
+    .preview .row small { color: var(--muted); }
+
+    /* ---------- book carousel ---------- */
+    .carousel-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+    .carousel-head h2 { margin: 0; }
+    .arrows { display: flex; gap: 8px; }
+    .arrows button { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--y); background: transparent; font-size: 1.2rem; cursor: pointer; color: var(--ink); }
+    .arrows button:hover { background: var(--y); color: var(--ink); }
+    .carousel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+    .carousel a { scroll-snap-align: start; color: var(--ink); font-weight: 400; }
+    .carousel a:hover { text-decoration: none; }
+    .carousel .cover { aspect-ratio: 2/3; border-radius: 18px; overflow: hidden; background: var(--ink); box-shadow: 0 20px 40px -24px rgba(0,0,0,.7); transition: transform .25s; }
+    .carousel a:hover .cover { transform: translateY(-6px) rotate(-1deg); }
+    .carousel .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .carousel .faux { height: 100%; padding: 24px 20px; display: flex; flex-direction: column; justify-content: space-between; color: var(--y); border-left: 10px solid var(--y); }
+    .carousel .faux b { font-size: 1.35rem; line-height: 1.15; }
+    .carousel .faux small { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+    .carousel h4 { font-size: 1rem; margin: 14px 0 2px; }
+    .carousel span { font-size: .85rem; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .showcase { grid-template-columns: 1fr; padding: 36px 24px; }
+      .portrait { max-width: 320px; margin: 0 auto; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .band { padding: 56px 22px; border-radius: 28px; }
+      .features { grid-template-columns: 1fr; }
+      .feature, .feature:nth-child(-n+3) { border-left: 0 !important; border-top: 1px solid var(--line); }
+      .feature:first-child { border-top: 0; }
+      .explore-panel { grid-template-columns: 1fr; padding: 28px 22px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Site Lead &amp; Director · Microsoft Garage</span>
+      <h1>Hi, I'm VJ. I turn <span class="hl">ideas</span> into products.</h1>
+      <p class="lead">Innovation leader, inventor and author — building with startups, corporates and communities across India and the Middle East.</p>
+
+      <div class="ask dark">
+        <form id="askForm" autocomplete="off">
+          <input id="askInput" aria-label="What would you like to explore?" placeholder="What would you like to explore? Try “books”, “contacts” or “games”…">
+          <button class="btn" type="submit">Explore →</button>
+        </form>
+        <div class="chips">
+          <button type="button" data-go="/books.html">📚 Books</button>
+          <button type="button" data-go="/idea2poc.html">🚀 Idea2PoC</button>
+          <button type="button" data-go="/microtools/">🧰 Microtools</button>
+          <button type="button" data-go="/games.html">🎮 Games</button>
+          <button type="button" data-go="/blogs.html">✍️ Blogs</button>
+        </div>
+        <div class="ask-hint" id="askHint"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="showcase dark" id="about">
+        <div class="portrait">
+          <img src="/assets/vj.webp" alt="Portrait of Vineeth John Abraham (VJ)" width="380" height="380">
+          <span class="badge">20+ yrs in innovation</span>
+        </div>
+        <div>
+          <span class="eyebrow">About me</span>
+          <h2>Vineeth John Abraham</h2>
+          <p class="role">Site Lead &amp; Director of Garage, Bengaluru &amp; Middle East — Microsoft</p>
+          <div class="bio">
+            <p>VJ is the Site Lead and Director of Garage in Bengaluru &amp; Middle East at Microsoft, bringing over 20 years of experience across engineering, product management, and innovation. He has led global teams in senior leadership roles, including serving as the Global Head of Innovations at Reso, where he focused on the MENA and APAC regions. His career also includes leadership positions at Salesforce, Swiss Re, and Dell, where he was Head of Innovation.</p>
+            <p>He is the founder of Open Innovation India, a community that connects startups, corporates, and tech enthusiasts to collaborate and grow. Over the years, he has mentored numerous startups, served on technology juries for innovation awards, and spoken at leading tech events across the country.</p>
+            <p>His expertise spans AI, analytics, and product development, and he has filed 36 patents in addition to authoring 14 books on innovation, religion, and languages.</p>
+          </div>
+          <div class="cta">
+            <a class="btn" id="readMore" href="#" target="_blank" rel="noopener">Read more →</a>
+            <a class="btn ghost" href="/books.html">Explore my books</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>20+</b><span>Years of experience</span></div>
+            <div class="stat"><b>36</b><span>Patents filed</span></div>
+            <div class="stat"><b>14</b><span>Books authored</span></div>
+            <div class="stat"><b>5</b><span>Global companies led in</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STICKY SUB-NAV ===== -->
+  <div class="subnav"><nav aria-label="Page sections">
+    <a href="#approach">Approach</a><a href="#expertise">Expertise</a><a href="#journey">Journey</a>
+    <a href="#explore">Explore</a><a href="#books">Books</a><a href="#faq">FAQ</a>
+  </nav></div>
+
+  <!-- ===== APPROACH ===== -->
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How I work</span>
+        <h2>From idea to launch in three steps</h2>
+        <p class="lead">The same simple loop behind every product, patent and PoC.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="icon-tile">💡</span><span class="num">STEP 01</span><h3>Spot the idea</h3><p>Start with a real problem — from a team, a startup or everyday life — and frame it sharply.</p></div>
+        <div class="step"><span class="icon-tile">🛠️</span><span class="num">STEP 02</span><h3>Build the PoC</h3><p>Prototype fast, test with real users, and let evidence — not opinion — decide what's next.</p></div>
+        <div class="step"><span class="icon-tile">🚀</span><span class="num">STEP 03</span><h3>Launch &amp; scale</h3><p>Turn what works into a product, a programme or a community that keeps growing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERTISE ===== -->
+  <section id="expertise" class="wrap">
+    <div class="band dark">
+      <div class="section-head">
+        <span class="eyebrow">Expertise</span>
+        <h2>Everything innovation needs, in one person</h2>
+        <p class="lead">Two decades spanning engineering, product management and innovation leadership.</p>
+      </div>
+      <div class="grid features">
+        <div class="feature"><span class="icon-tile">🤖</span><h3>Artificial intelligence</h3><p>Applying AI to real products and workflows — from prototypes to production.</p></div>
+        <div class="feature"><span class="icon-tile">📊</span><h3>Analytics</h3><p>Turning data into decisions, insights and measurable outcomes.</p></div>
+        <div class="feature"><span class="icon-tile">🧩</span><h3>Product development</h3><p>Taking products from zero to one, and from one to scale.</p></div>
+        <div class="feature"><span class="icon-tile">🏛️</span><h3>Innovation programmes</h3><p>Building innovation teams and repeatable frameworks inside global enterprises.</p></div>
+        <div class="feature"><span class="icon-tile">🌱</span><h3>Startup mentoring</h3><p>Mentoring founders, and connecting startups with corporates through Open Innovation India.</p></div>
+        <div class="feature"><span class="icon-tile">🎤</span><h3>Speaking &amp; juries</h3><p>Speaking at leading tech events and judging innovation awards across the country.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JOURNEY ===== -->
+  <section class="section" id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Journey</span>
+        <h2>Leadership across global companies</h2>
+        <p class="lead">Senior innovation and technology roles across five organisations — and one community of my own.</p>
+      </div>
+      <div class="wall">
+        <div class="card feature-card"><div class="org"><span class="mono">M</span><div><b>Microsoft</b><small>Present</small></div></div><p>Site Lead and Director of Garage for Bengaluru &amp; the Middle East.</p></div>
+        <div class="card"><div class="org"><span class="mono">R</span><div><b>Reso</b><small>Global Head of Innovations</small></div></div><p>Led innovation globally, with a focus on the MENA and APAC regions.</p></div>
+        <div class="card"><div class="org"><span class="mono">D</span><div><b>Dell</b><small>Head of Innovation</small></div></div><p>Led the innovation function at Dell.</p></div>
+        <div class="card"><div class="org"><span class="mono">S</span><div><b>Salesforce</b><small>Senior Manager</small></div></div><p>Senior Manager at Salesforce.</p></div>
+        <div class="card"><div class="org"><span class="mono">SR</span><div><b>Swiss Re</b><small>VP, Strategy &amp; Special Projects</small></div></div><p>Vice President for strategy and special projects.</p></div>
+        <div class="card feature-card"><div class="org"><span class="mono">OI</span><div><b>Open Innovation India</b><small>Founder</small></div></div><p>A community connecting startups, corporates and tech enthusiasts to collaborate and grow.</p></div>
+      </div>
+      <div id="testimonials"></div>
+    </div>
+  </section>
+
+  <!-- ===== EXPLORE (tabbed) ===== -->
+  <section class="section" id="explore" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Explore</span>
+        <h2>Everything I make, in one place</h2>
+        <p class="lead">Books, products, tools, games and writing — pick where to start.</p>
+      </div>
+      <div class="tabs-center"><div class="tabs" data-tabs role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-panel="x-books">Books</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="x-poc">Idea2PoC</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="x-tools">Microtools</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="x-games">Games</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="x-blogs">Blogs</button>
+      </div></div>
+
+      <div id="x-books" class="tab-panel"><div class="explore-panel dark">
+        <div><h3>Fourteen books, two shelves</h3><p class="lead">Technical titles on innovation and AI, and non-technical books on memory, faith and reflection.</p>
+          <ul><li>The 3i Innovation Framework &amp; The Innovation Encyclopedia</li><li>AI Is the New Electricity &amp; Innovate365</li><li>When Life Was Slow and four books of faith &amp; reflection</li></ul>
+          <a class="btn" href="/books.html">Browse all books →</a></div>
+        <div class="preview" id="pv-books"></div>
+      </div></div>
+
+      <div id="x-poc" class="tab-panel" hidden><div class="explore-panel dark">
+        <div><h3>Ideas that became products</h3><p class="lead">Proofs of concept that grew into real platforms people use.</p>
+          <ul><li>ClinixPro — clinic management</li><li>BookMyHour — book time with experts</li><li>Amatya, One Page Me &amp; SkillsA2Z</li></ul>
+          <a class="btn" href="/idea2poc.html">See Idea2PoC →</a></div>
+        <div class="preview wide" id="pv-poc"></div>
+      </div></div>
+
+      <div id="x-tools" class="tab-panel" hidden><div class="explore-panel dark">
+        <div><h3>Small tools, big time-savers</h3><p class="lead">Sign up free and use handy tools — your data stays in your own private space.</p>
+          <ul><li>Contacts — remember everything about the people you know</li><li>PingWhatsApp &amp; Teams Tag — message anyone in one tap</li><li>Prompt Builder — write better prompts for AI</li></ul>
+          <a class="btn" href="/microtools/">Open Microtools →</a></div>
+        <div class="preview">
+          <div class="row"><span class="icon-tile">📇</span><div><b>Contacts</b><small>Private address book with family &amp; notes</small></div></div>
+          <div class="row"><span class="icon-tile">💬</span><div><b>PingWhatsApp</b><small>Chat with any number without saving it</small></div></div>
+          <div class="row"><span class="icon-tile">👥</span><div><b>Teams Tag</b><small>Ping one or many people in Teams</small></div></div>
+          <div class="row"><span class="icon-tile">✨</span><div><b>Prompt Builder</b><small>Structured prompts for AI assistants</small></div></div>
+        </div>
+      </div></div>
+
+      <div id="x-games" class="tab-panel" hidden><div class="explore-panel dark">
+        <div><h3>Quick games, right in your browser</h3><p class="lead">Built for fun — no installs, no sign-up.</p>
+          <ul><li>Cricket Trumps &amp; Cricket</li><li>Flags trainer</li><li>Tetris, Snake, Pac, Ping Pong and more</li></ul>
+          <a class="btn" href="/games.html">Play games →</a></div>
+        <div class="preview wide" id="pv-games"></div>
+      </div></div>
+
+      <div id="x-blogs" class="tab-panel" hidden><div class="explore-panel dark">
+        <div><h3>Writing on tech and life</h3><p class="lead">Technical deep-dives on AI, devices and the web, plus personal explorations.</p>
+          <ul><li>AI, spatial computing, storage and more</li><li>Comparisons, how-tos and opinions</li><li>Stories and reflections</li></ul>
+          <a class="btn" href="/blogs.html">Read the blogs →</a></div>
+        <div class="preview" id="pv-blogs"><div class="spinner" style="grid-column:1/-1"></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ===== BOOK CAROUSEL ===== -->
+  <section class="section" id="books" style="padding-top:0">
+    <div class="wrap">
+      <div class="carousel-head">
+        <div><span class="eyebrow">Books</span><h2>Pick a book. Start reading.</h2></div>
+        <div class="arrows"><button type="button" id="prev" aria-label="Previous books">←</button><button type="button" id="next" aria-label="Next books">→</button></div>
+      </div>
+      <div class="carousel" id="carousel"></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="wrap" style="padding-bottom:96px">
+    <div class="cta-band dark">
+      <h2>Have an idea worth building?</h2>
+      <p class="lead">Try the Microtools for free, or see how other ideas became products.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn" href="/login.html#signup">Create a free account</a>
+        <a class="btn ghost" href="/idea2poc.html">Explore Idea2PoC</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const esc = VJ.esc;
+
+  // ---- hero "ask" box: route a free-text query to the right page ----
+  const ROUTES = [
+    [/book|read|author|novel|faith|memoir/i, "/books.html"],
+    [/contact|address|people|whatsapp|teams|ping|prompt|tool/i, "/microtools/"],
+    [/game|play|cricket|flag|tetris|snake|pac/i, "/games.html"],
+    [/blog|medium|article|post|write|writing/i, "/blogs.html"],
+    [/idea|poc|product|startup|clinix|bookmyhour|amatya|skill|one ?page/i, "/idea2poc.html"],
+    [/about|vj|bio|career|patent|microsoft|garage/i, "#about"],
+  ];
+  document.getElementById("askForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = document.getElementById("askInput").value.trim();
+    const hit = ROUTES.find(([re]) => re.test(q));
+    if (hit) location.href = hit[1];
+    else document.getElementById("askHint").textContent = q ? "Hmm, not sure — try one of the shortcuts below." : "Type something, or pick a shortcut below.";
+  });
+  document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => (location.href = b.dataset.go)));
+
+  // ---- sticky sub-nav scroll-spy ----
+  const links = [...document.querySelectorAll(".subnav a")];
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+
+  // ---- content from config ----
+  const faux = (b) => `<div class="faux"><small>${esc(b.tag || "Book")}</small><b>${esc(b.title)}</b><small>Vineeth John Abraham</small></div>`;
+
+  VJ.api("/api/site").then((s) => {
+    const rm = document.getElementById("readMore");
+    if (s.readMoreUrl && s.readMoreUrl !== "#") rm.href = s.readMoreUrl;
+    else { rm.removeAttribute("target"); rm.addEventListener("click", (e) => e.preventDefault()); rm.title = "Link coming soon"; }
+
+    const all = [...s.books.technical, ...s.books.nontechnical];
+
+    // Carousel
+    document.getElementById("carousel").innerHTML = all.map((b) => `
+      <a href="${esc(b.link)}" target="_blank" rel="noopener">
+        <div class="cover">${b.cover ? `<img src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" loading="lazy">` : faux(b)}</div>
+        <h4>${esc(b.title)}</h4><span>${esc(b.tag || "")}</span>
+      </a>`).join("");
+    document.querySelectorAll("#carousel img").forEach((img) => img.addEventListener("error", () => {
+      img.parentElement.innerHTML = faux({ title: img.alt.replace(/^Cover of /, "") });
+    }));
+    const car = document.getElementById("carousel");
+    document.getElementById("prev").onclick = () => car.scrollBy({ left: -car.clientWidth * 0.8, behavior: "smooth" });
+    document.getElementById("next").onclick = () => car.scrollBy({ left: car.clientWidth * 0.8, behavior: "smooth" });
+
+    // Explore previews
+    document.getElementById("pv-books").innerHTML = all.filter((b) => b.cover).slice(0, 6)
+      .map((b) => `<div class="tile"><img src="${esc(b.cover)}" alt="" loading="lazy"></div>`).join("");
+    document.getElementById("pv-poc").innerHTML = s.ventures.slice(0, 6)
+      .map((v) => `<div class="tile" style="background:#fff;display:grid;place-items:center"><img src="${esc(v.logo)}" alt="${esc(v.name)}" data-fallback="${esc(v.name)}" style="object-fit:contain;padding:12px"></div>`).join("");
+    document.getElementById("pv-games").innerHTML = s.games.slice(0, 6)
+      .map((g) => `<div class="tile"><img src="${esc(g.image)}" alt="${esc(g.name)}" loading="lazy"></div>`).join("");
+    VJ.logoFallback(document.getElementById("pv-poc"));
+
+    // FAQ
+    document.getElementById("faqList").innerHTML = (s.faq || []).map((f, i) => `
+      <details class="card" ${i === 0 ? "open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
+
+    // Testimonials (only shown once you add some to config/site.json)
+    if (s.testimonials && s.testimonials.length) {
+      document.getElementById("testimonials").innerHTML = `
+        <div class="section-head" style="margin-top:80px"><span class="eyebrow">Kind words</span><h2>What people say</h2></div>
+        <div class="wall">${s.testimonials.map((t) => `
+          <div class="card"><p style="color:var(--text);font-size:1.05rem;margin-bottom:16px">“${esc(t.quote)}”</p>
+          <div class="org" style="margin:0"><span class="mono">${esc((t.name || "?")[0])}</span><div><b>${esc(t.name)}</b><small>${esc(t.role || "")}</small></div></div></div>`).join("")}
+        </div>`;
+    }
+  });
+
+  VJ.api("/api/blogs/technical").then((d) => {
+    document.getElementById("pv-blogs").innerHTML = d.posts.slice(0, 4).map((p) => `
+      <a class="row" href="${esc(p.link)}" style="color:inherit;font-weight:400"><span class="icon-tile">✍️</span><div><b>${esc(p.title)}</b><small>${esc(p.date)}</small></div></a>`).join("")
+      || `<div class="row"><span class="icon-tile">✍️</span><div><b>Blogs</b><small>vjlabs.xyz/blogs</small></div></div>`;
+  }).catch(() => {});
+</script>
+</body>
+</html>
