@@ -16,6 +16,7 @@ const CONTACTS_DIR = path.join(DATA_DIR, "contacts");
 const SECRET_FILE = path.join(DATA_DIR, ".secret");
 const COOKIE = "vjl_session";
 let dbStatus = "starting"; // "ok" once the accounts store is ready
+let markDbReady; const dbReady = new Promise((r) => (markDbReady = r));   // resolves on first successful connect
 const SESSION_DAYS = 14;
 
 fs.mkdirSync(CONTACTS_DIR, { recursive: true });
@@ -163,8 +164,13 @@ app.use("/microtools", async (req, res, next) => {
 });
 
 // While the database is unavailable, account features answer clearly instead of crashing
-app.use(["/api/auth", "/api/admin", "/api/contacts", "/api/links", "/api/drafts", "/api/access", "/verify", "/review"], (req, res, next) => {
+app.use(["/api/auth", "/api/admin", "/api/contacts", "/api/links", "/api/drafts", "/api/access", "/verify", "/review"], async (req, res, next) => {
   if (dbStatus === "ok" || users.kind === "file") return next();
+  // Just after a restart the database is still connecting: wait a moment instead of failing
+  if (dbStatus === "starting") {
+    await Promise.race([dbReady, new Promise((r) => setTimeout(r, 10000))]);
+    if (dbStatus === "ok") return next();
+  }
   if (req.path === "/me" && req.baseUrl === "/api/auth") return res.json({ user: null });
   res.status(503).json({ error: "Sign-in is temporarily unavailable — the database isn't connected yet. Please try again shortly." });
 });
@@ -1026,7 +1032,7 @@ function connectDb() {
   users.init()
     .then(() => aka.init())
     .then(ensureSuperadmin)
-    .then(() => { dbStatus = "ok"; console.log(`Accounts: ${users.kind} ready`); })
+    .then(() => { dbStatus = "ok"; markDbReady(); console.log(`Accounts: ${users.kind} ready`); })
     .catch((e) => {
       dbStatus = `error ${e.code || ""}`.trim();
       const msg = `Database error: ${e.code || ""} ${e.message || ""}`.trim() + " (check DB_NAME, DB_USER, DB_PASSWORD and that the user has ALL PRIVILEGES on the database). Retrying in 30s.";
