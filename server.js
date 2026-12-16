@@ -198,24 +198,35 @@ function reviewLink(req, user, action) {
   const t = sign({ rv: user.id, exp: Date.now() + REVIEW_DAYS * 864e5 });
   return `${baseUrl(req)}/review?t=${encodeURIComponent(t)}&a=${action}`;
 }
+// Two emails to the superadmin: a heads-up at sign-up, then the approval request once the
+// user has verified their email (accounts can only be approved after verification).
 async function notifySuperadmin(req, user) {
-  if (!SUPERADMIN_EMAIL) return console.error("[mail] SUPERADMIN_EMAIL is not set — can't send the approval email.");
+  if (!SUPERADMIN_EMAIL) return console.error("[mail] SUPERADMIN_EMAIL is not set — can't email the superadmin.");
   const verified = user.emailVerified;
   const wants = toolNames(user.requestedTools).join(", ") || "—";
-  await mailer.send({
-    to: SUPERADMIN_EMAIL,
-    subject: `New VJ Labs sign-up: ${user.name}`,
-    text: `${user.name} (${user.email}) signed up and is waiting for approval.\nEmail verified: ${verified ? "yes" : "not yet (they've been sent a link)"}\nWants: ${wants}\nApprove: ${reviewLink(req, user, "approve")}\nReject: ${reviewLink(req, user, "reject")}`,
-    html: mailer.layout("New sign-up waiting for approval", `
-      <p><b>${mailer.esc(user.name)}</b> has signed up for VJ Labs Microtools.</p>
-      <table style="font-size:14px;margin:8px 0 16px">
-        <tr><td style="color:#7a6f66;padding-right:12px">Email</td><td>${mailer.esc(user.email)}</td></tr>
+  const e = mailer.esc;
+  const details = `<table style="font-size:14px;margin:8px 0 16px">
+        <tr><td style="color:#7a6f66;padding-right:12px">Email</td><td>${e(user.email)}</td></tr>
         <tr><td style="color:#7a6f66;padding-right:12px">Email verified</td><td>${verified ? "✓ Yes" : "Not yet — they've been sent a verification link"}</td></tr>
-        <tr><td style="color:#7a6f66;padding-right:12px">Signed up</td><td>${mailer.esc(new Date(user.createdAt).toUTCString())}</td></tr>
-        <tr><td style="color:#7a6f66;padding-right:12px;vertical-align:top">Wants</td><td>${mailer.esc(wants)}</td></tr>
-      </table>
+        <tr><td style="color:#7a6f66;padding-right:12px">Signed up</td><td>${e(new Date(user.createdAt).toUTCString())}</td></tr>
+        <tr><td style="color:#7a6f66;padding-right:12px;vertical-align:top">Wants</td><td>${e(wants)}</td></tr>
+      </table>`;
+  if (!verified) {
+    return mailer.send({
+      to: SUPERADMIN_EMAIL,
+      subject: `New VJ Labs sign-up: ${user.name} (waiting for email verification)`,
+      text: `${user.name} (${user.email}) signed up. They need to verify their email first; you'll get an approval email once they do.\nWants: ${wants}`,
+      html: mailer.layout("New sign-up", `<p><b>${e(user.name)}</b> has signed up for VJ Labs Microtools.</p>${details}
+        <p style="font-size:13px;color:#7a6f66">Nothing to do yet. Once they verify their email, you'll get a second email with Approve and Reject buttons.</p>`),
+    });
+  }
+  return mailer.send({
+    to: SUPERADMIN_EMAIL,
+    subject: `Ready to approve: ${user.name} verified their email`,
+    text: `${user.name} (${user.email}) verified their email and is waiting for approval.\nWants: ${wants}\nApprove: ${reviewLink(req, user, "approve")}\nReject: ${reviewLink(req, user, "reject")}`,
+    html: mailer.layout("Sign-up ready for approval", `<p><b>${e(user.name)}</b> has verified their email and is waiting for your approval.</p>${details}
       <p>${mailer.button(reviewLink(req, user, "approve"), "Approve")} ${mailer.button(reviewLink(req, user, "reject"), "Reject")}</p>
-      <p style="font-size:13px;color:#7a6f66">Each button opens a confirmation page first, where you can tick exactly which tools they get. You can approve before they verify; they can sign in once both are done. Links work for ${REVIEW_DAYS} days, and you can also manage everyone in Microtools → Admin.</p>`),
+      <p style="font-size:13px;color:#7a6f66">Each button opens a confirmation page first, where you can tick exactly which tools they get. Links work for ${REVIEW_DAYS} days, and you can also manage everyone in Microtools → Admin.</p>`),
   });
 }
 async function notifyDecision(req, user, status) {
@@ -230,6 +241,9 @@ async function notifyDecision(req, user, status) {
   });
 }
 async function setStatus(req, user, status, byId, grant) {
+  if (status === "approved" && !user.emailVerified && !isSuperadmin(user)) {
+    throw Object.assign(new Error(`${user.name} hasn't verified their email yet. You can approve them once they do.`), { status: 409 });
+  }
   const fields = { status, approvedAt: new Date().toISOString(), approvedBy: byId || null };
   if (status === "approved") {
     // Grant what the superadmin ticked; otherwise keep existing access, or give what they asked for
@@ -256,14 +270,14 @@ app.post("/api/auth/signup", throttle, wrap(async (req, res) => {
     status: "pending", emailVerified: false, createdAt: new Date().toISOString(),
     requestedTools, tools: [],
   });
-  // Tell the superadmin straight away (not only after the user verifies)
+  // Heads-up to the superadmin now; the approval email follows once they verify
   notifySuperadmin(req, user).catch((e) => console.error("[mail] superadmin email failed:", e.message));
   try { await sendVerification(req, user); }
   catch (e) {
     console.error("[mail] verification email failed:", e.message);
     return res.json({ pending: true, message: "Account created, but we couldn't send the verification email just now. Use “Resend verification email” in a few minutes." });
   }
-  res.json({ pending: true, message: `Almost there! We've sent a verification link to ${email}. Open it to confirm your email — then VJ will approve your account.` });
+  res.json({ pending: true, message: `Almost there! We've sent a verification link to ${email}. Open it to verify your email. After that, VJ reviews new accounts and you'll get an email when yours is approved.` });
 }));
 
 app.post("/api/auth/resend", throttle, wrap(async (req, res) => {
@@ -279,6 +293,7 @@ app.get("/verify", wrap(async (req, res) => {
   if (!user) return res.redirect("/login.html?notice=badlink");
   if (new Date(user.verifyExpires) < new Date()) return res.redirect("/login.html?notice=expired&email=" + encodeURIComponent(user.email));
   const updated = await users.update(user.id, { emailVerified: true, verifyTokenHash: null, verifyExpires: null });
+  if (updated.status === "pending") await notifySuperadmin(req, updated).catch((e) => console.error("[mail] superadmin email failed:", e.message));
   res.redirect("/login.html?notice=" + (updated.status === "approved" ? "verified-approved" : "verified"));
 }));
 
@@ -336,7 +351,7 @@ app.get("/review", wrap(async (req, res) => {
         return `<label style="display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer;margin:0"><input type="checkbox" name="tools" value="${e(tool.id)}" ${on ? "checked" : ""} style="width:auto"> ${e(tool.icon || "")} ${e(tool.name)} ${asked ? "★" : ""}</label>`;
       }).join("")}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn" name="a" value="approve" type="submit">Approve with these tools</button>
+      ${user.emailVerified ? '<button class="btn" name="a" value="approve" type="submit">Approve with these tools</button>' : '<span class="pill">Approve unlocks after they verify their email</span>'}
       <button class="btn danger" name="a" value="reject" type="submit">Reject</button>
       </div>
     </form>`));
@@ -346,7 +361,13 @@ app.post("/review", express.urlencoded({ extended: false }), wrap(async (req, re
   if (!user) return res.status(400).send(page("Link expired", `<h1 style="font-size:1.6rem">This link has expired</h1><p class="lead">Manage sign-ups in <a href="/microtools/admin/">Microtools → Admin</a> instead.</p>`));
   if (isSuperadmin(user)) return res.status(400).send(page("Not allowed", `<h1 style="font-size:1.6rem">Superadmin accounts can't be changed here.</h1>`));
   const status = req.body.a === "reject" ? "rejected" : "approved";
-  const updated = await setStatus(req, user, status, null, status === "approved" ? [].concat(req.body.tools || []) : undefined);
+  let updated;
+  try { updated = await setStatus(req, user, status, null, status === "approved" ? [].concat(req.body.tools || []) : undefined); }
+  catch (err) {
+    if (err.status !== 409) throw err;
+    return res.status(409).send(page("Not verified yet", `<span class="eyebrow">Superadmin</span><h1 style="font-size:1.6rem">${mailer.esc(user.name)} hasn't verified their email yet</h1>
+      <p class="lead">You'll get another email with Approve and Reject buttons as soon as they do.</p><p><a class="btn ghost" href="/microtools/admin/">Open Admin</a></p>`));
+  }
   const granted = toolNames(userTools(updated)).join(", ");
   res.send(page("Done", `<span class="eyebrow">Superadmin</span><h1 style="font-size:1.8rem">${mailer.esc(user.name)} is <span class="hl">${status}</span></h1>
     <p class="lead">${status === "approved" ? `They can use: ${mailer.esc(granted || "no tools yet")}. They've been emailed that they can sign in now.` : "They've been emailed that their request wasn't approved."}</p>
@@ -481,7 +502,8 @@ app.put("/api/admin/users/:id/status", requireApi, requireSuperadmin, wrap(async
   if (req.params.id === req.user.id) return res.status(400).json({ error: "You can't change your own status." });
   const u = await users.byId(req.params.id);
   if (!u) return res.status(404).json({ error: "User not found." });
-  res.json({ user: publicUser(await setStatus(req, u, status, req.user.id)) });
+  try { res.json({ user: publicUser(await setStatus(req, u, status, req.user.id)) }); }
+  catch (err) { if (err.status === 409) return res.status(409).json({ error: err.message }); throw err; }
 }));
 app.delete("/api/admin/users/:id", requireApi, requireSuperadmin, wrap(async (req, res) => {
   if (req.params.id === req.user.id) return res.status(400).json({ error: "You can't delete your own account." });

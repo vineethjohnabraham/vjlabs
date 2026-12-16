@@ -95,7 +95,7 @@
         <td class="hide-sm">${u.createdAt ? new Date(u.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
         <td class="hide-sm">${u.contacts}</td>
         <td class="actions">${self ? "" : `
-          ${u.status !== "approved" ? `<button class="btn small" data-status="${u.id}" data-to="approved">Approve</button>` : ""}
+          ${u.status !== "approved" ? (u.emailVerified ? `<button class="btn small" data-status="${u.id}" data-to="approved">Approve</button>` : `<span class="pill" title="They need to click the link in their verification email first">Waiting for email verification</span>`) : ""}
           ${u.status === "pending" ? `<button class="btn small ghost" data-status="${u.id}" data-to="rejected">Reject</button>` : ""}
           ${u.status === "approved" && u.role !== "superadmin" ? `<button class="btn small ghost" data-status="${u.id}" data-to="rejected">Revoke</button>` : ""}
           <button class="btn small ghost" data-role="${u.id}" data-to="${u.role === "superadmin" ? "user" : "superadmin"}">${u.role === "superadmin" ? "Make user" : "Make superadmin"}</button>

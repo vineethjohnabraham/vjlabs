@@ -69,7 +69,7 @@
       </fieldset>
       <button class="btn" type="submit">Create account</button>
       <p class="status" role="status"></p>
-      <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">We'll email you a link to verify your address. Then VJ approves your account and the tools you picked — you'll get an email when you're in.</p>
+      <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">We'll email you a link to verify your address. Step 1: verify your email. Step 2: VJ reviews your account and the tools you picked, and you'll get an email when you're in.</p>
     </form>
   </div>
 </main>
@@ -86,7 +86,8 @@
   // Tools to choose from at sign-up (pre-tick one if they came from a tool's page)
   const wanted = (next.match(/^\/microtools\/([^/]+)\//) || [])[1];
   VJ.api("/api/tools").then((tools) => {
-    document.getElementById("toolList").innerHTML = tools.map((t) => {
+    // Only real tools to choose from (not "Request a Microtool", which needs no access)
+    document.getElementById("toolList").innerHTML = tools.filter((t) => !t.public).map((t) => {
       const on = t.url === `/microtools/${wanted}/`;
       return `<label><input type="checkbox" name="tools" value="${VJ.esc(t.id)}" ${on ? "checked" : ""}><span>${VJ.esc(t.icon || "")} ${VJ.esc(t.name)}<small>${VJ.esc(t.desc)}</small></span></label>`;
     }).join("");
@@ -94,7 +95,7 @@
 
   // Messages after clicking an email link
   const NOTICES = {
-    verified: ["success", "Email verified ✓ Your account is now waiting for approval — you'll get an email as soon as it's approved."],
+    verified: ["success", "Email verified ✓ Next, VJ reviews your account. You'll get an email as soon as it's approved, and then you can sign in."],
     "verified-approved": ["success", "Email verified ✓ You can sign in now."],
     badlink: ["error", "That verification link isn't valid any more. Sign in to request a new one."],
     expired: ["error", "That verification link has expired. Use “Resend verification email” below."],
