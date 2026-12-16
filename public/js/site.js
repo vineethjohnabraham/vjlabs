@@ -1,4 +1,10 @@
 // Shared header/footer, auth state and helpers for every page.
+// Theme first (this file loads in <head>), so pages don't flash light before going dark.
+(function () {
+  const saved = localStorage.getItem("vj-theme");
+  const theme = saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", theme);
+})();
 (function () {
   const NAV = [
     { href: "/", label: "Home" },
@@ -43,11 +49,14 @@
     header.innerHTML = `
       <div class="wrap">
         <a class="brand" href="/"><span>VJLabs</span></a>
-        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+        <div class="hdr-right">
         <nav class="nav">
           ${NAV.map((n) => `<a href="${n.href}" class="${isActive(n.href) ? "active" : ""}">${n.label}</a>`).join("")}
           <span class="nav-auth"></span>
         </nav>
+        <button class="theme-toggle" type="button" id="themeToggle"></button>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+        </div>
       </div>`;
     document.body.prepend(header);
     const toggle = header.querySelector(".nav-toggle");
@@ -56,6 +65,21 @@
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open);
     });
+
+    // Light / dark switch
+    const tt = header.querySelector("#themeToggle");
+    const paint = () => {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      tt.textContent = dark ? "☀️" : "🌙";
+      tt.title = tt.ariaLabel = dark ? "Switch to light mode" : "Switch to dark mode";
+    };
+    tt.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("vj-theme", next);
+      paint();
+    });
+    paint();
 
     const slot = header.querySelector(".nav-auth");
     me().then((user) => {
@@ -81,7 +105,7 @@
       <div class="wrap">
         <div class="foot-grid">
           <div>
-            <a class="brand" href="/" style="color:var(--ink)"><span>VJLabs</span></a>
+            <a class="brand" href="/"><span>VJLabs</span></a>
             <p style="color:var(--muted);max-width:34ch;margin:14px 0 0">Innovation leader, author and builder. Ideas, books, games and handy little tools — all in one place.</p>
           </div>
           <div><h4>Explore</h4><ul>

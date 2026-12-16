@@ -15,7 +15,7 @@
   <script src="/js/site.js"></script>
   <style>
     .ed { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; margin-top: 24px; align-items: start; }
-    @media (max-width: 960px) { .ed { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .ed { grid-template-columns: 1fr; } .ed > .plist { position: static; max-height: 340px; } .toolbar { top: 64px; } }
     .plist { position: sticky; top: 92px; max-height: calc(100vh - 120px); overflow: auto; padding: 16px; }
     .plist .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .plist .filters button { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 4px 10px; font: 600 .78rem var(--font); cursor: pointer; color: var(--text); }
@@ -31,7 +31,7 @@
     .toolbar { display: flex; gap: 4px; flex-wrap: wrap; padding: 8px; border: 1.5px solid var(--line); border-bottom: 0; border-radius: 13px 13px 0 0; background: var(--peach); position: sticky; top: 72px; z-index: 2; }
     .toolbar button { border: 1px solid var(--line); background: var(--white); border-radius: 8px; padding: 6px 10px; font: 700 .84rem var(--font); cursor: pointer; color: var(--text); min-width: 34px; }
     .toolbar button:hover { border-color: var(--accent); }
-    .editor { min-height: 420px; border: 1.5px solid var(--line); border-radius: 0 0 13px 13px; padding: 18px 20px; background: #fff; font-size: 1.05rem; line-height: 1.75; outline: none; }
+    .editor { min-height: 420px; border: 1.5px solid var(--line); border-radius: 0 0 13px 13px; padding: 18px 20px; background: var(--white); font-size: 1.05rem; line-height: 1.75; outline: none; }
     .editor:focus { border-color: var(--accent); }
     .editor:empty::before { content: "Start writing… Use the toolbar for headings, lists, quotes, code and images."; color: var(--muted); }
     .editor img { max-width: 100%; border-radius: 12px; }
