@@ -41,6 +41,9 @@
     .cover img { width: 120px; height: 68px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; position: sticky; bottom: 0; background: var(--peach); padding: 12px 0; }
     .meta-line { font-size: .85rem; color: var(--muted); }
+    .sharebox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--soft); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 0 0 16px; }
+    .sharebox span { font-weight: 700; font-size: .9rem; }
+    .sharebox input { flex: 1; min-width: 200px; margin: 0; padding: 8px 12px; font-size: .9rem; }
   </style>
 </head>
 <body>
@@ -61,6 +64,13 @@
 
     <section class="card">
       <p class="meta-line" id="meta">New post</p>
+      <div class="sharebox" id="sharebox" hidden>
+        <span>🔗 Share link</span>
+        <input id="shareUrl" readonly aria-label="Share link">
+        <button class="btn small" type="button" id="copyShare">Copy</button>
+        <a class="btn small ghost" id="shareLi" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn small ghost" id="shareWa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
       <div class="row2">
         <div class="field"><label for="title">Title</label><input id="title" maxlength="200" placeholder="A clear, interesting title"></div>
         <div class="field"><label for="kind">Blog</label><select id="kind"><option value="technical">Technical</option><option value="nontechnical">Non-Technical</option></select></div>
@@ -130,6 +140,13 @@
     $("unpublish").hidden = !pub;
     $("view").hidden = !p; if (p) $("view").href = "/blog/" + p.slug;
     $("del").hidden = !p; $("del").textContent = p && p.source === "medium" ? "Hide" : "Delete";
+    const shareUrl = p && p.status === "published" ? location.origin + "/blog/" + p.slug : "";
+    $("sharebox").hidden = !shareUrl;
+    if (shareUrl) {
+      $("shareUrl").value = shareUrl;
+      $("shareLi").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(shareUrl);
+      $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(p.title + " " + shareUrl);
+    }
     $("meta").textContent = p ? `${p.status === "published" ? "Published" : p.status === "hidden" ? "Hidden" : "Draft"} · /blog/${p.slug}${p.source === "medium" ? " · copied from Medium (edits are saved on vjlabs)" : ""}` : "New post";
     dirty = false; say(""); renderList();
   }
@@ -144,6 +161,12 @@
   ["title", "kind", "tags", "excerpt"].forEach((id) => $(id).addEventListener("input", () => (dirty = true)));
   $("editor").addEventListener("input", () => (dirty = true));
   window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  $("copyShare").addEventListener("click", async () => {
+    $("shareUrl").select();
+    try { await navigator.clipboard.writeText($("shareUrl").value); } catch { document.execCommand("copy"); }
+    $("copyShare").textContent = "Copied ✓"; setTimeout(() => ($("copyShare").textContent = "Copy"), 1500);
+  });
 
   // ---- formatting ----
   $("tb").addEventListener("mousedown", (e) => { if (e.target.closest("button")) e.preventDefault(); }); // keep selection

@@ -916,9 +916,28 @@ app.get("/blog/:slug", wrap(async (req, res, next) => {
   const newer = all[i - 1], older = all[i + 1];
   const e = mailer.esc;
   const date = new Date(p.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  // Share links and previews need full addresses
+  const base = baseUrl(req);
+  const url = `${base}/blog/${p.slug}`;
+  const img = p.cover ? base + p.cover : base + "/favicon-512.png";
+  const u = encodeURIComponent(url), t = encodeURIComponent(p.title);
+  const shareBar = (where) => `<div class="share" data-where="${where}">
+    <span class="lbl">Share</span>
+    <a class="sh" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener" title="Share on LinkedIn">in</a>
+    <a class="sh" href="https://wa.me/?text=${encodeURIComponent(p.title + " " + url)}" target="_blank" rel="noopener" title="Share on WhatsApp">💬</a>
+    <a class="sh" href="https://twitter.com/intent/tweet?url=${u}&text=${t}" target="_blank" rel="noopener" title="Share on X">𝕏</a>
+    <a class="sh" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener" title="Share on Facebook">f</a>
+    <a class="sh" href="mailto:?subject=${t}&body=${encodeURIComponent(p.excerpt + "\n\n" + url)}" title="Share by email">✉️</a>
+    <button class="sh copy" type="button" data-url="${e(url)}" title="Copy link">🔗 <span>Copy link</span></button>
+    <button class="sh native" type="button" hidden title="Share">📤 <span>Share</span></button>
+  </div>`;
   res.send(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(p.title)} — VJ</title><meta name="description" content="${e(p.excerpt)}">
-<meta property="og:title" content="${e(p.title)}"><meta property="og:description" content="${e(p.excerpt)}">${p.cover ? `<meta property="og:image" content="${e(p.cover)}">` : ""}
+<link rel="canonical" href="${e(url)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="VJLabs"><meta property="og:url" content="${e(url)}">
+<meta property="og:title" content="${e(p.title)}"><meta property="og:description" content="${e(p.excerpt)}"><meta property="og:image" content="${e(img)}">
+<meta property="article:published_time" content="${e(p.date)}"><meta property="article:author" content="Vineeth John Abraham">
+<meta name="twitter:card" content="${p.cover ? "summary_large_image" : "summary"}"><meta name="twitter:title" content="${e(p.title)}"><meta name="twitter:description" content="${e(p.excerpt)}"><meta name="twitter:image" content="${e(img)}">${p.status !== "published" ? '<meta name="robots" content="noindex">' : ""}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
@@ -943,6 +962,13 @@ app.get("/blog/:slug", wrap(async (req, res, next) => {
   .prose a { color: var(--link); text-decoration: underline; }
   .prose table { border-collapse: collapse; width: 100%; margin: 1.4em 0; font-size: .95rem; }
   .prose th, .prose td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  .share { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 28px; }
+  .share[data-where="end"] { margin: 40px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .share .lbl { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .share .sh { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--white); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 700 .95rem var(--font); text-decoration: none; cursor: pointer; }
+  .share .sh:hover { border-color: var(--y); background: var(--soft); text-decoration: none; }
+  .share .sh span { font-size: .85rem; }
+  @media (max-width: 600px) { .share .copy span { display: none; } }
   .more { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 48px; }
   .more a { display: block; padding: 18px; } .more small { color: var(--muted); display: block; margin-bottom: 4px; }
   @media (max-width: 640px) { .more { grid-template-columns: 1fr; } }
@@ -952,10 +978,31 @@ app.get("/blog/:slug", wrap(async (req, res, next) => {
   <div><span class="eyebrow">${KIND_LABEL[p.kind] || "Blog"}</span></div>
   <h1>${e(p.title)}</h1>
   <div class="meta"><span>VJ · ${e(date)}</span><span>·</span><span>${p.minutes} min read</span>${(p.tags || []).map((t) => `<span class="pill">#${e(t)}</span>`).join("")}</div>
+  ${p.status === "published" ? shareBar("top") : ""}
   <div class="prose">${p.html}</div>
+  ${p.status === "published" ? shareBar("end") : ""}
   <nav class="more">${newer ? `<a class="card" href="/blog/${e(newer.slug)}"><small>← Newer</small><b>${e(newer.title)}</b></a>` : "<span></span>"}
     ${older ? `<a class="card" href="/blog/${e(older.slug)}" style="text-align:right"><small>Older →</small><b>${e(older.title)}</b></a>` : ""}</nav>
-</article></main></body></html>`);
+</article></main>
+<script>
+  // Copy link / phone share sheet
+  document.querySelectorAll(".share .copy").forEach((b) => b.addEventListener("click", async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(b.dataset.url); ok = true; } catch {
+      // older browsers / blocked clipboard: copy through a hidden text box
+      const t = Object.assign(document.createElement("textarea"), { value: b.dataset.url });
+      t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+      try { ok = document.execCommand("copy"); } catch {} t.remove();
+    }
+    if (!ok) { prompt("Copy this link:", b.dataset.url); return; }
+    const s = b.querySelector("span"); const o = s.textContent; s.textContent = "Copied ✓"; b.firstChild.textContent = "✅ ";
+    setTimeout(() => { s.textContent = o; b.firstChild.textContent = "🔗 "; }, 1600);
+  }));
+  if (navigator.share) document.querySelectorAll(".share .native").forEach((b) => {
+    b.hidden = false;
+    b.addEventListener("click", () => navigator.share({ title: document.title.replace(/ — VJ$/, ""), url: b.parentElement.querySelector(".copy").dataset.url }).catch(() => {}));
+  });
+</script></body></html>`);
 }));
 
 app.get("/api/blogs/:kind", async (req, res) => {
