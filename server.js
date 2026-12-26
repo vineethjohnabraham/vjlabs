@@ -1044,6 +1044,14 @@ app.get("/api/health", (req, res) => res.json({
   // packages from package.json that aren't installed (fix: Run NPM Install)
   missingPackages: Object.keys(require("./package.json").dependencies).filter((m) => { try { require.resolve(m); return false; } catch { return true; } }),
 }));
+// ---- Syriac for Kids (Idea2PoC app, apps/syriac) ----
+// Lessons, Psalms and Daily Prayers in Syriac. Teacher recordings are kept in the data folder so they
+// survive redeploys; only a signed-in superadmin (or someone with TEACHER_PIN) can record or delete them.
+app.use("/apps/syriac", require("./apps/syriac/app")({
+  audioDir: path.join(DATA_DIR, "syriac-audio"),
+  isTeacher: async (req) => isSuperadmin(await currentUser(req)),
+}));
+
 app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"] }));
 app.use((req, res) => res.status(404).sendFile(path.join(ROOT, "public", "404.html")));
 

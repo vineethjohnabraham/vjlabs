@@ -16,7 +16,7 @@ You have already created the domain in cPanel. Below, **`your-domain`** means th
    doesn’t exist yet. It must not be inside `public_html`.
 2. Click **Upload** and upload `vjlabs-deploy.zip`.
 3. Right-click the zip and choose **Extract**, into `/home/<cpanel-user>/vjlabs_app`. You should now see
-   `app.cjs`, `server.js`, `package.json`, `public/`, `config/` and `scripts/` **directly** inside
+   `app.cjs`, `server.js`, `package.json`, `public/`, `config/`, `apps/` and `scripts/` **directly** inside
    `vjlabs_app/`, not inside an extra sub-folder.
 4. Delete the zip.
 

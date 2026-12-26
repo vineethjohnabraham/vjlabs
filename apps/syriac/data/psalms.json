@@ -1,0 +1,2603 @@
+{
+ "source": "Peshitta Psalter (Wikisource, public domain), East Syriac vowels converted to West Syriac. English: World English Bible (public domain).",
+ "psalms": [
+  {
+   "n": 1,
+   "peshitta": 1,
+   "title": "The two paths",
+   "tag": "Wisdom",
+   "lines": [
+    {
+     "syr": "ܛܽܘܒ݂ܳܘܗܝ ܠܓ݂ܰܒ݂ܪܳܐ ܕܒ݂ܐܽܘܪܚܳܐ ܕܥܰܘܳܠܶ̈ܐ ܠܳܐ ܗܰܠܶܟ݂",
+     "translit": "ṭuvaw l-ghavro d-vurḥo d-ʿawole lo halekh"
+    },
+    {
+     "syr": "ܘܰܒ݂ܪܶܥܝܳܢܳܐ ܕܚܰܛܳܝܶ̈ܐ ܠܳܐ ܩܳܡ",
+     "translit": "wavreʿyono d-ḥaṭoye lo qom"
+    },
+    {
+     "syr": "ܘܥܰܠ ܡܰܘܬ݁ܒ݂ܳܐ ܕܰܡܡܰܝܩܳܢܶ̈ܐ ܠܳܐ ܝܺܬܶܒ݂",
+     "translit": "w-ʿal mawtvo dammayqone lo yitev"
+    },
+    {
+     "syr": "ܐܶܠܳܐ ܒܢܳܡܽܘܣܶܗ ܕܡܳܪܝܳܐ ܨܶܒ݂ܝܳܢܶܗ",
+     "translit": "elo b-nomuseh d-moryo ṣevyoneh"
+    },
+    {
+     "syr": "ܘܰܒ݂ܢܳܡܽܘܣܶܗ ܢܶܬ݂ܗܰܓܶ݁ܐ ܐܺܝܡܳܡܳܐ ܘܠܶܠܝܳܐ",
+     "translit": "wavnomuseh nethhage imomo w-lelyo"
+    },
+    {
+     "syr": "ܢܶܗܘܶܐ ܐܰܝܟ݂ ܐܺܝܠܳܢܳܐ ܕܰܢܨܺܝܒ݂ ܥܰܠ ܬܰܦܳܐ ܕܡܰܝ̈ܐ",
+     "translit": "nehwe aykh ilono danṣiv ʿal tapo d-may"
+    },
+    {
+     "syr": "ܕܦܶܐܖ̈ܳܘܗܝ ܝܳܗܶܒ݂݁ ܒܙܰܒ݂ܢܶܗ ܘܛܰܖ̈ܦܳܘܗܝ ܠܳܐ ܢܳܬ݂ܪܺܝܢ",
+     "translit": "d-peundefinedaw yohev b-zavneh w-ṭaundefinedpaw lo nothrin"
+    },
+    {
+     "syr": "ܘܟ݂ܽܠ ܕܥܳܒܶ݁ܕ݂ ܡܫܰܠܶܡ",
+     "translit": "w-khul d-ʿobedh mshalem"
+    },
+    {
+     "syr": "ܠܳܐ ܗܳܟܰܢܳܐ ܪ̈ܰܫܺܝܥܶܐ",
+     "translit": "lo hokano rashiʿe"
+    },
+    {
+     "syr": "ܐܶܠܳܐ ܐܰܝܟ݂ ܥܽܘܪܳܐ ܕܕ݂ܳܪܝܳܐ ܪܽܘܚܳܐ",
+     "translit": "elo aykh ʿuro d-dhoryo ruḥo"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܗܳܢܳܐ ܠܳܐ ܢܩܽܘܡܽܘܢ ܪ̈ܰܫܺܝܥܶܐ ܒܕ݂ܺܝܢܳܐ",
+     "translit": "meṭul hono lo nqumun rashiʿe b-dhino"
+    },
+    {
+     "syr": "ܘܐܳܦܠܳܐ ܚܰܛܳܝܶ̈ܐ ܒܰܟ݂ܢܽܘܫܬܳܐ ܕܙܰܕ݁ܺܝܩܶ̈ܐ",
+     "translit": "w-oplo ḥaṭoye bakhnushto d-zadiqe"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܝܳܕܰ݁ܥ ܗ̄ܘ ܡܳܪܝܳܐ ܐܽܘܪܚܳܐ ܕܙܰܕ݁ܺܝܩܶ̈ܐ",
+     "translit": "meṭul d-yodaʿ hu moryo urḥo d-zadiqe"
+    },
+    {
+     "syr": "ܘܐܽܘܪܚܳܐ ܕܪ̈ܰܫܺܝܥܶܐ ܬܶܐܒܰܕ݂",
+     "translit": "w-urḥo d-rashiʿe tebadh"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Blessed is the man who doesn’t walk in the counsel of the wicked, nor stand on the path of sinners, nor sit in the seat of scoffers;"
+    },
+    {
+     "v": 2,
+     "text": "but his delight is in the Lord’s law. On his law he meditates day and night."
+    },
+    {
+     "v": 3,
+     "text": "He will be like a tree planted by the streams of water, that produces its fruit in its season, whose leaf also does not wither. Whatever he does shall prosper."
+    },
+    {
+     "v": 4,
+     "text": "The wicked are not so, but are like the chaff which the wind drives away."
+    },
+    {
+     "v": 5,
+     "text": "Therefore the wicked shall not stand in the judgment, nor sinners in the congregation of the righteous."
+    },
+    {
+     "v": 6,
+     "text": "For the Lord knows the way of the righteous, but the way of the wicked shall perish."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "peshitta": 4,
+   "title": "When I call, answer me",
+   "tag": "Suttoro (night prayer)",
+   "lines": [
+    {
+     "syr": "ܟܰܕ݂ ܩܪܺܝܬ݂ܳܟ݂ ܥܢܰܝܬܳܢܝ",
+     "translit": "kadh qrithokh ʿnaytoni"
+    },
+    {
+     "syr": "ܐܰܠܳܗܝ ܘܦܳܪܽܘܩܳܐ ܕܙܰܕܺܝܩܽܘܬ݂ܝ",
+     "translit": "alohi w-poruqo d-zadiquthi"
+    },
+    {
+     "syr": "ܘܒ݂ܐܽܘܠܨܳܢܰܝ̈ ܐܰܪܘܰܚܬ݁ ܠܺܝ",
+     "translit": "w-vulṣonay arwaḥt li"
+    },
+    {
+     "syr": "ܪܰܚܶܡ ܥܠܰܝ ܘܰܫܡܰܥ ܨܠܽܘܬ݂ܝ",
+     "translit": "raḥem ʿlay washmaʿ ṣluthi"
+    },
+    {
+     "syr": "ܒܢܰܝ̈ܢܳܫܳܐ ܥܕܰܡܳܐ ܠܐܶܡܰܬ݂",
+     "translit": "b-naynosho ʿdamo l-emath"
+    },
+    {
+     "syr": "ܐܺܝܩܳܪܝ ܡܚܰܦܶܝܢ ܐ̄ܢܬ݁ܽܘܢ",
+     "translit": "iqori mḥapen ntun"
+    },
+    {
+     "syr": "ܘܪܳܚܡܺܝܬ݁ܽܘܢ ܣܪܺܝܩܽܘܬ݂ܳܐ",
+     "translit": "w-roḥmitun sriqutho"
+    },
+    {
+     "syr": "ܘܒ݂ܳܥܶܝܢ ܐ̄ܢܬ݁ܽܘܢ ܕܰܓܳܠܽܘܬ݂ܳܐ ܠܥܳܠܡܺܝܢ",
+     "translit": "w-voʿen ntun dagolutho l-ʿolmin"
+    },
+    {
+     "syr": "ܕܰܥܘ ܕܰܦܺܪܰܫ ܠܶܗ ܡܳܪܝܳܐ ܓܰܒ݂ܝܳܐ ܒܬܶܕ݂ܡܽܘܪܬܳܐ",
+     "translit": "daʿu dapirash leh moryo gavyo b-tedhmurto"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܢܶܫܡܰܥ ܟܰܕ݂ ܐܶܩܪܶܝܘܗܝ",
+     "translit": "moryo neshmaʿ kadh eqrewhi"
+    },
+    {
+     "syr": "ܪܓܰܙ ܘܠܳܐ ܬܶܚܛܽܘܢ",
+     "translit": "rgaz w-lo teḥṭun"
+    },
+    {
+     "syr": "ܐܶܡܰܪܘ ܒܠܶܒܰܝ̈ܟ݁ܽܘܢ ܘܥܰܠ ܡܰܫܟ݁ܒܰܝ̈ܟ݁ܽܘܢ ܪܢܳܘ",
+     "translit": "emaru b-lebaykun w-ʿal mashkbaykun rnaw"
+    },
+    {
+     "syr": "ܕܰܒܰܚܘ ܕܶܒ݂ܚܶ̈ܐ ܕܙܰܕܺܝܩܽܘܬ݂ܳܐ ܘܣܰܒܰܪܘ ܒܡܳܪܝܳܐ",
+     "translit": "dabaḥu devḥe d-zadiqutho w-sabaru b-moryo"
+    },
+    {
+     "syr": "ܣܰܓ݁ܺܝ̈ܐܶܐ ܕܐܳܡܪܺܝܢ ܡܰܢܽܘ ܢܚܰܘܶܝܢ ܛܳܒ݂ܳܐ",
+     "translit": "sagie d-omrin manu nḥawen ṭovo"
+    },
+    {
+     "syr": "ܘܢܶܦܪܽܘܣ ܥܠܰܝܢ ܢܽܘܗܪܳܐ ܕܦܰܪܨܽܘܦܶܗ",
+     "translit": "w-neprus ʿlayn nuhro d-parṣupeh"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܝܰܗ̄ܒ݂ܬ݁ ܚܰܕ݂ܽܘܬ݂ܳܟ݂ ܒܠܶܒ݁ܝ",
+     "translit": "moryo yahvt ḥadhuthokh b-lebi"
+    },
+    {
+     "syr": "ܡܶܢ ܙܰܒ݂ܢܶ̈ܐ ܕܰܥܒ݂ܽܘܪܗܽܘܢ ܘܰܕ݂ܚܰܡܪ̱ܗܽܘܢ ܘܰܕ݂ܡܶܫܚܗܽܘܢ",
+     "translit": "men zavne daʿvurhun wadhḥamhun wadhmeshḥhun"
+    },
+    {
+     "syr": "ܣܓ݂ܺܝܘ ܒܰܫܠܳܡܳܐ ܐܰܟ݂ܚ̄ܕ݂ܳܐ",
+     "translit": "sghiu bashlomo akhḥdho"
+    },
+    {
+     "syr": "ܘܐܶܢܳܐ ܐܶܫܟܰܒ݂ ܘܐܶܕ݂ܡܰܟ݂",
+     "translit": "w-eno eshkav w-edhmakh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܐܰܢ̄ܬ݁ ܡܳܪܝܳܐ ܒܰܠܚܽܘܕܰܝ ܒܫܶܠܝܳܐ ܬܰܥܡ̱ܪܰܢܝ",
+     "translit": "meṭul d-at moryo balḥuday b-shelyo taʿrani"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Answer me when I call, God of my righteousness. Give me relief from my distress. Have mercy on me, and hear my prayer."
+    },
+    {
+     "v": 2,
+     "text": "You sons of men, how long shall my glory be turned into dishonor? Will you love vanity, and seek after falsehood? Selah."
+    },
+    {
+     "v": 3,
+     "text": "But know that the Lord has set apart for himself him who is godly: The Lord will hear when I call to him."
+    },
+    {
+     "v": 4,
+     "text": "Stand in awe, and don’t sin. Search your own heart on your bed, and be still. Selah."
+    },
+    {
+     "v": 5,
+     "text": "Offer the sacrifices of righteousness. Put your trust in the Lord."
+    },
+    {
+     "v": 6,
+     "text": "Many say, “Who will show us any good?” the Lord, let the light of your face shine on us."
+    },
+    {
+     "v": 7,
+     "text": "You have put gladness in my heart, more than when their grain and their new wine are increased."
+    },
+    {
+     "v": 8,
+     "text": "In peace I will both lay myself down and sleep, for you, the Lord alone, make me live in safety."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "peshitta": 8,
+   "title": "How majestic is Your name",
+   "tag": "Praise",
+   "lines": [
+    {
+     "syr": "ܡܳܪܝܳܐ ܡܳܪܰܢ ܡܳܐ ܡܫܰܒܰܚ ܫܡܳܟ݂ ܒܟ݂ܽܠܗ̇ ܐܰܪܥܳܐ",
+     "translit": "moryo moran mo mshabaḥ shmokh b-khulh arʿo"
+    },
+    {
+     "syr": "ܕܝܰܗܺ̄ܒ݂ܬ݁ ܫܽܘܒ݂ܚܳܟ݂ ܥܰܠ ܫܡܰܝܳܐ",
+     "translit": "d-yahivt shuvḥokh ʿal shmayo"
+    },
+    {
+     "syr": "ܡܶܢ ܦܽܘܡܳܐ ܕܰܥܠܰܝܡܶ̈ܐ ܘܕܰܛܠܳܝܶ̈ܐ",
+     "translit": "men pumo daʿlayme w-daṭloye"
+    },
+    {
+     "syr": "ܬܰܩܶܢܬ݁ ܬܶܫܒܽܘܚܬܳܟ݂",
+     "translit": "taqent teshbuḥtokh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܒܥܶܠܕ݁ܒ݂ܳܒܰܝ̈ܟ",
+     "translit": "meṭul b-ʿeldvobayk"
+    },
+    {
+     "syr": "ܕܢܶܬ݂ܒܰܛܰܠ ܒܥܶܠܕ݁ܒ݂ܳܒ݂ܳܐ ܕܡܶܬ݂ܢܰܩܰܡ",
+     "translit": "d-nethbaṭal b-ʿeldvovo d-methnaqam"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܚܙܳܘ ܫܡܰܝ̈ܟ ܥܒ݂ܳܕ݂ܳܐ ܕܨܶܒ݂̈ܥܳܬ݂ܳܟ݂",
+     "translit": "meṭul daḥzaw shmayk ʿvodho d-ṣevʿothokh"
+    },
+    {
+     "syr": "ܣܰܗܪܳܐ ܘܟܰܘܟ݁ܒܶ̈ܐ ܬܰܩܶܢܬ݁",
+     "translit": "sahro w-kawkbe taqent"
+    },
+    {
+     "syr": "ܡܰܢܘ ܓܰܒ݂ܪܳܐ ܕܐܶܬ݁ܕ݁ܟܰܪܬܳܝܗܝ",
+     "translit": "manu gavro d-etdkartoyhi"
+    },
+    {
+     "syr": "ܘܒܰܪܢܳܫܳܐ ܕܰܦܩܰܕ݁ܬܳܝܗܝ",
+     "translit": "w-barnosho dapqadtoyhi"
+    },
+    {
+     "syr": "ܒܰܨܰܪܬܳܝܗܝ ܩܰܠܺܝܠ ܡܶܢ ܡܰܠܰܐܟܶ̈ܐ",
+     "translit": "baṣartoyhi qalil men malake"
+    },
+    {
+     "syr": "ܒܐܺܝܩܳܪܳܐ ܘܰܒ݂ܫܽܘܒ݂ܚܳܐ ܐܰܥܛܶܦܬܳܝܗܝ",
+     "translit": "b-iqoro wavshuvḥo aʿṭeptoyhi"
+    },
+    {
+     "syr": "ܘܐܰܫܠܶܛܬܳܝܗܝ ܒܰܥܒ݂ܳܕ݂ܳܐ ܕܐܺܝ̈ܕܰܝܟ",
+     "translit": "w-ashleṭtoyhi baʿvodho d-idayk"
+    },
+    {
+     "syr": "ܘܟ݂ܽܠ ܣܳܡܶܬ݁ ܬܚܽܘܬ݂ ܖܶ̈ܓ݂ܠܳܘܗܝ",
+     "translit": "w-khul somet tḥuth undefinedeghlaw"
+    },
+    {
+     "syr": "ܥܳ̈ܢܳܐ ܘܒܰܩܖܶ̈ܐ ܟܽܠܗܶܝܢ",
+     "translit": "ʿono w-baqundefinede kulhen"
+    },
+    {
+     "syr": "ܐܳܦ ܚܰܝܘ̱ܬ݂ܳܐ ܕܕܰܒ݂ܪܳܐ ܘܨܶܦܖܶ̈ܐ ܕܒܰܫܡܰܝܳܐ",
+     "translit": "op ḥaytho d-davro w-ṣepundefinede d-bashmayo"
+    },
+    {
+     "syr": "ܘܢܽܘܢܶ̈ܐ ܕܝܰܡܳܐ ܕܥܳܒ݂ܪܺܝܢ ܒܰܫܒ݂ܺܝܠܳܐ ܕܝܰܡܡܶ̈ܐ",
+     "translit": "w-nune d-yamo d-ʿovrin bashvilo d-yamme"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܡܳܪܰܢ ܡܳܐ ܡܫܰܒܰܚ ܫܡܳܟ݂ ܒܟ݂ܽܠܳܗ̇ ܐܰܪܥܳܐ",
+     "translit": "moryo moran mo mshabaḥ shmokh b-khuloh arʿo"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The Lord, our Lord, how majestic is your name in all the earth, who has set your glory above the heavens!"
+    },
+    {
+     "v": 2,
+     "text": "From the lips of babes and infants you have established strength, because of your adversaries, that you might silence the enemy and the avenger."
+    },
+    {
+     "v": 3,
+     "text": "When I consider your heavens, the work of your fingers, the moon and the stars, which you have ordained;"
+    },
+    {
+     "v": 4,
+     "text": "what is man, that you think of him? What is the son of man, that you care for him?"
+    },
+    {
+     "v": 5,
+     "text": "For you have made him a little lower than the angels, and crowned him with glory and honor."
+    },
+    {
+     "v": 6,
+     "text": "You make him ruler over the works of your hands. You have put all things under his feet:"
+    },
+    {
+     "v": 7,
+     "text": "All sheep and cattle, yes, and the animals of the field,"
+    },
+    {
+     "v": 8,
+     "text": "The birds of the sky, the fish of the sea, and whatever passes through the paths of the seas."
+    },
+    {
+     "v": 9,
+     "text": "The Lord, our Lord, how majestic is your name in all the earth!"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "peshitta": 15,
+   "title": "Who may dwell with God?",
+   "tag": "Wisdom",
+   "lines": [
+    {
+     "syr": "ܡܳܪܝܳܐ ܡܰܢܽܘ ܢܶܥܡܰܪ ܒܡܰܫܟ݁ܢܳܟ݂",
+     "translit": "moryo manu neʿmar b-mashknokh"
+    },
+    {
+     "syr": "ܘܡܰܢܽܘ ܢܶܫܪܶܐ ܒܛܽܘܪܳܟ݂ ܩܰܕܺܝܫܳܐ",
+     "translit": "w-manu neshre b-ṭurokh qadisho"
+    },
+    {
+     "syr": "ܐܰܝܢܳܐ ܕܰܡܗܰܠܶܟ݂ ܕܠܳܐ ܡܽܘܡ ܘܥܳܒܶܕ݂ ܙܰܕܺܝܩܽܘܬ݂ܳܐ",
+     "translit": "ayno damhalekh d-lo mum w-ʿobedh zadiqutho"
+    },
+    {
+     "syr": "ܘܰܡܡܰܠܶܠ ܩܽܘܫܬܳܐ ܒܠܶܒܶܗ ܘܠܳܐ ܢܰܟ݁ܽܘܠܬ݂ܳܢ ܒܠܶܫܳܢܶܗ",
+     "translit": "wammalel qushto b-lebeh w-lo nakulthon b-leshoneh"
+    },
+    {
+     "syr": "ܘܠܳܐ ܥܳܒܶܕ݂ ܠܚܰܒ݂ܪܶܗ ܒܺܝܫܬܳܐ",
+     "translit": "w-lo ʿobedh l-ḥavreh bishto"
+    },
+    {
+     "syr": "ܘܫܽܘܚܕܳܐ ܥܰܠ ܩܰܪܺܝܒܶܗ ܠܳܐ ܡܩܰܒܶܠ",
+     "translit": "w-shuḥdo ʿal qaribeh lo mqabel"
+    },
+    {
+     "syr": "ܘܡܰܣܠܰܝ ܒܥܰܝܢܳܘ̈ܗܝ ܡܰܪܓ݁ܙܳܢܳܐ",
+     "translit": "w-maslay b-ʿaynaw margzono"
+    },
+    {
+     "syr": "ܘܰܠܕ݂ܳܚܠܳܘ̈ܗܝ ܕܡܳܪܝܳܐ ܡܝܰܩܰܪ",
+     "translit": "waldhoḥlaw d-moryo myaqar"
+    },
+    {
+     "syr": "ܝܳܡܶܐ ܠܚܰܒ݂ܪܶܗ ܘܠܳܐ ܡܕܰܓܶ݁ܠ",
+     "translit": "yome l-ḥavreh w-lo mdagel"
+    },
+    {
+     "syr": "ܘܟܶܣܦܶܗ ܒܪܶܒܺܝܬ݂ܳܐ ܠܳܐ ܝܳܗܶܒ݂",
+     "translit": "w-kespeh b-rebitho lo yohev"
+    },
+    {
+     "syr": "ܘܫܽܘܚܕܳܐ ܥܰܠ ܙܰܟܳܝܳܐ ܠܳܐ ܢܳܣܶܒ݂",
+     "translit": "w-shuḥdo ʿal zakoyo lo nosev"
+    },
+    {
+     "syr": "ܡܰܢ ܕܥܳܒܶܕ݂ ܗܳܠܶܝܢ ܟܶܐܝܢ ܗ̄ܘ",
+     "translit": "man d-ʿobedh holen keyn hu"
+    },
+    {
+     "syr": "ܘܠܳܐ ܡܶܬ݁ܬ݁ܙܺܝܥ ܠܥܳܠܰܡ",
+     "translit": "w-lo mettziʿ l-ʿolam"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The Lord, who shall dwell in your sanctuary? Who shall live on your holy hill?"
+    },
+    {
+     "v": 2,
+     "text": "He who walks blamelessly does what is right, and speaks truth in his heart;"
+    },
+    {
+     "v": 3,
+     "text": "He who doesn’t slander with his tongue, nor does evil to his friend, nor casts slurs against his fellow man;"
+    },
+    {
+     "v": 4,
+     "text": "In whose eyes a vile man is despised, but who honors those who fear the Lord; he who keeps an oath even when it hurts, and doesn’t change;"
+    },
+    {
+     "v": 5,
+     "text": "he who doesn’t lend out his money for usury, nor take a bribe against the innocent. He who does these things shall never be shaken."
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "peshitta": 19,
+   "title": "The heavens declare God's glory",
+   "tag": "Creation",
+   "lines": [
+    {
+     "syr": "ܫܡܰܝܳܐ ܡܶܫܬܰܥܶܝܢ ܫܽܘܒ݂ܚܶܗ ܕܐܰܠܳܗܳܐ",
+     "translit": "shmayo meshtaʿen shuvḥeh d-aloho"
+    },
+    {
+     "syr": "ܘܰܥܒܳܕ݂ ܐܺܝܕ݂ܳܘ̈ܗܝ ܡܚܰܘܶܐ ܪܩܺܝܥܳܐ",
+     "translit": "waʿbodh idhaw mḥawe rqiʿo"
+    },
+    {
+     "syr": "ܝܰܘܡܳܐ ܠܝܰܘܡܳܐ ܡܰܒܰܥ ܡܶܐܡܪܳܐ",
+     "translit": "yawmo l-yawmo mabaʿ memro"
+    },
+    {
+     "syr": "ܘܠܶܠܝܳܐ ܠܠܶܠܝܳܐ ܡܚܰܘܶܐ ܡܰܕ݁ܥܳܐ",
+     "translit": "w-lelyo l-lelyo mḥawe madʿo"
+    },
+    {
+     "syr": "ܠܰܝܬ݁ ܡܶܐܡܪܳܐ ܐܳܦܠܳܐ ܡܶܠܶ̈ܐ",
+     "translit": "layt memro oplo mele"
+    },
+    {
+     "syr": "ܕܠܳܐ ܢܶܫܬܡܰܥ ܒܩܳܠܗܽܘܢ",
+     "translit": "d-lo neshtmaʿ b-qolhun"
+    },
+    {
+     "syr": "ܒܟ݂ܽܠܳܗ̇ ܐܰܪܥܳܐ ܢܶܦܩܰܬ ܣܒܰܪܬ݂ܗܽܘܢ",
+     "translit": "b-khuloh arʿo nepqat sbarthhun"
+    },
+    {
+     "syr": "ܘܰܒ݂ܣܰܘ̈ܦܶܝܗ̇ ܕܬܶܒܶܝܠ ܡܶܠܰܝ̈ܗܽܘܢ",
+     "translit": "wavsawpeh d-tebel melayhun"
+    },
+    {
+     "syr": "ܥܰܠ ܫܶܡܫܳܐ ܢܩܰܫ ܡܰܫܟܢܶܗ ܒܗܽܘܢ",
+     "translit": "ʿal shemsho nqash mashkneh b-hun"
+    },
+    {
+     "syr": "ܘܗܘ ܐܰܝܟ݂ ܚܰܬ݂ܢܳܐ ܕܢܳܦܶܩ ܡܶܢ ܒܶܝܬ݂ ܓܢܽܘܢܳܐ",
+     "translit": "w-hu aykh ḥathno d-nopeq men beth gnuno"
+    },
+    {
+     "syr": "ܢܕ݂ܽܘܨ ܐܰܝܟ݂ ܓܰܢ̄ܒܳܪܳܐ ܠܡܶܪܗܰܛ ܐܽܘܪܚܶܗ",
+     "translit": "ndhuṣ aykh gaboro l-merhaṭ urḥeh"
+    },
+    {
+     "syr": "ܡܶܢ ܣܰܘ̈ܦܰܝ ܫܡܰܝܳܐ ܡܰܦܩܶܗ",
+     "translit": "men sawpay shmayo mapqeh"
+    },
+    {
+     "syr": "ܘܡܰܣܡ̱ܟܶܗ ܥܰܠ ܣܰܘ̈ܦܰܝ ܫܡܰܝܳܐ",
+     "translit": "w-maskeh ʿal sawpay shmayo"
+    },
+    {
+     "syr": "ܘܠܰܝܬ ܕܛܳܫܶܐ ܡܶܢ ܠܰܗܓܶܗ",
+     "translit": "w-layt d-ṭoshe men lahgeh"
+    },
+    {
+     "syr": "ܢܳܡܽܘܣܶܗ ܕܡܳܪܝܳܐ ܕܠܳܐ ܡܽܘܡ ܘܡܰܦܢܶܐ ܢܰܦ݂ܫܳܐ",
+     "translit": "nomuseh d-moryo d-lo mum w-mapne nafsho"
+    },
+    {
+     "syr": "ܣܳܗܕܽܘܬܶܗ ܕܡܳܪܝܳܐ ܡܗܰܝܡܢܳܐ ܘܰܡܚܰܟ݁ܡܳܐ ܝܰܠܽܘ̈ܕܶܐ",
+     "translit": "sohduteh d-moryo mhaymno wamḥakmo yalude"
+    },
+    {
+     "syr": "ܦܽܘܩܕܳܢܳܘ̈ܗܝ ܕܡܳܪܝܳܐ ܬܪܺܝܨܺܝܢ ܘܰܡܚܰܕܶܝܢ ܠܶܒܳܐ",
+     "translit": "puqdonaw d-moryo triṣin wamḥaden lebo"
+    },
+    {
+     "syr": "ܦܽܘܩܕܳܢܶܗ ܕܡܳܪܝܳܐ ܓܒܶܐ ܘܡܰܢܗܰܪ ܥܰܝܢܶ̈ܐ",
+     "translit": "puqdoneh d-moryo gbe w-manhar ʿayne"
+    },
+    {
+     "syr": "ܕܶܚܠܬܶܗ ܕܡܳܪܝܳܐ ܕܰܟ݂ܝܳܐ ܘܩܰܝܡܳܐ ܠܥܳܠܰܡ",
+     "translit": "deḥlteh d-moryo dakhyo w-qaymo l-ʿolam"
+    },
+    {
+     "syr": "ܕܺܝܢܳܘ̈ܗܝ ܕܡܳܪܝܳܐ ܒܩܽܘܫܬܳܐ ܘܟܶܐܢܺܝܢ ܒܟ݂ܠܡܶܕܶܡ",
+     "translit": "dinaw d-moryo b-qushto w-kenin b-khlmedem"
+    },
+    {
+     "syr": "ܘܰܪܓ݂ܺܝܓ݂ܺܝܢ ܡܶܢ ܕܰܗܒ݂ܳܐ ܘܡܶܢ ܟܶܐܦܶ̈ܐ ܛܳܒ݂ܳ̈ܬ݂ܳܐ",
+     "translit": "warghighin men dahvo w-men kepe ṭovotho"
+    },
+    {
+     "syr": "ܘܰܚܠܶܝܢ ܡܶܢ ܕܶܒ݂ܫܳܐ ܘܡܶܢ ܟܰܟܳܪܺܝܬ݂ܳܐ",
+     "translit": "waḥlen men devsho w-men kakoritho"
+    },
+    {
+     "syr": "ܘܐܳܦ ܥܰܒ݂ܕܳܟ݂ ܢܶܙܕܗܰܪ ܒܗܽܘܢ",
+     "translit": "w-op ʿavdokh nezdhar b-hun"
+    },
+    {
+     "syr": "ܐܶܢ ܢܶܛܰܪ ܐܶܢܽܘܢ ܢܶܬ݂ܦܪܰܥ ܣܰܓܺܝ",
+     "translit": "en neṭar enun nethpraʿ sagi"
+    },
+    {
+     "syr": "ܒܫܰܪ̈ܥܳܬ݂ܳܐ ܡܰܢܽܘ ܡܶܣܬܰܟܰܠ",
+     "translit": "b-sharʿotho manu mestakal"
+    },
+    {
+     "syr": "ܘܡܶܢ ܛܰܫ̈ܝܳܬ݂ܳܐ ܙܰܟܳܢܝ",
+     "translit": "w-men ṭashyotho zakoni"
+    },
+    {
+     "syr": "ܐܳܦ ܡܶܢ ܥܰܘܠܳܐ ܚܣܽܘܟܰܝܗܝ ܠܥܰܒ݂ܕܳܟ݂",
+     "translit": "op men ʿawlo ḥsukayhi l-ʿavdokh"
+    },
+    {
+     "syr": "ܕܠܳܐ ܢܶܫܬܰܠܛܽܘܢ ܒܺܝ ܒܺܝܫܶ̈ܐ",
+     "translit": "d-lo neshtalṭun bi bishe"
+    },
+    {
+     "syr": "ܘܐܶܬ݁ܕܰܟܶܐ ܡܶܢ ܚܛܳܗܰܝ̈",
+     "translit": "w-etdake men ḥṭohay"
+    },
+    {
+     "syr": "ܢܶܗܘ̈ܝܳܢ ܠܶܨܒ݂ܝܳܢܳܟ݂ ܡܶܠܳܘ̈ܗܝ ܕܦܽܘܡܝ",
+     "translit": "nehwyon leṣvyonokh melaw d-pumi"
+    },
+    {
+     "syr": "ܪܶܢܝܶܗ ܕܠܶܒܝ ܩܕ݂ܳܡܰܝܟ ܡܳܪܝܳܐ ܥܳܕ݂ܽܘܪܝ ܘܦܳܪܽܘܩܝ",
+     "translit": "renyeh d-lebi qdhomayk moryo ʿodhuri w-poruqi"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The heavens declare the glory of God. The expanse shows his handiwork."
+    },
+    {
+     "v": 2,
+     "text": "Day after day they pour out speech, and night after night they display knowledge."
+    },
+    {
+     "v": 3,
+     "text": "There is no speech nor language, where their voice is not heard."
+    },
+    {
+     "v": 4,
+     "text": "Their voice has gone out through all the earth, their words to the end of the world. In them he has set a tent for the sun,"
+    },
+    {
+     "v": 5,
+     "text": "which is as a bridegroom coming out of his room, like a strong man rejoicing to run his course."
+    },
+    {
+     "v": 6,
+     "text": "His going out is from the end of the heavens, his circuit to its ends; There is nothing hidden from its heat."
+    },
+    {
+     "v": 7,
+     "text": "The Lord’s law is perfect, restoring the soul. The Lord’s testimony is sure, making wise the simple."
+    },
+    {
+     "v": 8,
+     "text": "The Lord’s precepts are right, rejoicing the heart. The Lord’s commandment is pure, enlightening the eyes."
+    },
+    {
+     "v": 9,
+     "text": "The fear of the Lord is clean, enduring forever. The Lord’s ordinances are true, and righteous altogether."
+    },
+    {
+     "v": 10,
+     "text": "More to be desired are they than gold, yes, than much fine gold; sweeter also than honey and the extract of the honeycomb."
+    },
+    {
+     "v": 11,
+     "text": "Moreover by them is your servant warned. In keeping them there is great reward."
+    },
+    {
+     "v": 12,
+     "text": "Who can discern his errors? Forgive me from hidden errors."
+    },
+    {
+     "v": 13,
+     "text": "Keep back your servant also from presumptuous sins. Let them not have dominion over me. Then I will be upright. I will be blameless and innocent of great transgression."
+    },
+    {
+     "v": 14,
+     "text": "Let the words of my mouth and the meditation of my heart be acceptable in your sight, the Lord, my rock, and my redeemer."
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "peshitta": 23,
+   "title": "The Lord is my shepherd",
+   "tag": "Trust",
+   "lines": [
+    {
+     "syr": "ܡܳܪܝܳܐ ܢܶܪܥܶܝܢܝ ܘܡܶܕܶܡ ܠܳܐ ܢܚܰܣܰܪ ܠܺܝ",
+     "translit": "moryo nerʿeni w-medem lo nḥasar li"
+    },
+    {
+     "syr": "ܘܥܰܠ ܡܰܪ̈ܓܶܐ ܕܥܽܘܫܢܳܐ ܢܰܫܪܶܝܢܝ",
+     "translit": "w-ʿal marge d-ʿushno nashreni"
+    },
+    {
+     "syr": "ܘܥܰܠ ܡܰܝ̈ܳܐ ܢܺܝܚܶ̈ܐ ܢܕܰܒ݁ܪܰܢܝ",
+     "translit": "w-ʿal mayo niḥe ndabrani"
+    },
+    {
+     "syr": "ܢܰܦ݂ܫܝ ܐܰܦܢܺܝ ܘܕܰܒ݁ܪܰܢܝ ܒܰܫܒ݂ܺܝ̈ܠܰܝ ܩܽܘܫܬܳܐ",
+     "translit": "nafshi apni w-dabrani bashvilay qushto"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܫܡܳܟ݂ ܐܳܦܶܢ ܐܶܗܰܠܶܟ݂",
+     "translit": "meṭul shmokh open ehalekh"
+    },
+    {
+     "syr": "ܒܢܰܚ̈ܠܰܝ ܛܶܠܳܠܰܝ̈ ܡܰܘܬܳܐ",
+     "translit": "b-naḥlay ṭelolay mawto"
+    },
+    {
+     "syr": "ܠܳܐ ܐܶܕ݂ܚܰܠ ܡܶܢ ܒܺܝܫܬܳܐ ܡܶܛܽܠ ܕܐܰܢ̄ܬ ܥܰܡܝ",
+     "translit": "lo edhḥal men bishto meṭul d-at ʿami"
+    },
+    {
+     "syr": "ܫܰܒ݂ܛܳܟ݂ ܘܚܽܘܛܪܳܟ݂ ܗܶܢܽܘܢ ܒܰܝܐܽܘܢܝ",
+     "translit": "shavṭokh w-ḥuṭrokh henun bayuni"
+    },
+    {
+     "syr": "ܣܕܰܪܬ݁ ܩܕ݂ܳܡܰܝ ܦܳܬ݂ܽܘܪܶ̈ܐ ܠܽܘܩܒܰܠ ܒܥܶܠܕܒ݂ܳܒܰܝ̈",
+     "translit": "sdart qdhomay pothure luqbal b-ʿeldvobay"
+    },
+    {
+     "syr": "ܐܰܕ݂ܗܶܢܬ݁ ܪܶܫܝ ܒܡܶܫܚܳܐ ܘܟ݂ܳܣܝ ܡܰܪܘܶܐ ܐܰܝܟ݂ ܚܰܝܳܐ",
+     "translit": "adhhent reshi b-meshḥo w-khosi marwe aykh ḥayo"
+    },
+    {
+     "syr": "ܛܰܝܒ݁ܽܘܬ݂ܳܟ݂ ܘܪ̈ܰܚܡܰܝܟ ܪܰܕ݂ܦܽܘܢܝ",
+     "translit": "ṭaybuthokh w-raḥmayk radhpuni"
+    },
+    {
+     "syr": "ܟܽܠܗܽܘܢ ܝܰܘ̈ܡܳܬ݂ܳܐ ܕܚܰܝܰܝ̈",
+     "translit": "kulhun yawmotho d-ḥayay"
+    },
+    {
+     "syr": "ܕܐܶܥܡܰܪ ܒܒܰܝܬܶܗ ܕܡܳܪܝܳܐ ܢܽܘܓ݂ܪܳܐ ܕܝܰܘ̈ܡܳܬ݂ܳܐ",
+     "translit": "d-eʿmar b-bayteh d-moryo nughro d-yawmotho"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The Lord is my shepherd: I shall lack nothing."
+    },
+    {
+     "v": 2,
+     "text": "He makes me lie down in green pastures. He leads me beside still waters."
+    },
+    {
+     "v": 3,
+     "text": "He restores my soul. He guides me in the paths of righteousness for his name’s sake."
+    },
+    {
+     "v": 4,
+     "text": "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me. Your rod and your staff, they comfort me."
+    },
+    {
+     "v": 5,
+     "text": "You prepare a table before me in the presence of my enemies. You anoint my head with oil. My cup runs over."
+    },
+    {
+     "v": 6,
+     "text": "Surely goodness and loving kindness shall follow me all the days of my life, and I will dwell in the Lord’s house forever."
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "peshitta": 51,
+   "title": "Have mercy on me, O God",
+   "tag": "Every hour of the Shhimo",
+   "lines": [
+    {
+     "syr": "ܪܰܚܶܡ ܥܠܰܝ ܐܰܠܳܗܳܐ ܐܰܝܟ݂ ܛܰܝܒ݁ܽܘܬ݂ܳܟ݂",
+     "translit": "raḥem ʿlay aloho aykh ṭaybuthokh"
+    },
+    {
+     "syr": "ܘܐܰܝܟ݂ ܣܽܘܓ݂ܐܳܐ ܕܪ̈ܰܚܡܰܝܟ ܥܛܺܝ ܚܛܳܗܰܝ̈",
+     "translit": "w-aykh sugho d-raḥmayk ʿṭi ḥṭohay"
+    },
+    {
+     "syr": "ܐܰܣܓܳܐ ܐܰܫܺܝܓܰܝܢܝ ܡܶܢ ܥܰܘܠܝ",
+     "translit": "asgo ashigayni men ʿawli"
+    },
+    {
+     "syr": "ܘܡܶܢ ܚܛܳܗܰܝ̈ ܕܰܟܳܢܝ",
+     "translit": "w-men ḥṭohay dakoni"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܣܰܟ݂ܠܘܳܬ݂ܝ ܝܳܕܰܥ ܐ̄ܢܳܐ",
+     "translit": "meṭul d-sakhlwothi yodaʿ no"
+    },
+    {
+     "syr": "ܘܰܚܛܳܗܰܝ̈ ܠܽܘܩܒܰܠܝ ܐܶܢܽܘܢ ܒܟ݂ܠܙܒܰܢ",
+     "translit": "waḥṭohay luqbali enun b-khlzban"
+    },
+    {
+     "syr": "ܠܳܟ݂ ܒܰܠܚܽܘܕܰܝܟ ܚܛܺܝܬ݂",
+     "translit": "lokh balḥudayk ḥṭith"
+    },
+    {
+     "syr": "ܘܒ݂ܺܝ̈ܫܳܬ݂ܳܐ ܩܕ݂ܳܡܰܝܟ ܥܶܒ݂݁ܕܶ݁ܬ݂",
+     "translit": "w-vishotho qdhomayk ʿevdeth"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܬܶܙܕܰܕܰܩ ܒܡܶܠܬ݂ܳܟ݂ ܘܬܶܙܟܶ݁ܐ ܒܕ݂ܺܝܢܰܝ̈ܟ",
+     "translit": "meṭul d-tezdadaq b-melthokh w-tezke b-dhinayk"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܒ݂ܥܰܘܠܳܐ ܐܶܬ݂ܒܰܛܢܶܬ݂ ܘܒܰܚܛܳܗܶ̈ܐ ܒܛܶܢܬܰܢܝ ܐܶܡܝ",
+     "translit": "meṭul davʿawlo ethbaṭneth w-baḥṭohe b-ṭentani emi"
+    },
+    {
+     "syr": "ܐܰܢ̄ܬ݁ ܕܶܝܢ ܒܩܽܘܫܬܳܐ ܨܒܰܝܬ݁",
+     "translit": "at den b-qushto ṣbayt"
+    },
+    {
+     "syr": "ܘܟܰܣ̈ܝܳܬ݂ܳܐ ܕܚܶܟ݂ܡܬ݂ܳܟ݂ ܐܰܘܕܰܥܬܳܢܝ",
+     "translit": "w-kasyotho d-ḥekhmthokh awdaʿtoni"
+    },
+    {
+     "syr": "ܪܽܘܣ ܥܠܰܝ ܒܙܽܘܦܳܐ ܘܐܶܬ݁ܕܰܟܶܐ",
+     "translit": "rus ʿlay b-zupo w-etdake"
+    },
+    {
+     "syr": "ܚܰܠܶܠܰܝܢܝ ܒܶܗ ܡܶܢ ܬܰܠܓܳܐ ܐܶܚܘܰܪ",
+     "translit": "ḥalelayni beh men talgo eḥwar"
+    },
+    {
+     "syr": "ܐܰܣܒܰܥܰܝܢܝ ܒܽܘܣܳܡܳܟ݂ ܘܚܰܕ݂ܽܘܬ݂ܳܟ݂",
+     "translit": "asbaʿayni busomokh w-ḥadhuthokh"
+    },
+    {
+     "syr": "ܘܢܶܚܕ݁ܽܘܢ ܓܰܖ̈ܡܰܝ ܡܰܟ݁ܺܝܟܶ̈ܐ",
+     "translit": "w-neḥdun gaundefinedmay makike"
+    },
+    {
+     "syr": "ܐܰܗܦܶܟ݂ ܐܰܦܰܝ̈ܟ ܡܶܢ ܚܛܳܗܰܝ̈",
+     "translit": "ahpekh apayk men ḥṭohay"
+    },
+    {
+     "syr": "ܘܟ݂ܽܠܗܶܝܢ ܣܰܟ݂ܠܘܳܬ݂ܝ ܥܛܺܝ",
+     "translit": "w-khulhen sakhlwothi ʿṭi"
+    },
+    {
+     "syr": "ܠܶܒܳܐ ܕܰܟ݂ܝܳܐ ܒܪܺܝ ܒܺܝ ܐܰܠܳܗܳܐ",
+     "translit": "lebo dakhyo b-ri bi aloho"
+    },
+    {
+     "syr": "ܘܪܽܘܚܳܟ݂ ܬܩܰܢܬ݂ܳܐ ܚܰܕܶ݁ܬ݂ ܒܓ݂ܳܘܝ",
+     "translit": "w-ruḥokh tqantho ḥadeth b-ghawi"
+    },
+    {
+     "syr": "ܠܳܐ ܬܶܫܕܶ݁ܝܢܝ ܡܶܢ ܩܕ݂ܳܡܰܝܟ",
+     "translit": "lo teshdeni men qdhomayk"
+    },
+    {
+     "syr": "ܘܪܽܘܚܳܟ݂ ܩܰܕܺܝܫܳܐ ܠܳܐ ܬܶܣܰܒ݂ ܡܶܢܝ",
+     "translit": "w-ruḥokh qadisho lo tesav meni"
+    },
+    {
+     "syr": "ܐܶܠܳܐ ܐܰܗܦܶܟ݂ ܠܺܝ ܒܽܘܣܳܡܳܟ݂ ܘܦܽܘܪܩܳܢܳܟ݂",
+     "translit": "elo ahpekh li busomokh w-purqonokh"
+    },
+    {
+     "syr": "ܘܪܽܘܚܳܟ݂ ܡܫܰܒܰܚܬܳܐ ܬܣܰܡܟܰܢܝ",
+     "translit": "w-ruḥokh mshabaḥto tsamkani"
+    },
+    {
+     "syr": "ܕܐܰܠܶܦ ܠܥܰܘܳܠܶ̈ܐ ܐܽܘܪܚܳܟ݂",
+     "translit": "d-alep l-ʿawole urḥokh"
+    },
+    {
+     "syr": "ܘܚܰܛܳܝܶ̈ܐ ܠܘܳܬ݂ܳܟ݂ ܢܶܬ݂ܦܢܽܘܢ",
+     "translit": "w-ḥaṭoye l-wothokh nethpnun"
+    },
+    {
+     "syr": "ܦܰܨܳܢܝ ܡܶܢ ܕܡܳܐ ܐܰܠܳܗܝ ܐܰܠܳܗܳܐ ܕܙܰܕ݁ܺܝܩܽܘܬ݂ܝ",
+     "translit": "paṣoni men d-mo alohi aloho d-zadiquthi"
+    },
+    {
+     "syr": "ܘܰܢܫܰܒܰܚ ܠܶܫܳܢܝ ܙܰܕ݁ܺܝܩܽܘܬ݂ܳܟ݂",
+     "translit": "wanshabaḥ leshoni zadiquthokh"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܦܬܰܚ ܠܺܝ ܣܶܦ̈ܘܳܬ݂ܝ",
+     "translit": "moryo ptaḥ li sepwothi"
+    },
+    {
+     "syr": "ܘܦܽܘܡܝ ܢܰܦܶܩ ܬܶܫ̈ܒܚܳܬ݂ܳܟ",
+     "translit": "w-pumi napeq teshbḥothok"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܠܳܐ ܨܒ݂ܰܝܬ݁ ܒܕܶܒ݂ܚܶ̈ܐ",
+     "translit": "meṭul d-lo ṣvayt b-devḥe"
+    },
+    {
+     "syr": "ܘܐܳܦܠܳܐ ܒܝܰܩ̈ܕܶ݁ܐ ܫܰܠܡܶ̈ܐ ܐܶܬ݂ܪܰܥܺܝܬ݁",
+     "translit": "w-oplo b-yaqde shalme ethraʿit"
+    },
+    {
+     "syr": "ܕܶܒ݂ܚܳܘ̈ܗܝ ܕܐܰܠܳܗܳܐ ܪܽܘܚܳܐ ܗ̄ܝ ܡܰܟ݁ܺܝܟ݂ܬܳܐ",
+     "translit": "devḥaw d-aloho ruḥo hi makikhto"
+    },
+    {
+     "syr": "ܠܶܒܳܐ ܫܚܺܝܩܳܐ ܐܰܠܳܗܳܐ ܠܳܐ ܡܰܣܠܶܐ",
+     "translit": "lebo shḥiqo aloho lo masle"
+    },
+    {
+     "syr": "ܐܰܛܐܶܒ݂ ܒܨܶܒ݂ܝܳܢܳܟ݂ ܠܨܶܗܝܽܘܢ",
+     "translit": "aṭev b-ṣevyonokh l-ṣehyun"
+    },
+    {
+     "syr": "ܘܰܒ݂ܢܺܝ ܫܽܘܖܶ̈ܝܗ̇ ܕܐܽܘܪܶܫܠܶܡ",
+     "translit": "wavni shuundefinedeh d-ureshlem"
+    },
+    {
+     "syr": "ܗܳܝܕܶ݁ܝܢ ܬܶܨܛܒܶܐ ܒܕܶܒ݂ܚܶ̈ܐ ܕܩܽܘܫܬܳܐ ܘܰܒ݂ܝܰܩ̈ܕܶ݁ܐ ܫܰܠܡܶ̈ܐ",
+     "translit": "hoyden teṣṭbe b-devḥe d-qushto wavyaqde shalme"
+    },
+    {
+     "syr": "ܘܗܳܝܕܶ݁ܝܢ ܢܰܣܩܽܘܢ ܬܰܘܖܶ̈ܐ ܥܰܠ ܡܰܕ݂ܒܚܳܟ݂",
+     "translit": "w-hoyden nasqun tawundefinede ʿal madhbḥokh"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Have mercy on me, God, according to your loving kindness. According to the multitude of your tender mercies, blot out my transgressions."
+    },
+    {
+     "v": 2,
+     "text": "Wash me thoroughly from my iniquity. Cleanse me from my sin."
+    },
+    {
+     "v": 3,
+     "text": "For I know my transgressions. My sin is constantly before me."
+    },
+    {
+     "v": 4,
+     "text": "Against you, and you only, I have sinned, and done that which is evil in your sight; that you may be proved right when you speak, and justified when you judge."
+    },
+    {
+     "v": 5,
+     "text": "Behold, I was born in iniquity. In sin my mother conceived me."
+    },
+    {
+     "v": 6,
+     "text": "Behold, you desire truth in the inward parts. You teach me wisdom in the inmost place."
+    },
+    {
+     "v": 7,
+     "text": "Purify me with hyssop, and I will be clean. Wash me, and I will be whiter than snow."
+    },
+    {
+     "v": 8,
+     "text": "Let me hear joy and gladness, That the bones which you have broken may rejoice."
+    },
+    {
+     "v": 9,
+     "text": "Hide your face from my sins, and blot out all of my iniquities."
+    },
+    {
+     "v": 10,
+     "text": "Create in me a clean heart, O God. Renew a right spirit within me."
+    },
+    {
+     "v": 11,
+     "text": "Don’t throw me from your presence, and don’t take your holy Spirit from me."
+    },
+    {
+     "v": 12,
+     "text": "Restore to me the joy of your salvation. Uphold me with a willing spirit."
+    },
+    {
+     "v": 13,
+     "text": "Then I will teach transgressors your ways. Sinners shall be converted to you."
+    },
+    {
+     "v": 14,
+     "text": "Deliver me from the guilt of bloodshed, O God, the God of my salvation. My tongue shall sing aloud of your righteousness."
+    },
+    {
+     "v": 15,
+     "text": "Lord, open my lips. My mouth shall declare your praise."
+    },
+    {
+     "v": 16,
+     "text": "For you don’t delight in sacrifice, or else I would give it. You have no pleasure in burnt offering."
+    },
+    {
+     "v": 17,
+     "text": "The sacrifices of God are a broken spirit. A broken and contrite heart, O God, you will not despise."
+    },
+    {
+     "v": 18,
+     "text": "Do well in your good pleasure to Zion. Build the walls of Jerusalem."
+    },
+    {
+     "v": 19,
+     "text": "Then you will delight in the sacrifices of righteousness, in burnt offerings and in whole burnt offerings. Then they will offer bulls on your altar."
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "peshitta": 63,
+   "title": "O God, You are my God",
+   "tag": "Sapro (morning prayer)",
+   "lines": [
+    {
+     "syr": "ܐܰܠܳܗܝ ܐܰܠܳܗܝ ܐܰܢ̄ܬ݁ ܐܶܣܰܟܶ݁ܐ ܠܳܟ݂",
+     "translit": "alohi alohi at esake lokh"
+    },
+    {
+     "syr": "ܨܰܗܝܳܐ ܗ̄ܝ ܠܳܟ݂ ܢܰܦ݂ܫܝ ܘܰܡܣܰܟܶ݁ܐ ܠܳܟ݂ ܒܶܣܪ̱ܝ",
+     "translit": "ṣahyo hi lokh nafshi wamsake lokh besi"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܐܰܪܥܳܐ ܨܗܺܝܬ݂ܳܐ ܘܰܡܛܰܪܰܦܬܳܐ ܕܒ݂ܳܥܝܳܐ ܡܰܝ̈ܳܐ",
+     "translit": "aykh arʿo ṣhitho wamṭarapto d-voʿyo mayo"
+    },
+    {
+     "syr": "ܗܳܟܰܢ ܚܳܪܬܳܟ݂ ܒܩܽܘܫܬܳܐ",
+     "translit": "hokan ḥortokh b-qushto"
+    },
+    {
+     "syr": "ܕܐܶܚܙܶܐ ܥܽܘܫܢܳܟ݂ ܘܐܺܝܩܳܪܳܟ݂",
+     "translit": "d-eḥze ʿushnokh w-iqorokh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܛܳܒ݂ܺܝܢ ܪ̈ܰܚܡܰܝܟ ܡܶܢ ܚܰܝܶ̈ܐ",
+     "translit": "meṭul d-ṭovin raḥmayk men ḥaye"
+    },
+    {
+     "syr": "ܘܣܶܦ̈ܘܳܬ݂ܝ ܢܫܰܒ̈ܺܚܳܢܳܟ݂",
+     "translit": "w-sepwothi nshabiḥonokh"
+    },
+    {
+     "syr": "ܗܳܟܰܢ ܐܶܒܰܪܟ݂ܳܟ݂ ܒܚܰܝܰܝ̈",
+     "translit": "hokan ebarkhokh b-ḥayay"
+    },
+    {
+     "syr": "ܘܒܰܫܡܳܟ݂ ܐܰܪܺܝܡ ܐܺܝ̈ܕܰܝ",
+     "translit": "w-bashmokh arim iday"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܫܽܘܡܢܳܐ ܘܐܰܝܟ݂ ܬܰܪܒܳܐ ܬܶܕ݂ܗܰܢ ܢܰܦ݂ܫܝ",
+     "translit": "aykh shumno w-aykh tarbo tedhhan nafshi"
+    },
+    {
+     "syr": "ܘܰܒ݂ܣܶܦ̈ܘܳܬ݂ܳܐ ܕܫܽܘܒ݂ܚܳܐ ܢܫܰܒ݁ܚܳܟ݂ ܦܽܘܡܝ",
+     "translit": "wavsepwotho d-shuvḥo nshabḥokh pumi"
+    },
+    {
+     "syr": "ܐܶܬ݁ܕ݁ܟܰܪܬܳܟ݂ ܥܰܠ ܬܶܫܘܺܝܬ݂ܝ",
+     "translit": "etdkartokh ʿal teshwithi"
+    },
+    {
+     "syr": "ܘܰܒ݂ܠܰܝ̈ܠܳܘܳܬ݂ܳܐ ܪܢܺܝܬ݂ ܒܳܟ݂",
+     "translit": "wavlaylowotho rnith bokh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܗܘܰܝܬ݁ ܠܺܝ ܡܥܰܕ݁ܪܳܢܳܐ",
+     "translit": "meṭul dahwayt li mʿadrono"
+    },
+    {
+     "syr": "ܘܰܒ݂ܛܶܠܳܠܳܐ ܕܟܶܢܦܰܝ̈ܟ ܐܶܫܬܰܒܰܚ",
+     "translit": "wavṭelolo d-kenpayk eshtabaḥ"
+    },
+    {
+     "syr": "ܢܶܦܩܰܬ ܢܰܦ݂ܫܝ ܒܳܬ݂ܪܳܟ݂ ܘܰܥܠܰܝ ܣܶܡܟܰܬ ܝܰܡܺܝܢܳܟ݂",
+     "translit": "nepqat nafshi bothrokh waʿlay semkat yaminokh"
+    },
+    {
+     "syr": "ܗܶܢܽܘܢ ܒܥܳܘ ܕܢܰܘܒ݁ܕ݂ܽܘܢ ܠܢܰܦ݂ܫܝ",
+     "translit": "henun b-ʿaw d-nawbdhun l-nafshi"
+    },
+    {
+     "syr": "ܘܢܶܥܠܽܘܢ ܒܬܰܚ̈ܬܳܝܳܬ݂ܳܗ̇ ܕܐܰܪܥܳܐ",
+     "translit": "w-neʿlun b-taḥtoyothoh d-arʿo"
+    },
+    {
+     "syr": "ܢܶܫܬܰܠܡܽܘܢ ܠܚܰܪܒܳܐ ܘܡܶܐܟ݂ܽܘܠܬܳܐ ܠܬܰܥܠܶ̈ܐ ܢܶܗܘܽܘܢ",
+     "translit": "neshtalmun l-ḥarbo w-mekhulto l-taʿle nehwun"
+    },
+    {
+     "syr": "ܘܡܰܠܟܳܐ ܢܶܚܕܶ݁ܐ ܒܐܰܠܳܗܳܐ",
+     "translit": "w-malko neḥde b-aloho"
+    },
+    {
+     "syr": "ܘܢܶܫܬܰܒ݂ܗܰܪ ܟܽܠ ܕܝܳܡܶܐ ܒܶܗ",
+     "translit": "w-neshtavhar kul d-yome beh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܢܶܣܬ݁ܟܰܪ ܦܽܘܡܗܽܘܢ ܕܕܰܓܳܠܶ̈ܐ",
+     "translit": "meṭul d-nestkar pumhun d-dagole"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "God, you are my God. I will earnestly seek you. My soul thirsts for you. My flesh longs for you, in a dry and weary land, where there is no water."
+    },
+    {
+     "v": 2,
+     "text": "So I have seen you in the sanctuary, watching your power and your glory."
+    },
+    {
+     "v": 3,
+     "text": "Because your loving kindness is better than life, my lips shall praise you."
+    },
+    {
+     "v": 4,
+     "text": "So I will bless you while I live. I will lift up my hands in your name."
+    },
+    {
+     "v": 5,
+     "text": "My soul shall be satisfied as with the richest food. My mouth shall praise you with joyful lips,"
+    },
+    {
+     "v": 6,
+     "text": "when I remember you on my bed, and think about you in the night watches."
+    },
+    {
+     "v": 7,
+     "text": "For you have been my help. I will rejoice in the shadow of your wings."
+    },
+    {
+     "v": 8,
+     "text": "My soul stays close to you. Your right hand holds me up."
+    },
+    {
+     "v": 9,
+     "text": "But those who seek my soul, to destroy it, shall go into the lower parts of the earth."
+    },
+    {
+     "v": 10,
+     "text": "They shall be given over to the power of the sword. They shall be jackal food."
+    },
+    {
+     "v": 11,
+     "text": "But the king shall rejoice in God. Everyone who swears by him will praise him, for the mouth of those who speak lies shall be silenced."
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "peshitta": 67,
+   "title": "May God be merciful to us",
+   "tag": "Blessing",
+   "lines": [
+    {
+     "syr": "ܐܰܠܳܗܰܢ ܢܪܰܚܶܡ ܥܠܰܝܢ",
+     "translit": "alohan nraḥem ʿlayn"
+    },
+    {
+     "syr": "ܢܒܰܪܟܰܢ ܘܢܰܢܗܰܪ ܐܰܦܳܘ̈ܗܝ ܒܰܢ",
+     "translit": "nbarkan w-nanhar apaw ban"
+    },
+    {
+     "syr": "ܕܢܶܕܰܥ ܒܐܰܪܥܳܐ ܐܽܘܪ̈ܚܳܬܶܗ",
+     "translit": "d-nedaʿ b-arʿo urḥoteh"
+    },
+    {
+     "syr": "ܘܰܒ݂ܟ݂ܠܗܽܘܢ ܥܰܡܡܶ̈ܐ ܦܽܘܪܩܳܢܶܗ",
+     "translit": "wavkhlhun ʿamme purqoneh"
+    },
+    {
+     "syr": "ܢܰܘܕ݁ܽܘܢ ܠܳܟ݂ ܥܰܡܡܶ̈ܐ ܐܰܠܳܗܳܐ",
+     "translit": "nawdun lokh ʿamme aloho"
+    },
+    {
+     "syr": "ܢܰܘܕ݁ܽܘܢ ܠܳܟ݂ ܥܰܡܡܶ̈ܐ ܟܽܠܗܽܘܢ",
+     "translit": "nawdun lokh ʿamme kulhun"
+    },
+    {
+     "syr": "ܢܶܚ̈ܕ݁ܝܳܢ ܘܰܢܫܰܒ̈ܚܳܢ ܡܰܠ̈ܟ݁ܘܳܬ݂ܳܐ",
+     "translit": "neḥdyon wanshabḥon malkwotho"
+    },
+    {
+     "syr": "ܕܕ݂ܳܐܶܢ ܐܰܢ̄ܬ݁ ܠܥܰܡܡܶ̈ܐ ܬܪܺܝܨܳܐܺܝܬ݂",
+     "translit": "d-dhoen at l-ʿamme triṣoith"
+    },
+    {
+     "syr": "ܘܰܠܡܰܠ̈ܟ݁ܘܳܬ݂ܳܐ ܡܕܰܒܰܪ ܐܰܢ̄ܬ݁ ܒܐܰܪܥܳܐ",
+     "translit": "walmalkwotho mdabar at b-arʿo"
+    },
+    {
+     "syr": "ܢܰܘܕ݁ܽܘܢ ܠܳܟ݂ ܥܰܡܡܶ̈ܐ ܐܰܠܳܗܳܐ",
+     "translit": "nawdun lokh ʿamme aloho"
+    },
+    {
+     "syr": "ܢܰܘܕ݁ܽܘܢ ܠܳܟ݂ ܥܰܡܡܶ̈ܐ ܟܽܠܗܽܘܢ",
+     "translit": "nawdun lokh ʿamme kulhun"
+    },
+    {
+     "syr": "ܐܰܪܥܳܐ ܝܶܗ̄ܒܰܬ ܦܶܐܪܶ̈ܝܗ̇",
+     "translit": "arʿo yehbat pereh"
+    },
+    {
+     "syr": "ܢܒܰܪܟܰܢ ܐܰܠܳܗܳܐ ܐܰܠܳܗܰܢ ܘܰܢܒܰܪܟܰܢ ܐܰܠܳܗܳܐ",
+     "translit": "nbarkan aloho alohan wanbarkan aloho"
+    },
+    {
+     "syr": "ܘܢܶܕ݂ܚܠܽܘܢ ܡܶܢܶܗ ܟܽܠܗܽܘܢ ܥܶܒ݂ܪܶ̈ܝܗ̇ ܕܐܰܪܥܳܐ",
+     "translit": "w-nedhḥlun meneh kulhun ʿevreh d-arʿo"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "May God be merciful to us, bless us, and cause his face to shine on us. Selah."
+    },
+    {
+     "v": 2,
+     "text": "That your way may be known on earth, and your salvation among all nations,"
+    },
+    {
+     "v": 3,
+     "text": "let the peoples praise you, God. Let all the peoples praise you."
+    },
+    {
+     "v": 4,
+     "text": "Oh let the nations be glad and sing for joy, for you will judge the peoples with equity, and govern the nations on earth. Selah."
+    },
+    {
+     "v": 5,
+     "text": "Let the peoples praise you, God. Let all the peoples praise you."
+    },
+    {
+     "v": 6,
+     "text": "The earth has yielded its increase. God, even our own God, will bless us."
+    },
+    {
+     "v": 7,
+     "text": "God will bless us. All the ends of the earth shall fear him."
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "peshitta": 84,
+   "title": "How lovely is Your dwelling place",
+   "tag": "Church",
+   "lines": [
+    {
+     "syr": "ܡܳܐ ܚܰܒ݁ܺܝܒ݂ܺܝܢ ܡܰܫܟ݁ܢܰܝ̈ܟ ܡܳܪܝܳܐ ܚܰܝܠܬܳܢܳܐ",
+     "translit": "mo ḥabivin mashknayk moryo ḥayltono"
+    },
+    {
+     "syr": "ܣܰܟ݁ܝܰܬ ܢܰܦ݂ܫܝ ܘܐܶܬ݂ܪܰܓ݂ܪ̱ܓܰܬ ܠܕ݂ܳܪ̈ܳܘܗܝ ܕܡܳܪܝܳܐ",
+     "translit": "sakyat nafshi w-ethraghgat l-dhoraw d-moryo"
+    },
+    {
+     "syr": "ܠܶܒ݁ܝ ܘܒܶܣܪ̱ܝ ܫܰܒܰܚܘ ܠܐܰܠܳܗܳܐ ܚܰܝܳܐ",
+     "translit": "lebi w-besi shabaḥu l-aloho ḥayo"
+    },
+    {
+     "syr": "ܐܳܦ ܨܶܦܪܳܐ ܐܶܫܟ݁ܚܰܬ ܠܳܗ̇ ܒܰܝܬܳܐ ܘܫܽܘܦܢܺܝܢܳܐ ܩܶܢܳܐ",
+     "translit": "op ṣepro eshkḥat loh bayto w-shupnino qeno"
+    },
+    {
+     "syr": "ܪܰܒ݁ܺܝܘ ܦܰܪ̈ܽܘܓܶܐ ܥܰܠ ܓܶܢ̄ܒ݂ ܡܰܕ݂ܒܚܳܟ݂ ܡܳܪܝܳܐ ܚܰܝܠܬܳܢܳܐ",
+     "translit": "rabiu paruge ʿal gev madhbḥokh moryo ḥayltono"
+    },
+    {
+     "syr": "ܡܰܠܟ݁ܝ ܘܐܰܠܳܗܝ ܛܽܘܒܰܝܗܽܘܢ ܠܰܕ݂ܥܳܡܪܺܝܢ ܒܒܰܝܬܳܟ݂",
+     "translit": "malki w-alohi ṭubayhun ladhʿomrin b-baytokh"
+    },
+    {
+     "syr": "ܢܫܰܒ݁ܚܽܘܢܳܟ݂ ܠܥܳܠܰܡ",
+     "translit": "nshabḥunokh l-ʿolam"
+    },
+    {
+     "syr": "ܛܽܘܒ݂ܳܘܗܝ ܠܒܰܪܢܳܫܳܐ ܕܐܰܢ̄ܬ݁ܽܘ ܡܣܰܝܥܳܢܶܗ",
+     "translit": "ṭuvaw l-barnosho d-atu msayʿoneh"
+    },
+    {
+     "syr": "ܘܰܫܒ݂ܺܝܠܰܝ̈ܟ ܒܠܶܒܶ݁ܗ",
+     "translit": "washvilayk b-lebeh"
+    },
+    {
+     "syr": "ܥܒܰܪܘ ܒܥܽܘܡܩܳܐ ܕܰܒ݂ܟ݂ܳܬ݂ܳܐ ܘܥܰܒ݂ܕ݁ܽܘܗܝ ܒܶܝܬ݂ ܡܰܥܡܪܳܐ",
+     "translit": "ʿbaru b-ʿumqo davkhotho w-ʿavduhi beth maʿmro"
+    },
+    {
+     "syr": "ܐܳܦ ܒܽܘܪܟ݁ܬ݂ܳܐ ܢܶܬ݂ܥܰܛܰܦ ܣܳܐܶܡ ܢܳܡܽܘܣܳܐ",
+     "translit": "op burktho nethʿaṭap soem nomuso"
+    },
+    {
+     "syr": "ܢܶܐܙܠ̄ܽܘܢ ܡܶܢ ܚܰܝܠܳܐ ܠܚܰܝܠܳܐ",
+     "translit": "nezlun men ḥaylo l-ḥaylo"
+    },
+    {
+     "syr": "ܘܢܶܬ݂ܚܙܶܐ ܐܰܠܳܗ ܐܰܠܳܗܺܝ̈ܢ ܒܨܶܗܝܽܘܢ",
+     "translit": "w-nethḥze aloh alohin b-ṣehyun"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܐܰܠܳܗܳܐ ܚܰܝܠܬܳܢܳܐ ܫܡܰܥ ܨܠܽܘܬ݂ܝ",
+     "translit": "moryo aloho ḥayltono shmaʿ ṣluthi"
+    },
+    {
+     "syr": "ܘܨܽܘܬ݂ ܐܰܠܳܗܶܗ ܕܝܰܥܩܽܘܒ݂",
+     "translit": "w-ṣuth aloheh d-yaʿquv"
+    },
+    {
+     "syr": "ܘܰܚܙܺܝ ܐܰܢ̄ܬ݁ ܐܰܠܳܗܳܐ ܡܣܰܝܥܳܢܰܢ",
+     "translit": "waḥzi at aloho msayʿonan"
+    },
+    {
+     "syr": "ܘܚܽܘܪ ܒܐܰܦܰܝ̈ ܡܫܺܝܚܳܟ݂",
+     "translit": "w-ḥur b-apay mshiḥokh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܛܳܒ݂ܽܘ ܚܰܕ݂ ܝܽܘܡ ܒܕܰܝܪܳܟ݂ ܡܶܢ ܐܳܠܶܦ",
+     "translit": "meṭul d-ṭovu ḥadh yum b-dayrokh men olep"
+    },
+    {
+     "syr": "ܨܒܺܝܬ݂ ܠܡܶܥܡܰܪ ܒܒܰܝܬܶ݁ܗ ܕܐܰܠܳܗܳܐ",
+     "translit": "ṣbith l-meʿmar b-bayteh d-aloho"
+    },
+    {
+     "syr": "ܛܳܒ݂ ܡܶܢ ܕܰܠܡܶܥܡܰܪ ܒܡܰܫܟ݁ܢܳܐ ܕܪ̈ܰܫܺܝܥܶܐ",
+     "translit": "ṭov men dalmeʿmar b-mashkno d-rashiʿe"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܡܬܰܪܣܝܳܢܰܢ ܘܥܳܕ݂ܽܘܪܰܢ ܡܳܪܝܳܐ ܗ̄ܘ ܐܰܠܳܗܳܐ",
+     "translit": "meṭul damtarsyonan w-ʿodhuran moryo hu aloho"
+    },
+    {
+     "syr": "ܪ̈ܰܚܡܶܐ ܘܐܺܝܩܳܪܳܐ ܢܶܬܶ݁ܠ ܡܳܪܝܳܐ",
+     "translit": "raḥme w-iqoro netel moryo"
+    },
+    {
+     "syr": "ܘܠܳܐ ܢܶܟ݂ܠܶܐ ܛܳܒ݂ܳܬܶ̈ܗ",
+     "translit": "w-lo nekhle ṭovoteh"
+    },
+    {
+     "syr": "ܡܶܢ ܐܰܝܠܶܝܢ ܕܰܡܗܰܠܟ݂ܺܝܢ ܒܬܰܡܺܝܡܽܘܬ݂ܳܐ",
+     "translit": "men aylen damhalkhin b-tamimutho"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܐܰܠܳܗܳܐ ܚܰܝܠܬܳܢܳܐ",
+     "translit": "moryo aloho ḥayltono"
+    },
+    {
+     "syr": "ܛܽܘܒ݂ܳܘܗܝ ܠܒܰܪܢܳܫܳܐ ܕܰܡܣܰܒܰܪ ܒܳܟ݂",
+     "translit": "ṭuvaw l-barnosho damsabar bokh"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "How lovely are your dwellings, the Lord of Armies!"
+    },
+    {
+     "v": 2,
+     "text": "My soul longs, and even faints for the courts of the Lord. My heart and my flesh cry out for the living God."
+    },
+    {
+     "v": 3,
+     "text": "Yes, the sparrow has found a home, and the swallow a nest for herself, where she may have her young, near your altars, the Lord of Armies, my King, and my God."
+    },
+    {
+     "v": 4,
+     "text": "Blessed are those who dwell in your house. They are always praising you. Selah."
+    },
+    {
+     "v": 5,
+     "text": "Blessed are those whose strength is in you; who have set their hearts on a pilgrimage."
+    },
+    {
+     "v": 6,
+     "text": "Passing through the valley of Weeping, they make it a place of springs. Yes, the autumn rain covers it with blessings."
+    },
+    {
+     "v": 7,
+     "text": "They go from strength to strength. Everyone of them appears before God in Zion."
+    },
+    {
+     "v": 8,
+     "text": "The Lord, God of Armies, hear my prayer. Listen, God of Jacob. Selah."
+    },
+    {
+     "v": 9,
+     "text": "Behold, God our shield, look at the face of your anointed."
+    },
+    {
+     "v": 10,
+     "text": "For a day in your courts is better than a thousand. I would rather be a doorkeeper in the house of my God, than to dwell in the tents of wickedness."
+    },
+    {
+     "v": 11,
+     "text": "For the Lord God is a sun and a shield. The Lord will give grace and glory. He withholds no good thing from those who walk blamelessly."
+    },
+    {
+     "v": 12,
+     "text": "The Lord of Armies, blessed is the man who trusts in you."
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "peshitta": 91,
+   "title": "He who dwells in the shelter of the Most High",
+   "tag": "Suttoro (night prayer)",
+   "lines": [
+    {
+     "syr": "ܝܳܬܶܒ݂ ܒܣܶܬܳܪܶܗ ܕܰܡܪܰܝܡܳܐ",
+     "translit": "yotev b-setoreh damraymo"
+    },
+    {
+     "syr": "ܘܰܒ݂ܛܶܠܳܠܶܗ ܕܐܰܠܳܗܳܐ ܡܶܫܬܰܒܰܚ",
+     "translit": "wavṭeloleh d-aloho meshtabaḥ"
+    },
+    {
+     "syr": "ܐܶܡܰܪ ܠܡܳܪܝܳܐ ܬܽܘܟ݂ܠܳܢܝ",
+     "translit": "emar l-moryo tukhloni"
+    },
+    {
+     "syr": "ܒܶܝܬ݂ ܓܰܘܣܝ ܐܰܠܳܗܳܐ ܕܰܬ݂ܟ݂ܺܝܠ ܐ̄ܢܳܐ ܥܠܳܘܗܝ",
+     "translit": "beth gawsi aloho dathkhil no ʿlaw"
+    },
+    {
+     "syr": "ܕܗܘ ܢܦܰܨܶܝܟ݂ ܡܶܢ ܦܰܚܳܐ ܕܬ݂ܽܘܩܠܬܳܐ",
+     "translit": "d-hu npaṣekh men paḥo d-thuqlto"
+    },
+    {
+     "syr": "ܘܡܶܢ ܡܰܡܠܠܳܐ ܕܰܣܪܺܝܩܽܘܬ݂ܳܐ",
+     "translit": "w-men mamllo dasriqutho"
+    },
+    {
+     "syr": "ܒܐܶܒ݂ܪ̈ܳܘܗܝ ܢܦܰܨܶܝܟ݂ ܘܰܬ݂ܚܽܘܬ݂ ܟܶܢܦܳܘ̈ܗܝ ܬܶܣܬܰܬܰܪ",
+     "translit": "b-evraw npaṣekh wathḥuth kenpaw testatar"
+    },
+    {
+     "syr": "ܙܰܝܢܳܐ ܢܶܚܕ݁ܪܳܟ݂ ܩܽܘܫܬܶܗ",
+     "translit": "zayno neḥdrokh qushteh"
+    },
+    {
+     "syr": "ܠܳܐ ܬܶܕ݂ܚܰܠ ܡܶܢ ܕܶܚܠܬܶܗ ܕܠܶܠܝܳܐ",
+     "translit": "lo tedhḥal men deḥlteh d-lelyo"
+    },
+    {
+     "syr": "ܘܡܶܢ ܓܶܐܪܳܐ ܕܦܳܪܰܚ ܒܐܺܝܡܳܡܳܐ",
+     "translit": "w-men gero d-poraḥ b-imomo"
+    },
+    {
+     "syr": "ܘܡܶܢ ܡܶܠܬ݂ܳܐ ܕܰܡܗܰܠܟ݂ܳܐ ܒܚܶܫܽܘܟ݂ܳܐ",
+     "translit": "w-men meltho damhalkho b-ḥeshukho"
+    },
+    {
+     "syr": "ܘܡܶܢ ܪܽܘܚܳܐ ܕܫܳܝܕܳܐ ܒܛܰܗܪܳܐ",
+     "translit": "w-men ruḥo d-shoydo b-ṭahro"
+    },
+    {
+     "syr": "ܢܶܦܠܽܘܢ ܡܶܢ ܣܶܛܪܳܟ݂ ܐܰܠܦܶ̈ܐ",
+     "translit": "neplun men seṭrokh alpe"
+    },
+    {
+     "syr": "ܘܪܶ̈ܒ݁ܘܳܬ݂ܳܐ ܡܶܢ ܝܰܡܺܝܢܳܟ݂",
+     "translit": "w-rebwotho men yaminokh"
+    },
+    {
+     "syr": "ܘܰܠܘܳܬ݂ܳܟ݂ ܠܳܐ ܢܶܬ݂ܩܰܪܒ݂ܽܘܢ",
+     "translit": "walwothokh lo nethqarvun"
+    },
+    {
+     "syr": "ܐܶܠܳܐ ܒܥܰܝܢܰܝ̈ܟ ܒܰܠܚܽܘܕ݂ ܬܶܚܙܶܐ",
+     "translit": "elo b-ʿaynayk balḥudh teḥze"
+    },
+    {
+     "syr": "ܒܦܽܘܪܥܳܢܗܽܘܢ ܕܪ̈ܰܫܺܝܥܶܐ ܬܶܚܙܶܐ",
+     "translit": "b-purʿonhun d-rashiʿe teḥze"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܐܰܢ̄ܬ݁ܽܘ ܡܳܪܝܳܐ ܬܽܘܟ݂ܠܳܢܝ",
+     "translit": "meṭul d-atu moryo tukhloni"
+    },
+    {
+     "syr": "ܕܒܰܡܪܰܘܡܳܐ ܣܳܡܶܬ݁ ܡܰܥܡ̱ܪܳܟ݂",
+     "translit": "d-bamrawmo somet maʿrokh"
+    },
+    {
+     "syr": "ܠܳܐ ܬܶܩܪܽܘܒ݂ ܠܳܟ݂ ܒܺܝܫܬܳܐ",
+     "translit": "lo teqruv lokh bishto"
+    },
+    {
+     "syr": "ܘܰܡܚܽܘܬ݂ܳܐ ܠܳܐ ܬܶܬ݂ܩܰܪܰܒ݂ ܠܡܰܫܟ݁ܢܳܟ݂",
+     "translit": "wamḥutho lo tethqarav l-mashknokh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܠܡܰܠܰܐܟ݂ܳܘ̈ܗܝ ܢܦܰܩܶܕ݂ ܥܠܰܝܟ",
+     "translit": "meṭul dalmalakhaw npaqedh ʿlayk"
+    },
+    {
+     "syr": "ܕܰܢܢܰܛܪܽܘܢܳܟ݂ ܒܟ݂ܽܠܗܶܝܢ ܐܽܘܪ̈ܚܳܬ݂ܳܟ݂",
+     "translit": "dannaṭrunokh b-khulhen urḥothokh"
+    },
+    {
+     "syr": "ܘܥܰܠ ܕܪ̈ܳܥܰܝܗܽܘܢ ܢܶܫܩܠܽܘܢܳܟ݂",
+     "translit": "w-ʿal d-roʿayhun neshqlunokh"
+    },
+    {
+     "syr": "ܕܠܳܐ ܬܶܬ݁ܩܶܠ ܒܪܶܓ݂ܠܳܟ݂",
+     "translit": "d-lo tetqel b-reghlokh"
+    },
+    {
+     "syr": "ܥܰܠ ܓܳܪܣܳܐ ܘܥܰܠ ܚܰܪܡܳܢܳܐ ܬܶܕ݂ܪܽܘܟ݂",
+     "translit": "ʿal gorso w-ʿal ḥarmono tedhrukh"
+    },
+    {
+     "syr": "ܘܰܬ݁ܕ݂ܽܘܫ ܐܰܪܝܳܐ ܘܬܰܢܺܝܢܳܐ",
+     "translit": "watdhush aryo w-tanino"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܠܺܝ ܒܥܳܐ ܐܶܦܰܨܶܝܘܗܝ ܘܐܶܥܰܫܢܺܝܘܗܝ",
+     "translit": "meṭul d-li b-ʿo epaṣewhi w-eʿashniwhi"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܺܝܕܰܥ ܫܶܡܝ ܢܶܩܪܶܝܢܝ ܘܐܶܥܢܶܝܘܗܝ",
+     "translit": "meṭul didaʿ shemi neqreni w-eʿnewhi"
+    },
+    {
+     "syr": "ܥܰܡܶܗ ܐ̄ܢܳܐ ܒܐܽܘܠܨܳܢܳܐ",
+     "translit": "ʿameh no b-ulṣono"
+    },
+    {
+     "syr": "ܐܶܥܰܫܢܺܝܘܗܝ ܘܐܶܝܰܩܪܺܝܘܗܝ",
+     "translit": "eʿashniwhi w-eyaqriwhi"
+    },
+    {
+     "syr": "ܢܽܘܓ݂ܪܳܐ ܕܝܰܘ̈ܡܳܬ݂ܳܐ ܐܶܣܰܒ݁ܥܺܝܘܗܝ ܘܐܶܚܳܘܶܝܘܗܝ ܦܽܘܪܩܳܢܝ",
+     "translit": "nughro d-yawmotho esabʿiwhi w-eḥowewhi purqoni"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "He who dwells in the secret place of the Most High will rest in the shadow of the Almighty."
+    },
+    {
+     "v": 2,
+     "text": "I will say of the Lord, “He is my refuge and my fortress; my God, in whom I trust.”"
+    },
+    {
+     "v": 3,
+     "text": "For he will deliver you from the snare of the fowler, and from the deadly pestilence."
+    },
+    {
+     "v": 4,
+     "text": "He will cover you with his feathers. Under his wings you will take refuge. His faithfulness is your shield and rampart."
+    },
+    {
+     "v": 5,
+     "text": "You shall not be afraid of the terror by night, nor of the arrow that flies by day;"
+    },
+    {
+     "v": 6,
+     "text": "nor of the pestilence that walks in darkness, nor of the destruction that wastes at noonday."
+    },
+    {
+     "v": 7,
+     "text": "A thousand may fall at your side, and ten thousand at your right hand; but it will not come near you."
+    },
+    {
+     "v": 8,
+     "text": "You will only look with your eyes, and see the recompense of the wicked."
+    },
+    {
+     "v": 9,
+     "text": "Because you have made the Lord your refuge, and the Most High your dwelling place,"
+    },
+    {
+     "v": 10,
+     "text": "no evil shall happen to you, neither shall any plague come near your dwelling."
+    },
+    {
+     "v": 11,
+     "text": "For he will put his angels in charge of you, to guard you in all your ways."
+    },
+    {
+     "v": 12,
+     "text": "They will bear you up in their hands, so that you won’t dash your foot against a stone."
+    },
+    {
+     "v": 13,
+     "text": "You will tread on the lion and cobra. You will trample the young lion and the serpent underfoot."
+    },
+    {
+     "v": 14,
+     "text": "“Because he has set his love on me, therefore I will deliver him. I will set him on high, because he has known my name."
+    },
+    {
+     "v": 15,
+     "text": "He will call on me, and I will answer him. I will be with him in trouble. I will deliver him, and honor him."
+    },
+    {
+     "v": 16,
+     "text": "I will satisfy him with long life, and show him my salvation.”"
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "peshitta": 93,
+   "title": "The Lord reigns",
+   "tag": "Praise",
+   "lines": [
+    {
+     "syr": "ܡܳܪܝܳܐ ܐܰܡܠܶܟ݂ ܘܓܰܐܝܽܘܬ݂ܳܐ ܠܒܶܫ",
+     "translit": "moryo amlekh w-gayutho l-besh"
+    },
+    {
+     "syr": "ܠܒܶܫ ܡܳܪܝܳܐ ܥܽܘܫܢܳܐ ܘܐܶܬ݂ܥܰܫܰܢ",
+     "translit": "l-besh moryo ʿushno w-ethʿashan"
+    },
+    {
+     "syr": "ܘܐܰܬ݂ܩܢܳܗ̇ ܠܬܶܒܶܝܠ ܕܠܳܐ ܬܙܽܘܥ",
+     "translit": "w-athqnoh l-tebel d-lo tzuʿ"
+    },
+    {
+     "syr": "ܡܰܬ݂ܩܰܢܽܘ ܟܽܘܪܣܝܳܟ݂ ܡܶܢ ܩܕ݂ܺܝܡ",
+     "translit": "mathqanu kursyokh men qdhim"
+    },
+    {
+     "syr": "ܘܡܶܢ ܥܳܠܰܡ ܐܰܢ̄ܬ݁ܽܘ",
+     "translit": "w-men ʿolam atu"
+    },
+    {
+     "syr": "ܐܶܬ݁ܬ݁ܪܺܝܡܘ ܢܰܗܪ̈ܳܘܳܬ݂ܳܐ ܡܳܪܝܳܐ",
+     "translit": "ettrimu nahrowotho moryo"
+    },
+    {
+     "syr": "ܘܐܰܪܺܝܡܘ ܢܰܗܪ̈ܳܘܳܬ݂ܳܐ ܩܳܠܗܽܘܢ",
+     "translit": "w-arimu nahrowotho qolhun"
+    },
+    {
+     "syr": "ܐܶܬ݁ܬ݁ܪܺܝܡܘ ܢܰܗܪ̈ܳܘܳܬ݂ܳܐ ܒܕܰܟ݂ܺܝܽܘܬ݂ܳܐ",
+     "translit": "ettrimu nahrowotho b-dakhiyutho"
+    },
+    {
+     "syr": "ܡܶܢ ܩܳܠܳܐ ܕܡܰܝ̈ܳܐ ܣܰܓ݁ܺܝ̈ܐܶܐ",
+     "translit": "men qolo d-mayo sagie"
+    },
+    {
+     "syr": "ܥܰܫܺܝܢܺܝܢ ܡܰܚܫܽܘܠܳܘ̈ܗܝ ܕܝܰܡܳܐ",
+     "translit": "ʿashinin maḥshulaw d-yamo"
+    },
+    {
+     "syr": "ܡܫܰܒܰܚ ܒܰܡܪ̈ܰܘܡܶܐ ܡܳܪܝܳܐ",
+     "translit": "mshabaḥ bamrawme moryo"
+    },
+    {
+     "syr": "ܘܣܳܗ̈ܕ݁ܘܳܬ݂ܳܟ݂ ܛܳܒ݂ ܡܗܰܝ̈ܡ̱ܢܳܢ",
+     "translit": "w-sohdwothokh ṭov mhaynon"
+    },
+    {
+     "syr": "ܘܰܠܒܰܝܬܳܟ݂ ܝܳܐܝܳܐ ܩܰܕ݁ܺܝܫܽܘܬ݂ܳܐ",
+     "translit": "walbaytokh yoyo qadishutho"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܠܢܽܘܓ݂ܪܳܐ ܕܝܰܘ̈ܡܳܬܺܳܐ",
+     "translit": "moryo l-nughro d-yawmoti"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The Lord reigns! He is clothed with majesty! The Lord is armed with strength. The world also is established. It can’t be moved."
+    },
+    {
+     "v": 2,
+     "text": "Your throne is established from long ago. You are from everlasting."
+    },
+    {
+     "v": 3,
+     "text": "The floods have lifted up, the Lord, the floods have lifted up their voice. The floods lift up their waves."
+    },
+    {
+     "v": 4,
+     "text": "Above the voices of many waters, the mighty breakers of the sea, the Lord on high is mighty."
+    },
+    {
+     "v": 5,
+     "text": "Your statutes stand firm. Holiness adorns your house, the Lord, forever more."
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "peshitta": 100,
+   "title": "Praise the Lord, all the earth",
+   "tag": "Praise",
+   "lines": [
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܡܳܪܝܳܐ ܟܽܠܳܗ̇ ܐܰܪܥܳܐ",
+     "translit": "shabaḥu l-moryo kuloh arʿo"
+    },
+    {
+     "syr": "ܦܠܽܘܚܘ ܠܡܳܪܝܳܐ ܒܚܰܕ݂ܽܘܬ݂ܳܐ",
+     "translit": "pluḥu l-moryo b-ḥadhutho"
+    },
+    {
+     "syr": "ܥܽܘܠܘ ܩܕ݂ܳܡܳܘܗܝ ܒܬܶܫܒ݁ܽܘܚܬܳܐ",
+     "translit": "ʿulu qdhomaw b-teshbuḥto"
+    },
+    {
+     "syr": "ܕܰܥܘ ܕܗܘܝܽܘ ܡܳܪܝܳܐ ܐܰܠܳܗܰܢ",
+     "translit": "daʿu d-hwyu moryo alohan"
+    },
+    {
+     "syr": "ܘܗܘܝܽܘ ܥܰܒ݂ܕܰܢ ܘܠܳܐ ܗ̄ܘܳܐ ܚܢܰܢ",
+     "translit": "w-hwyu ʿavdan w-lo hwo ḥnan"
+    },
+    {
+     "syr": "ܥܰܡܶܗ ܚܢܰܢ ܘܥܳܢ̈ܳܐ ܕܡܰܪܥܺܝܬܶܗ",
+     "translit": "ʿameh ḥnan w-ʿono d-marʿiteh"
+    },
+    {
+     "syr": "ܥܽܘܠܘ ܒܬܰܪ̈ܥܳܘܗܝ ܒܬܰܘܕ݁ܺܝܬ݂ܳܐ ܘܰܠܕ݂ܳܪ̈ܳܘܗܝ ܒܫܽܘܒ݂ܚܳܐ",
+     "translit": "ʿulu b-tarʿaw b-tawditho waldhoraw b-shuvḥo"
+    },
+    {
+     "syr": "ܐܰܘܕܳܘ ܠܶܗ ܘܒܰܪܶܟ݂ܘ ܠܰܫܡܶܗ",
+     "translit": "awdaw leh w-barekhu lashmeh"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܛܳܒ݂ܽܘ ܡܳܪܝܳܐ ܘܰܠܥܳܠܰܡ ܛܰܝܒ݁ܽܘܬܶܗ",
+     "translit": "meṭul d-ṭovu moryo walʿolam ṭaybuteh"
+    },
+    {
+     "syr": "ܘܰܠܕ݂ܳܪܕܳܪ̈ܺܝܢ ܗܰܝܡܳܢܽܘܬܶܗ",
+     "translit": "waldhordorin haymonuteh"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Shout for joy to the Lord, all you lands!"
+    },
+    {
+     "v": 2,
+     "text": "Serve the Lord with gladness. Come before his presence with singing."
+    },
+    {
+     "v": 3,
+     "text": "Know that the Lord, he is God. It is he who has made us, and we are his. We are his people, and the sheep of his pasture."
+    },
+    {
+     "v": 4,
+     "text": "Enter into his gates with thanksgiving, into his courts with praise. Give thanks to him, and bless his name."
+    },
+    {
+     "v": 5,
+     "text": "For the Lord is good. His loving kindness endures forever, his faithfulness to all generations."
+    }
+   ]
+  },
+  {
+   "n": 113,
+   "peshitta": 113,
+   "title": "Praise, O servants of the Lord",
+   "tag": "Sapro (morning prayer)",
+   "lines": [
+    {
+     "syr": "ܫܰܒܰܚܘ ܥܰܒ݂ܕܳܘ̈ܗܝ ܕܡܳܪܝܳܐ",
+     "translit": "shabaḥu ʿavdaw d-moryo"
+    },
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܰܫܡܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "shabaḥu lashmeh d-moryo"
+    },
+    {
+     "syr": "ܢܶܗܘܶܐ ܫܡܶܗ ܕܡܳܪܝܳܐ ܡܒܰܪܰܟ݂",
+     "translit": "nehwe shmeh d-moryo mbarakh"
+    },
+    {
+     "syr": "ܡܶܢ ܥܳܠܰܡ ܘܰܥܕܰܡܳܐ ܠܥܳܠܰܡ",
+     "translit": "men ʿolam waʿdamo l-ʿolam"
+    },
+    {
+     "syr": "ܡܶܢ ܡܰܕ݂ܢܳܚܳܘ̈ܗܝ ܕܫܶܡܫܳܐ ܘܰܥܕܰܡܳܐ ܠܡܰܥܪ̈ܳܒ݂ܳܘܗܝ",
+     "translit": "men madhnoḥaw d-shemsho waʿdamo l-maʿrovaw"
+    },
+    {
+     "syr": "ܪܰܒ݁ܽܘ ܫܡܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "rabu shmeh d-moryo"
+    },
+    {
+     "syr": "ܘܪܳܡ ܥܠ ܟܽܠܗܽܘܢ ܥܰܡܡܶ̈ܐ ܡܳܪܝܳܐ",
+     "translit": "w-rom ʿl kulhun ʿamme moryo"
+    },
+    {
+     "syr": "ܘܥܰܠ ܫܡܰܝܳܐ ܐܺܝܩܳܪܶܗ",
+     "translit": "w-ʿal shmayo iqoreh"
+    },
+    {
+     "syr": "ܡܰܢܽܘ ܐܰܝܟ݂ ܡܳܪܝܳܐ ܐܰܠܳܗܰܢ",
+     "translit": "manu aykh moryo alohan"
+    },
+    {
+     "syr": "ܕܝܳܬܶܒ݂ ܒܪܰܘܡܳܐ ܘܚܳܙܶܐ ܒܥܽܘܡܩܳܐ",
+     "translit": "d-yotev b-rawmo w-ḥoze b-ʿumqo"
+    },
+    {
+     "syr": "ܒܰܫܡܰܝܳܐ ܘܒܰܐܪܥܳܐ",
+     "translit": "bashmayo w-barʿo"
+    },
+    {
+     "syr": "ܡܪܺܝܡ ܡܶܢ ܩܶܩܠܬܳܐ ܠܒ݂ܳܝܫܳܐ",
+     "translit": "mrim men qeqlto l-voysho"
+    },
+    {
+     "syr": "ܕܢܰܘܬ݁ܒ݂ܺܝܘܗܝ ܥܰܡ ܪܰܘ̱ܪ̈ܒ݂ܳܢܶܐ ܕܥܰܡܳܐ",
+     "translit": "d-nawtviwhi ʿam rarvone d-ʿamo"
+    },
+    {
+     "syr": "ܡܰܘܬܶ݁ܒ݂ ܥܩܰܪܬ݂ܳܐ ܒܒܰܝܬܳܐ",
+     "translit": "mawtev ʿqartho b-bayto"
+    },
+    {
+     "syr": "ܘܐܶܡܳܐ ܕܰܒ݂ܢܰܝ̈ܳܐ ܟܰܕ݂ ܚܳܕ݂ܝܳܐ",
+     "translit": "w-emo davnayo kadh ḥodhyo"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Praise the Lord! Praise, you servants of the Lord, praise the Lord’s name."
+    },
+    {
+     "v": 2,
+     "text": "Blessed be the Lord’s name, from this time forward and forever more."
+    },
+    {
+     "v": 3,
+     "text": "From the rising of the sun to the going down of the same, the Lord’s name is to be praised."
+    },
+    {
+     "v": 4,
+     "text": "The Lord is high above all nations, his glory above the heavens."
+    },
+    {
+     "v": 5,
+     "text": "Who is like the Lord, our God, who has his seat on high,"
+    },
+    {
+     "v": 6,
+     "text": "Who stoops down to see in heaven and in the earth?"
+    },
+    {
+     "v": 7,
+     "text": "He raises up the poor out of the dust. Lifts up the needy from the ash heap;"
+    },
+    {
+     "v": 8,
+     "text": "that he may set him with princes, even with the princes of his people."
+    },
+    {
+     "v": 9,
+     "text": "He settles the barren woman in her home, as a joyful mother of children. Praise the Lord!"
+    }
+   ]
+  },
+  {
+   "n": 117,
+   "peshitta": 116,
+   "title": "Praise the Lord, all you nations",
+   "tag": "Ramsho & Lilyo · shortest psalm",
+   "lines": [
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܡܳܪܝܳܐ ܟܽܠܟ݂ܽܘܢ ܥܰܡܡܶ̈ܐ",
+     "translit": "shabaḥu l-moryo kulkhun ʿamme"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܳܝ̈ܗܝ ܟܽܠܗܶܝܢ ܐܶܡ̈ܘܳܬ݂ܳܐ",
+     "translit": "shabḥoyhi kulhen emwotho"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܥܶܫܢܰܬ ܥܠܰܝܢ ܛܰܝܒ݁ܽܘܬܶܗ",
+     "translit": "meṭul d-ʿeshnat ʿlayn ṭaybuteh"
+    },
+    {
+     "syr": "ܫܰܪܺܝܪܳܐܺܝܬ݂ ܡܳܪܝܳܐ ܗ̄ܘ ܠܥܳܠܰܡ",
+     "translit": "shariroith moryo hu l-ʿolam"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Praise the Lord, all you nations! Extol him, all you peoples!"
+    },
+    {
+     "v": 2,
+     "text": "For his loving kindness is great toward us. The Lord’s faithfulness endures forever. Praise the Lord!"
+    }
+   ]
+  },
+  {
+   "n": 121,
+   "peshitta": 120,
+   "title": "I lift up my eyes to the mountains",
+   "tag": "Suttoro (night prayer)",
+   "lines": [
+    {
+     "syr": "ܐܰܪܺܝܡ ܥܰܝܢܰܝ̈ ܠܛܽܘܪܳܐ",
+     "translit": "arim ʿaynay l-ṭuro"
+    },
+    {
+     "syr": "ܐܰܝܡܶܟܳܐ ܢܶܐܬܶܐ ܡܥܰܕ݁ܪܳܢܝ",
+     "translit": "aymeko nete mʿadroni"
+    },
+    {
+     "syr": "ܥܽܘܕ݂ܪܳܢܝ ܡܶܢ ܩܕ݂ܳܡ ܡܳܪܝܳܐ",
+     "translit": "ʿudhroni men qdhom moryo"
+    },
+    {
+     "syr": "ܗܳܘ ܕܰܥܒ݂ܰܕ݂ ܫܡܰܝܳܐ ܘܐܰܪܥܳܐ",
+     "translit": "haw daʿvadh shmayo w-arʿo"
+    },
+    {
+     "syr": "ܠܳܐ ܢܶܬܶ݁ܠ ܪܶ̈ܓ݂ܠܳܟ݂ ܠܙܰܘܥ̱ܬ݂ܳܐ",
+     "translit": "lo netel reghlokh l-zawtho"
+    },
+    {
+     "syr": "ܘܠܳܐ ܢܢܽܘܡ ܢܳܛܽܘܪܳܟ݂",
+     "translit": "w-lo nnum noṭurokh"
+    },
+    {
+     "syr": "ܠܳܐ ܓܶܝܪ ܢܳܐܶܡ ܘܠܳܐ ܕܳܡܶܟ݂",
+     "translit": "lo ger noem w-lo domekh"
+    },
+    {
+     "syr": "ܢܳܛܽܘܪܶܗ ܕܺܝܣܪܳܝܶܠ ܡܳܪܝܳܐ ܗ̄ܘ ܢܳܛܽܘܪܳܟ݂",
+     "translit": "noṭureh disroyel moryo hu noṭurokh"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܢܰܛܶܠ ܠܳܟ݂ ܒܐܺܝܕܶܗ ܕܝܰܡܺܝܢܳܐ",
+     "translit": "moryo naṭel lokh b-ideh d-yamino"
+    },
+    {
+     "syr": "ܒܐܺܝܡܳܡܳܐ ܫܶܡܫܳܐ ܠܳܐ ܢܰܟܶ݁ܝܟ݂",
+     "translit": "b-imomo shemsho lo nakekh"
+    },
+    {
+     "syr": "ܘܐܳܦܠܳܐ ܣܰܗܪܳܐ ܒܠܶܠܝܳܐ",
+     "translit": "w-oplo sahro b-lelyo"
+    },
+    {
+     "syr": "ܡܳܪܝܳܐ ܢܢܰܛܪܳܟ݂ ܡܶܢ ܟܽܠܗܶܝܢ ܒܺܝ̈ܫܳܬ݂ܳܐ",
+     "translit": "moryo nnaṭrokh men kulhen bishotho"
+    },
+    {
+     "syr": "ܢܶܛܰܪ ܢܰܦ݂ܫܳܟ݂ ܡܳܪܝܳܐ",
+     "translit": "neṭar nafshokh moryo"
+    },
+    {
+     "syr": "ܢܶܛܰܪ ܡܰܦܩܳܟ݂ ܘܡܰܥܠܳܟ݂",
+     "translit": "neṭar mapqokh w-maʿlokh"
+    },
+    {
+     "syr": "ܡܶܟܶ݁ܝܠ ܘܰܥܕܰܡܳܐ ܠܥܳܠܰܡ",
+     "translit": "mekel waʿdamo l-ʿolam"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "I will lift up my eyes to the hills. Where does my help come from?"
+    },
+    {
+     "v": 2,
+     "text": "My help comes from the Lord, who made heaven and earth."
+    },
+    {
+     "v": 3,
+     "text": "He will not allow your foot to be moved. He who keeps you will not slumber."
+    },
+    {
+     "v": 4,
+     "text": "Behold, he who keeps Israel will neither slumber nor sleep."
+    },
+    {
+     "v": 5,
+     "text": "The Lord is your keeper. The Lord is your shade on your right hand."
+    },
+    {
+     "v": 6,
+     "text": "The sun will not harm you by day, nor the moon by night."
+    },
+    {
+     "v": 7,
+     "text": "The Lord will keep you from all evil. He will keep your soul."
+    },
+    {
+     "v": 8,
+     "text": "The Lord will keep your going out and your coming in, from this time forward, and forever more."
+    }
+   ]
+  },
+  {
+   "n": 122,
+   "peshitta": 121,
+   "title": "I was glad when they said to me",
+   "tag": "Church",
+   "lines": [
+    {
+     "syr": "ܚܕ݂ܺܝܬ݂ ܟܰܕ݂ ܐܳܡܪܺܝܢ ܗ̄ܘܳܘ ܠܺܝ",
+     "translit": "ḥdhith kadh omrin hwaw li"
+    },
+    {
+     "syr": "ܠܒܰܝܬܶܗ ܕܡܳܪܝܳܐ ܐܳܙܠ̄ܺܝܢܰܢ",
+     "translit": "l-bayteh d-moryo ozlinan"
+    },
+    {
+     "syr": "ܩܳܝ̈ܡܳܢ ܗ̄ܘܰܝ̈ ܪܶ̈ܓ݂ܠܰܝ ܒܬܰܪ̈ܥܰܝܟ݁ܝ ܐܽܘܪܶܫܠܶܡ",
+     "translit": "qoymon hway reghlay b-tarʿayki ureshlem"
+    },
+    {
+     "syr": "ܐܽܘܪܶܫܠܶܡ ܡܒܰܢܰܝܬܳܐ",
+     "translit": "ureshlem mbanayto"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܡܕ݂ܺܝܢ̄ܬܳܐ ܕܰܟ݂ܪܺܝܟ݂ ܠܳܗ ܫܽܘܪܳܐ",
+     "translit": "aykh mdhito dakhrikh loh shuro"
+    },
+    {
+     "syr": "ܠܬܰܡܳܢ ܣܠܶܩ ܫܰܪ̈ܒ݂ܳܬ݂ܳܐ ܫܰܪ̈ܒ݂ܳܬܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "l-tamon sleq sharvotho sharvoteh d-moryo"
+    },
+    {
+     "syr": "ܣܳܗܕ݁ܽܘܬ݂ܳܐ ܠܺܝܣܪܳܝܶܠ ܠܡܰܘܕܳܝܽܘ ܠܰܫܡܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "sohdutho lisroyel l-mawdoyu lashmeh d-moryo"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܬܰܡܳܢ ܐܰܪܡܺܝܘ ܟܽܘܪ̈ܣܳܘܳܬ݂ܳܐ ܠܕ݂ܺܝܢܳܐ",
+     "translit": "meṭul d-tamon armiu kursowotho l-dhino"
+    },
+    {
+     "syr": "ܟܽܘܪ̈ܣܳܘܳܬ݂ܳܐ ܕܒܺܝܬ݂ ܕܳܘܺܝܕ݂",
+     "translit": "kursowotho d-bith dowidh"
+    },
+    {
+     "syr": "ܫܐܰܠܘ ܒܰܫܠܳܡܳܗ̇ ܕܐܽܘܪܶܫܠܶܡ",
+     "translit": "shalu bashlomoh d-ureshlem"
+    },
+    {
+     "syr": "ܢܶܗܘܽܘܢ ܟܰܗܺܝܢܺܝܢ ܪ̈ܰܚܡܰܝܟ݁ܝ",
+     "translit": "nehwun kahinin raḥmayki"
+    },
+    {
+     "syr": "ܢܶܗܘܶܐ ܫܠܳܡܳܐ ܒܚܰܝܠܶܟ݂ܝ",
+     "translit": "nehwe shlomo b-ḥaylekhi"
+    },
+    {
+     "syr": "ܘܟܰܗܺܝܢܽܘܬ݂ܳܐ ܒܣܳܚܪ̈ܳܬܶܟ݂ܝ",
+     "translit": "w-kahinutho b-soḥrotekhi"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܐܰܚܰܝ̈ ܘܪ̈ܳܚܡܰܝ",
+     "translit": "meṭul aḥay w-roḥmay"
+    },
+    {
+     "syr": "ܐܶܡܰܠܶܠ ܥܠܰܝܟ݁ܝ ܫܠܳܡܳܐ",
+     "translit": "emalel ʿlayki shlomo"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܒܰܝܬܶ݁ܗ ܕܡܳܪܝܳܐ ܐܰܠܳܗܰܢ",
+     "translit": "meṭul bayteh d-moryo alohan"
+    },
+    {
+     "syr": "ܐܶܒ݂ܥܶܐ ܒܛܳܒ݂ܳܬܶ̈ܟ݂ܝ",
+     "translit": "evʿe b-ṭovotekhi"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "I was glad when they said to me, “Let’s go to the Lord’s house!”"
+    },
+    {
+     "v": 2,
+     "text": "Our feet are standing within your gates, Jerusalem;"
+    },
+    {
+     "v": 3,
+     "text": "Jerusalem, that is built as a city that is compact together;"
+    },
+    {
+     "v": 4,
+     "text": "where the tribes go up, even the Lord’s tribes, according to an ordinance for Israel, to give thanks to the Lord’s name."
+    },
+    {
+     "v": 5,
+     "text": "For there are set thrones for judgment, the thrones of David’s house."
+    },
+    {
+     "v": 6,
+     "text": "Pray for the peace of Jerusalem. Those who love you will prosper."
+    },
+    {
+     "v": 7,
+     "text": "Peace be within your walls, and prosperity within your palaces."
+    },
+    {
+     "v": 8,
+     "text": "For my brothers’ and companions’ sakes, I will now say, “Peace be within you.”"
+    },
+    {
+     "v": 9,
+     "text": "For the sake of the house of the Lord our God, I will seek your good."
+    }
+   ]
+  },
+  {
+   "n": 133,
+   "peshitta": 132,
+   "title": "How good and pleasant is unity",
+   "tag": "Family",
+   "lines": [
+    {
+     "syr": "ܡܳܐ ܛܳܒ݂ ܘܡܳܐ ܫܰܦܺܝܪ",
+     "translit": "mo ṭov w-mo shapir"
+    },
+    {
+     "syr": "ܠܐܰܚܶ̈ܐ ܡܳܐ ܕܥܳܡܪܺܝܢ ܐܰܟ݂ܚ̄ܕ݂ܳܐ",
+     "translit": "l-aḥe mo d-ʿomrin akhḥdho"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܡܶܫܚܳܐ ܕܢܳܚܶܬ݂ ܥܰܠ ܪܶܫܳܐ ܘܥܰܠ ܕܰܩܢܳܐ",
+     "translit": "aykh meshḥo d-noḥeth ʿal resho w-ʿal daqno"
+    },
+    {
+     "syr": "ܕܰܩܢܶܗ ܕܐܰܗܪܽܘܢ ܕܢܳܚܶܬ݂ ܥܰܠ ܒܰܪ ܨܰܘܪܳܐ ܕܟ݂ܽܘܬ݁ܺܝܢܶܗ",
+     "translit": "daqneh d-ahrun d-noḥeth ʿal bar ṣawro d-khutineh"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܛܰܠܳܐ ܕܚܶܪܡܽܘܢ ܕܢܳܚܶܬ݂ ܥܰܠ ܛܽܘܪܳܐ ܕܨܶܗܝܽܘܢ",
+     "translit": "aykh ṭalo d-ḥermun d-noḥeth ʿal ṭuro d-ṣehyun"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܬܰܡܳܢ ܦܩܰܕ݂ ܡܳܪܝܳܐ ܒܽܘܪܟ݁ܬ݂ܳܐ ܘܚܰܝܶ̈ܐ ܥܕܰܡܳܐ ܠܥܳܠܰܡ",
+     "translit": "meṭul d-tamon pqadh moryo burktho w-ḥaye ʿdamo l-ʿolam"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "See how good and how pleasant it is for brothers to live together in unity!"
+    },
+    {
+     "v": 2,
+     "text": "It is like the precious oil on the head, that ran down on the beard, even Aaron’s beard; that came down on the edge of his robes;"
+    },
+    {
+     "v": 3,
+     "text": "like the dew of Hermon, that comes down on the hills of Zion: for there the Lord gives the blessing, even life forever more."
+    }
+   ]
+  },
+  {
+   "n": 134,
+   "peshitta": 133,
+   "title": "Bless the Lord, all His servants",
+   "tag": "Lilyo (midnight prayer)",
+   "lines": [
+    {
+     "syr": "ܒܰܪܶܟ݂ܘ ܠܡܳܪܝܳܐ ܟܽܠܟ݂ܽܘܢ ܥܰܒ݂ܕܳܘ̈ܗܝ ܕܡܳܪܝܳܐ",
+     "translit": "barekhu l-moryo kulkhun ʿavdaw d-moryo"
+    },
+    {
+     "syr": "ܐܰܝܠܶܝܢ ܕܩܳܝܡܺܝܢ ܒܒܰܝܬܶ݁ܗ ܕܡܳܪܝܳܐ ܒܠܰܝ̈ܠܳܘܳܬ݂ܳܐ",
+     "translit": "aylen d-qoymin b-bayteh d-moryo b-laylowotho"
+    },
+    {
+     "syr": "ܐܰܪܺܝܡܘ ܐܺܝܕܰܝ̈ܟ݁ܽܘܢ ܠܩܽܘܕ݂ܫܳܐ ܘܒܰܪܶܟ݂ܘ ܠܡܳܪܝܳܐ",
+     "translit": "arimu idaykun l-qudhsho w-barekhu l-moryo"
+    },
+    {
+     "syr": "ܢܒܰܪܟ݂ܳܟ݂ ܡܳܪܝܳܐ ܡܶܢ ܨܶܗܝܽܘܢ",
+     "translit": "nbarkhokh moryo men ṣehyun"
+    },
+    {
+     "syr": "ܗܳܘ ܕܰܥܒܰܕ݂ ܫܡܰܝܳܐ ܘܐܰܪܥܳܐ",
+     "translit": "haw daʿbadh shmayo w-arʿo"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Look! Praise the Lord, all you servants of the Lord, who stand by night in the Lord’s house!"
+    },
+    {
+     "v": 2,
+     "text": "Lift up your hands in the sanctuary. Praise the Lord!"
+    },
+    {
+     "v": 3,
+     "text": "May the Lord bless you from Zion; even he who made heaven and earth."
+    }
+   ]
+  },
+  {
+   "n": 141,
+   "peshitta": 140,
+   "title": "Lord, I call to You (Moryo qrithokh)",
+   "tag": "Ramsho (evening prayer)",
+   "lines": [
+    {
+     "syr": "ܡܳܪܝܳܐ ܩܪܺܝܬ݂ܳܟ݂ ܐܰܢ̄ܬ݁ ܥܢܺܝܢܝ",
+     "translit": "moryo qrithokh at ʿnini"
+    },
+    {
+     "syr": "ܨܽܘܬ݂ ܡܶܠܰܝ̈ ܘܩܰܒܶܠ",
+     "translit": "ṣuth melay w-qabel"
+    },
+    {
+     "syr": "ܨܠܽܘܬ݂ܝ ܐܰܝܟ݂ ܥܶܛܪܳܐ ܩܕ݂ܳܡܰܝܟ",
+     "translit": "ṣluthi aykh ʿeṭro qdhomayk"
+    },
+    {
+     "syr": "ܩܽܘܪܒܳܢܳܐ ܕܐܺܝܕܰܝ̈ ܐܰܝܟ݂ ܩܽܘܪܒܳܢܶܗ ܕܪܰܡܫܳܐ",
+     "translit": "qurbono d-iday aykh qurboneh d-ramsho"
+    },
+    {
+     "syr": "ܐܰܩܺܝܡ ܡܳܪܝܳܐ ܢܳܛܽܘܪܳܐ ܠܦܽܘܡܝ ܘܢܳܛܽܘܪܳܐ ܠܣܶܦ̈ܘܳܬ݂ܝ",
+     "translit": "aqim moryo noṭuro l-pumi w-noṭuro l-sepwothi"
+    },
+    {
+     "syr": "ܕܠܳܐ ܢܶܣܛܶܐ ܠܶܒ݁ܝ ܠܡܶܠܬ݂ܳܐ ܒܺܝܫܬܳܐ",
+     "translit": "d-lo nesṭe lebi l-meltho bishto"
+    },
+    {
+     "syr": "ܘܐܶܥܒܶ݁ܕ݂ ܥܒ݂ܳܕܶ̈ܐ ܕܥܰܘܠܳܐ",
+     "translit": "w-eʿbedh ʿvode d-ʿawlo"
+    },
+    {
+     "syr": "ܥܰܡ ܓܰܒ݂ܪܶ̈ܐ ܪ̈ܰܫܺܝܥܶܐ ܠܳܐ ܐܶܬ݂ܡܰܠܰܚ ܥܰܡܗܽܘܢ",
+     "translit": "ʿam gavre rashiʿe lo ethmalaḥ ʿamhun"
+    },
+    {
+     "syr": "ܢܰܠܦܰܢܝ ܙܰܕ݁ܺܝܩܳܐ ܘܢܰܟ݁ܣܰܢܝ",
+     "translit": "nalpani zadiqo w-naksani"
+    },
+    {
+     "syr": "ܡܶܫܚܳܐ ܕܪ̈ܰܫܺܝܥܶܐ ܠܪܶܫܝ ܠܳܐ ܢܰܕ݂ܗܶܢ",
+     "translit": "meshḥo d-rashiʿe l-reshi lo nadhhen"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܰܨܠܽܘܬ݂ܝ ܥܰܠ ܒܺܝܫܽܘܬ݂ܗܽܘܢ",
+     "translit": "meṭul daṣluthi ʿal bishuthhun"
+    },
+    {
+     "syr": "ܘܐܶܬ݂ܟܠܺܝܘ ܒܐܺܝܕ݂ܳܐ ܕܟܶܐܦܳܐ ܕܰܝܳܢܰܝ̈ܗܽܘܢ",
+     "translit": "w-ethkliu b-idho d-kepo dayonayhun"
+    },
+    {
+     "syr": "ܘܰܫܡܰܥܘ ܡܶܠܰܝ̈ ܕܒܰܣܺܝ̈ܡܳܢ",
+     "translit": "washmaʿu melay d-basimon"
+    },
+    {
+     "syr": "ܐܰܝܟ݂ ܣܶܟ݁ܬ݂ܳܐ ܕܨܳܪܝܳܐ ܐܰܪܥܳܐ",
+     "translit": "aykh sektho d-ṣoryo arʿo"
+    },
+    {
+     "syr": "ܐܶܬ݂ܒܰܕܰܪܘ ܓܰܪ̈ܡܰܝܗܽܘܢ ܥܰܠ ܦܽܘܡܳܗ̇ ܕܰܫܝܽܘܠ",
+     "translit": "ethbadaru garmayhun ʿal pumoh dashyul"
+    },
+    {
+     "syr": "ܘܐܶܢܳܐ ܠܘܳܬ݂ܳܟ݂ ܡܳܪܝܳܐ ܐܰܪܺܝܡܶܬ݂ ܥܰܝܢܰܝ̈",
+     "translit": "w-eno l-wothokh moryo arimeth ʿaynay"
+    },
+    {
+     "syr": "ܘܰܥܠܰܝܟ ܐܶܬ݁ܬܰܟ݂ܠܶܬ݂ ܠܳܐ ܬܶܫܕܶ݁ܝܗ̇ ܠܢܰܦ݂ܫܝ",
+     "translit": "waʿlayk ettakhleth lo teshdeh l-nafshi"
+    },
+    {
+     "syr": "ܢܰܛܰܪܰܝܢܝ ܡܶܢ ܐܺܝܕ݂ܳܐ ܕܫܰܒ݂ܗܪ̈ܳܢܶܐ",
+     "translit": "naṭarayni men idho d-shavhrone"
+    },
+    {
+     "syr": "ܕܰܛܡܰܪܘ ܠܺܝ ܦܰܚܶ̈ܐ",
+     "translit": "daṭmaru li paḥe"
+    },
+    {
+     "syr": "ܢܶܦܠܽܘܢ ܥܰܘܳܠܶ̈ܐ ܐܰܟ݂ܚ̄ܕ݂ܳܐ ܒܰܡܨܺܝ̈ܕ݂ܳܬ݂ܗܽܘܢ",
+     "translit": "neplun ʿawole akhḥdho bamṣidhothhun"
+    },
+    {
+     "syr": "ܥܕܰܡܳܐ ܕܐܶܥܒܰܪ ܐܶܢܳܐ",
+     "translit": "ʿdamo d-eʿbar eno"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "The Lord, I have called on you. Come to me quickly! Listen to my voice when I call to you."
+    },
+    {
+     "v": 2,
+     "text": "Let my prayer be set before you like incense; the lifting up of my hands like the evening sacrifice."
+    },
+    {
+     "v": 3,
+     "text": "Set a watch, the Lord, before my mouth. Keep the door of my lips."
+    },
+    {
+     "v": 4,
+     "text": "Don’t incline my heart to any evil thing, to practice deeds of wickedness with men who work iniquity. Don’t let me eat of their delicacies."
+    },
+    {
+     "v": 5,
+     "text": "Let the righteous strike me, it is kindness; let him reprove me, it is like oil on the head; don’t let my head refuse it; Yet my prayer is always against evil deeds."
+    },
+    {
+     "v": 6,
+     "text": "Their judges are thrown down by the sides of the rock. They will hear my words, for they are well spoken."
+    },
+    {
+     "v": 7,
+     "text": "“As when one plows and breaks up the earth, our bones are scattered at the mouth of Sheol.”"
+    },
+    {
+     "v": 8,
+     "text": "For my eyes are on you, the Lord, the Lord. In you, I take refuge. Don’t leave my soul destitute."
+    },
+    {
+     "v": 9,
+     "text": "Keep me from the snare which they have laid for me, from the traps of the workers of iniquity."
+    },
+    {
+     "v": 10,
+     "text": "Let the wicked fall together into their own nets, while I pass by."
+    }
+   ]
+  },
+  {
+   "n": 142,
+   "peshitta": 141,
+   "title": "With my voice I cry to the Lord",
+   "tag": "Ramsho (evening prayer)",
+   "lines": [
+    {
+     "syr": "ܒܩܳܠܝ ܠܡܳܪܝܳܐ ܩܪܺܝܬ݂ ܒܩܳܠܝ ܠܡܳܪܝܳܐ ܐܶܬ݂ܟܰܫܦܶ݁ܬ݂",
+     "translit": "b-qoli l-moryo qrith b-qoli l-moryo ethkashpeth"
+    },
+    {
+     "syr": "ܘܐܰܪܡܺܝܬ݂ ܩܕ݂ܳܡܳܘܗܝ ܬܰܟ݂ܫܰܦ݂ܬ݁ܝ",
+     "translit": "w-armith qdhomaw takhshafti"
+    },
+    {
+     "syr": "ܘܐܽܘܠܨܳܢܝ ܩܕ݂ܳܡܳܘܗܝ ܚܰܘܺܝܬ݂",
+     "translit": "w-ulṣoni qdhomaw ḥawith"
+    },
+    {
+     "syr": "ܟܰܕ݂ ܐܶܬ݁ܛܰܪܦܰܬ ܪܽܘܚܝ ܐܰܢ̄ܬ݁ ܝܳܕܰܥ ܐܰܢ̄ܬ݁ ܫܒ݂ܺܝ̈ܠܰܝ",
+     "translit": "kadh etṭarpat ruḥi at yodaʿ at shvilay"
+    },
+    {
+     "syr": "ܒܐܽܘܪܚܳܐ ܕܗܰܠ̈ܟ݂ܳܬ݂ܝ ܛܡܰܪܘ ܠܺܝ ܦܰܚܶ̈ܐ",
+     "translit": "b-urḥo d-halkhothi ṭmaru li paḥe"
+    },
+    {
+     "syr": "ܚܳܪܶܬ݂ ܠܝܰܡܺܝܢܳܐ ܘܰܚܙܺܝܬ݂ ܘܠܰܝܬ݁ ܕܚܳܟܶܡ ܠܺܝ",
+     "translit": "ḥoreth l-yamino waḥzith w-layt d-ḥokem li"
+    },
+    {
+     "syr": "ܐܶܒܰܕ݂ ܡܶܢܝ ܒܶܝܬ݂ ܡܰܥܪ̱ܩܳܐ ܘܠܰܝܬ݁ ܬܳܒ݂ܽܘܥܳܐ ܠܢܰܦ݂ܫܝ",
+     "translit": "ebadh meni beth maʿqo w-layt tovuʿo l-nafshi"
+    },
+    {
+     "syr": "ܘܰܓ݂ܥܺܝܬ݂ ܠܘܳܬ݂ܳܟ݂ ܡܳܪܝܳܐ ܘܐܶܡܪܶܬ݂",
+     "translit": "waghʿith l-wothokh moryo w-emreth"
+    },
+    {
+     "syr": "ܕܐܰܢ̄ܬ݁ܽܘ ܣܰܒ݂ܪܝ ܘܰܡܢܳܬ݂ܝ ܒܐܰܪܥܳܐ ܕܚܰܝܶ̈ܐ",
+     "translit": "d-atu savri wamnothi b-arʿo d-ḥaye"
+    },
+    {
+     "syr": "ܨܽܘܬ݂ ܠܒ݂ܳܥܽܘܬ݂ܝ ܡܶܛܽܠ ܕܐܶܬ݂ܡܰܟ݁ܟܶܬ݂ ܛܳܒ݂",
+     "translit": "ṣuth l-voʿuthi meṭul d-ethmakketh ṭov"
+    },
+    {
+     "syr": "ܦܰܨܳܢܝ ܡܶܢ ܪܳܕ݂ܽܘܦܰܝ̈ ܡܶܛܽܠ ܕܰܥܫܶܢܘ ܡܶܢܝ",
+     "translit": "paṣoni men rodhupay meṭul daʿshenu meni"
+    },
+    {
+     "syr": "ܐܰܦܶܩ ܢܰܦ݂ܫܝ ܡܶܢ ܒܶܝܬ݂ ܚܒ݂ܽܘܫܝܳܐ ܕܐܰܘܕܶ݁ܐ ܠܰܫܡܳܟ݂",
+     "translit": "apeq nafshi men beth ḥvushyo d-awde lashmokh"
+    },
+    {
+     "syr": "ܠܺܝ ܢܣܰܟ݁ܽܘܢ ܙܰܕ݁ܺܝܩܰܝ̈ܟ ܟܰܕ݂ ܬܶܦܪ̱ܥܰܢܝ",
+     "translit": "li nsakun zadiqayk kadh tepʿani"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "I cry with my voice to the Lord. With my voice, I ask the Lord for mercy."
+    },
+    {
+     "v": 2,
+     "text": "I pour out my complaint before him. I tell him my troubles."
+    },
+    {
+     "v": 3,
+     "text": "When my spirit was overwhelmed within me, you knew my route. On the path in which I walk, they have hidden a snare for me."
+    },
+    {
+     "v": 4,
+     "text": "Look on my right, and see; for there is no one who is concerned for me. Refuge has fled from me. No one cares for my soul."
+    },
+    {
+     "v": 5,
+     "text": "I cried to you, the Lord. I said, “You are my refuge, my portion in the land of the living.”"
+    },
+    {
+     "v": 6,
+     "text": "Listen to my cry, for I am in desperate need. deliver me from my persecutors, For they are stronger than me."
+    },
+    {
+     "v": 7,
+     "text": "Bring my soul out of prison, that I may give thanks to your name. The righteous will surround me, for you will be good to me."
+    }
+   ]
+  },
+  {
+   "n": 148,
+   "peshitta": 148,
+   "title": "Praise the Lord from the heavens",
+   "tag": "Sapro (morning prayer)",
+   "lines": [
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܡܳܪܝܳܐ ܡܶܢ ܫܡܰܝܳܐ",
+     "translit": "shabaḥu l-moryo men shmayo"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܰܡܪ̈ܰܘܡܶܐ",
+     "translit": "shabḥuhi bamrawme"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܟܽܠܗܽܘܢ ܡܰܠܰܐܟ݂ܳܘ̈ܗܝ",
+     "translit": "shabḥuhi kulhun malakhaw"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܟܽܠܗܽܘܢ ܚܰܝ̈ܠܳܘܳܬܶܗ",
+     "translit": "shabḥuhi kulhun ḥaylowoteh"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܫܶܡܫܳܐ ܘܣܰܗܪܳܐ",
+     "translit": "shabḥuhi shemsho w-sahro"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܟܽܠ ܟܰܘܟ݁ܒܶ̈ܐ ܘܢܽܘܗܪܳܐ",
+     "translit": "shabḥuhi kul kawkbe w-nuhro"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܫܡܰܝ̈ ܫܡܰܝܳܐ",
+     "translit": "shabḥuhi shmay shmayo"
+    },
+    {
+     "syr": "ܡܰܝ̈ܳܐ ܕܰܠܥܶܠ ܡܶܢ ܫܡܰܝ̈ܳܐ ܢܫܰܒ݁ܚܽܘܢ ܠܰܫܡܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "mayo dalʿel men shmayo nshabḥun lashmeh d-moryo"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܗܘ ܐܶܡܰܪ ܘܰܗܘܳܘ ܘܗܘ ܦܩܰܕ݂ ܘܐܶܬ݂ܒ݁ܪܺܝܘ",
+     "translit": "meṭul d-hu emar wahwaw w-hu pqadh w-ethbriu"
+    },
+    {
+     "syr": "ܘܐܰܩܺܝܡ ܐܶܢܽܘܢ ܠܥܳܠܰܡ ܥܳܠܡܺܝܢ",
+     "translit": "w-aqim enun l-ʿolam ʿolmin"
+    },
+    {
+     "syr": "ܢܳܡܽܘܣܳܐ ܝܰܗ̄ܒ݂ ܘܠܳܐ ܥܳܒܰܪ",
+     "translit": "nomuso yahv w-lo ʿobar"
+    },
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܡܳܪܝܳܐ ܡܶܢ ܐܰܪܥܳܐ",
+     "translit": "shabaḥu l-moryo men arʿo"
+    },
+    {
+     "syr": "ܬܰܢܺܝܢܶ̈ܐ ܘܟ݂ܽܠܗܽܘܢ ܬܗܽܘܡܶ̈ܐ",
+     "translit": "tanine w-khulhun thume"
+    },
+    {
+     "syr": "ܢܽܘܪܳܐ ܘܒܰܪܕ݂ܳܐ ܘܬܰܠܓܳܐ ܘܰܓ݂ܠܺܝܕ݂ܳܐ",
+     "translit": "nuro w-bardho w-talgo waghlidho"
+    },
+    {
+     "syr": "ܪ̈ܽܘܚܶܐ ܘܥܰܠܥܳܠܶ̈ܐ ܥܒ݂ܳܕ݂ܳܐ ܕܡܶܠܬܶܗ",
+     "translit": "ruḥe w-ʿalʿole ʿvodho d-melteh"
+    },
+    {
+     "syr": "ܛܽܘܪܶ̈ܐ ܘܟ݂ܽܠܗܶܝܢ ܪ̈ܳܡܳܬ݂ܳܐ",
+     "translit": "ṭure w-khulhen romotho"
+    },
+    {
+     "syr": "ܐܺܝܠܳܢܶ̈ܐ ܕܦܶܐܪܶ̈ܐ ܘܟ݂ܽܠܗܽܘܢ ܐܰܪ̈ܙܶܐ",
+     "translit": "ilone d-pere w-khulhun arze"
+    },
+    {
+     "syr": "ܚܰܝܘ̱ܬ݂ܳܐ ܘܟ݂ܽܠܳܗ̇ ܒܥܺܝܪܳܐ",
+     "translit": "ḥaytho w-khuloh b-ʿiro"
+    },
+    {
+     "syr": "ܪ̈ܰܚܫܳܐ ܘܛܰܝܪܳܐ ܘܦܳܪܰܚܬ݂ܳܐ",
+     "translit": "raḥsho w-ṭayro w-poraḥtho"
+    },
+    {
+     "syr": "ܡܰܠ̈ܟܶ݁ܐ ܕܐܰܪܥܳܐ ܘܟ݂ܽܠܗܶܝܢ ܐܶܡ̈ܘܳܬ݂ܳܐ",
+     "translit": "malke d-arʿo w-khulhen emwotho"
+    },
+    {
+     "syr": "ܪܰܘ̱ܪ̈ܒ݂ܳܢܶܐ ܘܟ݂ܽܠܗܽܘܢ ܕܰܝܳܢܶ̈ܐ ܕܐܰܪܥܳܐ",
+     "translit": "rarvone w-khulhun dayone d-arʿo"
+    },
+    {
+     "syr": "ܓܰܕ݁ܽܘܕܶ̈ܐ ܘܰܒ݂ܬ݂ܽܘ̈ܠܳܬ݂ܳܐ",
+     "translit": "gadude wavthulotho"
+    },
+    {
+     "syr": "ܣܳܒܶ̈ܐ ܘܰܥܠܰܝܡܶ̈ܐ ܢܫܰܒ݁ܚܽܘܢ ܠܰܫܡܶܗ ܕܡܳܪܝܳܐ",
+     "translit": "sobe waʿlayme nshabḥun lashmeh d-moryo"
+    },
+    {
+     "syr": "ܡܶܛܽܠ ܕܪܰܒ݁ܽܘ ܫܡܶܗ ܒܰܠܚܽܘܕ݂ܳܘܗܝ",
+     "translit": "meṭul d-rabu shmeh balḥudhaw"
+    },
+    {
+     "syr": "ܘܫܽܘܒ݂ܚܶܗ ܒܐܰܪܥܳܐ ܘܒܰܫܡܰܝܳܐ",
+     "translit": "w-shuvḥeh b-arʿo w-bashmayo"
+    },
+    {
+     "syr": "ܡܪܺܝܡ ܩܰܪܢܳܐ ܕܥܰܡܶܗ ܘܬܶܫܒ݁ܽܘܚܬܳܐ ܕܟ݂ܽܠܗܽܘܢ ܙܰܕ݁ܺܝ̈ܩܳܘܗܝ",
+     "translit": "mrim qarno d-ʿameh w-teshbuḥto d-khulhun zadiqaw"
+    },
+    {
+     "syr": "ܠܰܒ݂ܢܰܝ̈ ܝܺܣܪܳܝܶܠ ܥܰܡܳܐ ܕܩܰܪܺܝܒ݂ ܠܶܗ",
+     "translit": "lavnay yisroyel ʿamo d-qariv leh"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Praise the Lord! Praise the Lord from the heavens! Praise him in the heights!"
+    },
+    {
+     "v": 2,
+     "text": "Praise him, all his angels! Praise him, all his army!"
+    },
+    {
+     "v": 3,
+     "text": "Praise him, sun and moon! Praise him, all you shining stars!"
+    },
+    {
+     "v": 4,
+     "text": "Praise him, you heavens of heavens, You waters that are above the heavens."
+    },
+    {
+     "v": 5,
+     "text": "Let them praise the Lord’s name, For he commanded, and they were created."
+    },
+    {
+     "v": 6,
+     "text": "He has also established them forever and ever. He has made a decree which will not pass away."
+    },
+    {
+     "v": 7,
+     "text": "Praise the Lord from the earth, you great sea creatures, and all depths;"
+    },
+    {
+     "v": 8,
+     "text": "lightning and hail, snow and clouds; stormy wind, fulfilling his word;"
+    },
+    {
+     "v": 9,
+     "text": "mountains and all hills; fruit trees and all cedars;"
+    },
+    {
+     "v": 10,
+     "text": "wild animals and all livestock; small creatures and flying birds;"
+    },
+    {
+     "v": 11,
+     "text": "kings of the earth and all peoples; princes and all judges of the earth;"
+    },
+    {
+     "v": 12,
+     "text": "both young men and maidens; old men and children:"
+    },
+    {
+     "v": 13,
+     "text": "let them praise the Lord’s name, for his name alone is exalted. His glory is above the earth and the heavens."
+    },
+    {
+     "v": 14,
+     "text": "He has lifted up the horn of his people, the praise of all his saints; even of the children of Israel, a people near to him. Praise the Lord!"
+    }
+   ]
+  },
+  {
+   "n": 150,
+   "peshitta": 150,
+   "title": "Praise God in His sanctuary",
+   "tag": "Sapro (morning prayer)",
+   "lines": [
+    {
+     "syr": "ܫܰܒܰܚܘ ܠܡܳܪܝܳܐ ܒܩܽܘܕ݂ܫܶܗ",
+     "translit": "shabaḥu l-moryo b-qudhsheh"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܰܪܩܺܝܥܳܐ ܕܥܽܘܫܢܶܗ",
+     "translit": "shabḥuhi barqiʿo d-ʿushneh"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܚܰܝܠܬܳܢܽܘܬܶܗ",
+     "translit": "shabḥuhi b-ḥayltonuteh"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܣܽܘܓ݂ܐܳܐ ܕܪܰܒ݁ܽܘܬܶܗ",
+     "translit": "shabḥuhi b-sugho d-rabuteh"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܩܳܠܳܐ ܕܩܰܪܢܳܐ",
+     "translit": "shabḥuhi b-qolo d-qarno"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܩܺܝܬ݂ܳܪܶ̈ܐ ܘܰܒ݂ܟܶܢܳܪܶ̈ܐ",
+     "translit": "shabḥuhi b-qithore wavkenore"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܰܦܠܰܓܶ̈ܐ ܘܒܰܪ̈ܒ݂ܺܝܥܶܐ",
+     "translit": "shabḥuhi baplage w-barviʿe"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܡܶܢܶ̈ܐ ܚܰܠ̈ܝܳܬ݂ܳܐ",
+     "translit": "shabḥuhi b-mene ḥalyotho"
+    },
+    {
+     "syr": "ܫܰܒ݁ܚܽܘܗܝ ܒܨܶܨ̈ܠܰܝ ܫܶܡܥܳܐ ܫܰܒ݁ܚܽܘܗܝ ܒܩܳܠܳܐ ܘܒܰܩܥܳܬ݂ܳܐ",
+     "translit": "shabḥuhi b-ṣeṣlay shemʿo shabḥuhi b-qolo w-baqʿotho"
+    },
+    {
+     "syr": "ܒܟ݂ܽܠ ܢܶܫܡܳܐ ܢܫܰܒܰܚ ܠܡܳܪܝܳܐ",
+     "translit": "b-khul neshmo nshabaḥ l-moryo"
+    }
+   ],
+   "english": [
+    {
+     "v": 1,
+     "text": "Praise the Lord! Praise God in his sanctuary! Praise him in his heavens for his acts of power!"
+    },
+    {
+     "v": 2,
+     "text": "Praise him for his mighty acts! Praise him according to his excellent greatness!"
+    },
+    {
+     "v": 3,
+     "text": "Praise him with the sounding of the trumpet! Praise him with harp and lyre!"
+    },
+    {
+     "v": 4,
+     "text": "Praise him with tambourine and dancing! Praise him with stringed instruments and flute!"
+    },
+    {
+     "v": 5,
+     "text": "Praise him with loud cymbals! Praise him with resounding cymbals!"
+    },
+    {
+     "v": 6,
+     "text": "Let everything that has breath praise the Lord! Praise the Lord!"
+    }
+   ]
+  }
+ ]
+}

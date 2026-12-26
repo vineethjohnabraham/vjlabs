@@ -3,6 +3,8 @@ node_modules/
 
 # accounts, contacts, links, drafts, QR codes, outbox, secrets — the live database
 data/
+# …but the Syriac for Kids lessons in apps/syriac/data are code, not live data
+!/apps/syriac/data/
 
 # local environment / secrets
 .env
