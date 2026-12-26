@@ -14,6 +14,18 @@ Then open http://localhost:3000/apps/syriac/.
 
 To work on it by itself, run `node apps/syriac/server.js` and open http://localhost:3100/.
 
+### Accounts (on VJ Labs)
+
+Syriac for Kids uses the same accounts as the Microtools. It appears there as the **`syriac`** tool in `config/microtools.json`.
+- **Anyone** can open every lesson, use Learn, listen, and read the Psalms and Daily Prayers.
+- **Practice** (Flashcards, Quiz and Trace) needs a signed-in account with Syriac for Kids access. The account works the same way as for a Microtool:
+  1. The learner clicks **Join free**. The sign-up form opens with Syriac for Kids already ticked.
+  2. They verify their email.
+  3. VJ approves them and grants the tool.
+- Signed-in learners who don't have the tool yet can click **Ask for access**.
+- Learners' ⭐ stars are saved to their account (`data/syriac-progress/<user id>.json`), so they follow them to any device.
+- Run on its own, the app has no sign-in: everything is open, and stars stay in the browser.
+
 ## What's inside
 
 | Stage | Levels |

@@ -1045,11 +1045,29 @@ app.get("/api/health", (req, res) => res.json({
   missingPackages: Object.keys(require("./package.json").dependencies).filter((m) => { try { require.resolve(m); return false; } catch { return true; } }),
 }));
 // ---- Syriac for Kids (Idea2PoC app, apps/syriac) ----
-// Lessons, Psalms and Daily Prayers in Syriac. Teacher recordings are kept in the data folder so they
-// survive redeploys; only a signed-in superadmin (or someone with TEACHER_PIN) can record or delete them.
+// Lessons, Psalms and Daily Prayers in Syriac. It uses the same accounts as the Microtools: anyone can
+// read the lessons, but practising (Flashcards, Quiz, Trace) needs a signed-in account that has the
+// "syriac" tool (picked at sign-up and granted by the superadmin, like any Microtool). Learners' stars
+// and teacher recordings are kept in the data folder so they survive redeploys; only a superadmin (or
+// someone with TEACHER_PIN) can record or delete audio.
+const syriacUser = async (req) => {
+  if (dbStatus !== "ok" && users.kind !== "file") return null;   // database down: treat as signed out
+  return currentUser(req);
+};
 app.use("/apps/syriac", require("./apps/syriac/app")({
   audioDir: path.join(DATA_DIR, "syriac-audio"),
-  isTeacher: async (req) => isSuperadmin(await currentUser(req)),
+  isTeacher: async (req) => isSuperadmin(await syriacUser(req)),
+  account: {
+    toolId: "syriac",
+    loginUrl: "/login.html",
+    logoutUrl: "/api/auth/logout",
+    accessUrl: "/api/access/request",
+    progressDir: path.join(DATA_DIR, "syriac-progress"),
+    me: async (req) => {
+      const u = await syriacUser(req);
+      return u && { id: u.id, name: u.name, canPractice: hasTool(u, "syriac"), requested: (u.requestedTools || []).includes("syriac"), isTeacher: isSuperadmin(u) };
+    },
+  },
 }));
 
 app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"] }));

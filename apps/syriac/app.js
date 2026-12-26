@@ -8,6 +8,11 @@
 //               survives redeploys, e.g. the host's data folder.
 //   isTeacher – async (req) => boolean. Who may record/delete audio. Default: a request from this computer
 //               (not through a proxy), or one that sends the TEACHER_PIN environment value in "x-teacher-pin".
+//   account   – optional sign-in gate (used on VJ Labs). Lessons stay open; Flashcards, Quiz and Trace need a
+//               signed-in user with access, and their stars are saved to their account.
+//               { me: async (req) => null | { id, name, canPractice, requested, isTeacher },
+//                 loginUrl, logoutUrl, accessUrl, toolId, progressDir }
+//               Without it (standalone), everything is open and stars stay in the browser.
 // All page/API links in the front end are relative, so the app works at "/" or under any sub-path.
 const express = require('express');
 const fs = require('fs');
@@ -42,9 +47,15 @@ function defaultIsTeacher(req) {
   return local || Boolean(pin && req.get('x-teacher-pin') === pin);
 }
 
-module.exports = function createSyriacApp({ audioDir = path.join(__dirname, 'public', 'audio'), isTeacher } = {}) {
+module.exports = function createSyriacApp({ audioDir = path.join(__dirname, 'public', 'audio'), isTeacher, account } = {}) {
   const router = express.Router();
   fs.mkdirSync(audioDir, { recursive: true });
+  if (account && account.progressDir) fs.mkdirSync(account.progressDir, { recursive: true });
+
+  const whoAmI = async req => {
+    if (!account) return null;
+    try { return await account.me(req); } catch (e) { console.error('syriac me:', e.message); return null; }
+  };
 
   const allowTeacher = async req => {
     const pin = process.env.TEACHER_PIN;
@@ -66,6 +77,45 @@ module.exports = function createSyriacApp({ audioDir = path.join(__dirname, 'pub
   });
   router.use(express.static(path.join(__dirname, 'public')));
   router.use('/audio', express.static(audioDir));
+
+  // ---- account: who is signed in, and may they practise? ----
+  router.get('/api/me', async (req, res) => {
+    if (!account) return res.json({ gate: false });
+    const u = await whoAmI(req);
+    res.json({
+      gate: true,
+      user: u ? { name: u.name, canPractice: !!u.canPractice, requested: !!u.requested, isTeacher: !!u.isTeacher } : null,
+      loginUrl: account.loginUrl, logoutUrl: account.logoutUrl, accessUrl: account.accessUrl, toolId: account.toolId,
+    });
+  });
+
+  // Stars for signed-in learners, one small JSON file per account
+  const LEVEL_IDS = new Set(curriculum.levels.map(l => l.id));
+  const progressFile = id => path.join(account.progressDir, String(id).replace(/[^\w-]/g, '') + '.json');
+  const practiser = async (req, res, next) => {
+    if (!account || !account.progressDir) return res.status(404).json({ error: 'Progress is saved in this browser.' });
+    const u = await whoAmI(req);
+    if (!u) return res.status(401).json({ error: 'Please sign in.' });
+    if (!u.canPractice) return res.status(403).json({ error: 'Your account does not have Syriac for Kids yet.' });
+    req.learner = u;
+    next();
+  };
+  router.get('/api/progress', practiser, (req, res) => {
+    try { res.json(JSON.parse(fs.readFileSync(progressFile(req.learner.id), 'utf8'))); }
+    catch { res.json({ stars: {} }); }
+  });
+  router.put('/api/progress', express.json({ limit: '20kb' }), practiser, (req, res) => {
+    const stars = {};
+    for (const [id, n] of Object.entries((req.body && req.body.stars) || {})) {
+      if (LEVEL_IDS.has(id) && Number.isInteger(n) && n >= 0 && n <= 3) stars[id] = n;
+    }
+    let saved = { stars: {} };
+    try { saved = JSON.parse(fs.readFileSync(progressFile(req.learner.id), 'utf8')); } catch {}
+    for (const [id, n] of Object.entries(stars)) saved.stars[id] = Math.max(saved.stars[id] || 0, n);   // never lose stars
+    saved.updatedAt = new Date().toISOString();
+    fs.writeFileSync(progressFile(req.learner.id), JSON.stringify(saved));
+    res.json(saved);
+  });
 
   router.get('/api/curriculum', (req, res) => res.json(curriculum));
   router.get('/api/levels/:id', (req, res) => {

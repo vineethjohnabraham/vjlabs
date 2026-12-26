@@ -49,6 +49,13 @@
     "url": "/microtools/qr-code/"
   },
   {
+    "id": "syriac",
+    "name": "Syriac for Kids",
+    "icon": "✝️",
+    "desc": "Learn Syriac from the letters to the Psalms and daily prayers. Lessons are open to all; practice (flashcards, quizzes, tracing) needs this tool.",
+    "url": "/apps/syriac/"
+  },
+  {
     "id": "build-a-tool",
     "name": "Request a Microtool",
     "icon": "🛠️",

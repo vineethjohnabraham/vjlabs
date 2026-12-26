@@ -18,11 +18,83 @@
   const KEY = 'syriac-kids-progress-v1';
   const loadProgress = () => { try { return Object.assign({ stars: {}, unlockAll: false }, JSON.parse(localStorage.getItem(KEY))); } catch { return { stars: {}, unlockAll: false }; } };
   let P = loadProgress();
-  const save = () => { localStorage.setItem(KEY, JSON.stringify(P)); updateStarCount(); };
+  const save = () => { localStorage.setItem(KEY, JSON.stringify(P)); updateStarCount(); pushStars(); };
+
+  // ---------- account (VJ Labs sign-in) ----------
+  // On VJ Labs, lessons are open to everyone but practising (Flashcards, Quiz, Trace) needs a signed-in
+  // account with Syriac for Kids access, and stars are saved to that account. Standalone: no gate.
+  let ACCOUNT = { gate: false };
+  const PRACTICE = { cards: 'Flashcards', quiz: 'Quiz', trace: 'Trace' };
+  const canPractice = () => !ACCOUNT.gate || !!(ACCOUNT.user && ACCOUNT.user.canPractice);
+  const syncsStars = () => ACCOUNT.gate && ACCOUNT.user && ACCOUNT.user.canPractice;
+  async function loadAccount() {
+    try { ACCOUNT = await fetch('api/me').then(r => r.json()); } catch { ACCOUNT = { gate: false }; }
+    if (syncsStars()) {
+      try {
+        const remote = await fetch('api/progress').then(r => r.json());
+        for (const [id, n] of Object.entries(remote.stars || {})) P.stars[id] = Math.max(P.stars[id] || 0, n);
+        localStorage.setItem(KEY, JSON.stringify(P));
+        pushStars();     // send stars earned in this browser before signing in
+      } catch {}
+    }
+    renderAccount();
+  }
+  let pushTimer = null;
+  function pushStars() {
+    if (!syncsStars()) return;
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => fetch('api/progress', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ stars: P.stars }) }).catch(() => {}), 400);
+  }
+  const loginHref = (signup) => `${ACCOUNT.loginUrl}?next=${encodeURIComponent(location.pathname + location.hash)}${signup ? '#signup' : ''}`;
+  function renderAccount() {
+    const el = document.getElementById('acct');
+    if (!el || !ACCOUNT.gate) return;
+    if (!ACCOUNT.user) {
+      el.innerHTML = `<a class="acct-btn ghost" href="${loginHref(false)}">Sign in</a><a class="acct-btn" href="${loginHref(true)}">Join free</a>`;
+    } else {
+      el.innerHTML = `<span class="acct-name" title="Signed in">👤 ${esc(ACCOUNT.user.name.split(' ')[0])}</span><button class="acct-btn ghost" id="signOut">Sign out</button>`;
+      $('#signOut').onclick = async () => {
+        await fetch(ACCOUNT.logoutUrl, { method: 'POST' }).catch(() => {});
+        localStorage.removeItem(KEY);   // stars belong to the account, not this computer
+        location.reload();
+      };
+    }
+  }
+
+  function viewLocked(lvl, mode) {
+    const u = ACCOUNT.user;
+    const what = PRACTICE[mode];
+    app.innerHTML = `
+      <div class="backbar"><a class="back" href="#/level/${lvl.id}">← Back</a></div>
+      <div class="big-card lock-card">
+        <div class="lock-icon">🔒</div>
+        <h1>${esc(what)} is for members</h1>
+        ${!u ? `
+          <p>Anyone can read the lessons and listen. To <b>practise</b> — flashcards, quizzes and tracing — and keep your ⭐ stars, join for free.</p>
+          <ol class="lock-steps"><li>Create your account (tick <b>Syriac for Kids</b>)</li><li>Open the link we email you</li><li>VJ approves you — then sign in and practise!</li></ol>
+          <div class="nav-row"><a class="btn" href="${loginHref(true)}">Join free</a><a class="btn secondary" href="${loginHref(false)}">I have an account — sign in</a></div>`
+        : u.requested ? `
+          <p>Thanks, ${esc(u.name.split(' ')[0])}! You've asked for Syriac for Kids. You'll be able to practise as soon as VJ grants access — you'll get an email.</p>`
+        : `
+          <p>Hi ${esc(u.name.split(' ')[0])}! Your account doesn't include Syriac for Kids yet. Ask for it and VJ will add it.</p>
+          <div class="nav-row"><button class="btn" id="askAccess">Ask for access</button></div>
+          <p class="tap-hint" id="askMsg"></p>`}
+        <div class="nav-row"><a class="btn secondary" href="#/level/${lvl.id}/learn">📖 Keep learning: ${esc(lvl.title)}</a></div>
+      </div>`;
+    const ask = $('#askAccess');
+    if (ask) ask.onclick = async () => {
+      ask.disabled = true;
+      const r = await fetch(ACCOUNT.accessUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tool: ACCOUNT.toolId }) });
+      const d = await r.json().catch(() => ({}));
+      $('#askMsg').textContent = d.message || d.error || (r.ok ? 'Request sent.' : 'Something went wrong — please try again.');
+      if (r.ok) ACCOUNT.user.requested = true; else ask.disabled = false;
+    };
+  }
   const totalStars = () => Object.values(P.stars).reduce((a, b) => a + b, 0);
   const updateStarCount = () => { $('#starCount').textContent = `⭐ ${totalStars()}`; };
   const isUnlocked = lvl => {
     if (P.unlockAll || lvl.open) return true;
+    if (!canPractice()) return true;            // visitors can browse every lesson; practice is what's gated
     const i = DATA.levels.indexOf(lvl);
     return i === 0 || (P.stars[DATA.levels[i - 1].id] || 0) >= 1;
   };
@@ -147,7 +219,7 @@
   }
 
   function recordBtns(it, ex = false) {
-    if (!P.teacher) return '';
+    if (!P.teacher || (ACCOUNT.gate && !(ACCOUNT.user && ACCOUNT.user.isTeacher))) return '';
     const key = it._key + (ex ? '-ex' : '');
     return `<span class="rec-tools">
       <button class="rec" data-rec="${key}">🎙️ Record${ex ? ' example' : ''}</button>
@@ -282,12 +354,12 @@
       </a>
       <footer class="parents">
         <label><input type="checkbox" id="unlockAll" ${P.unlockAll ? 'checked' : ''}> Parents &amp; teachers: unlock all levels</label>
-        <label title="Shows a 🎙️ Record button on every card in Learn and Flashcards"><input type="checkbox" id="teacher" ${P.teacher ? 'checked' : ''}> 🎙️ Teacher mode: record voices</label>
+        ${!ACCOUNT.gate || (ACCOUNT.user && ACCOUNT.user.isTeacher) ? `<label title="Shows a 🎙️ Record button on every card in Learn and Flashcards"><input type="checkbox" id="teacher" ${P.teacher ? 'checked' : ''}> 🎙️ Teacher mode: record voices</label>` : ''}
         <button class="link" id="reset">Reset progress</button>
       </footer>
       <p class="audio-note">🔊 = recorded voice · 🔊<sup>🤖</sup> = computer voice (approximate). Turn on Teacher mode to record the real pronunciation.
         Recorded so far: <b>${Object.keys(AUDIO).length}</b> / ${DATA.levels.reduce((n, l) => n + l.items.length + l.items.filter(x => x.example).length, 0)}</p>`;
-    $('#teacher').onchange = e => { P.teacher = e.target.checked; save(); };
+    if ($('#teacher')) $('#teacher').onchange = e => { P.teacher = e.target.checked; save(); };
     $('#unlockAll').onchange = e => { P.unlockAll = e.target.checked; save(); viewHome(); };
     $('#reset').onclick = () => { if (confirm('Erase all stars and start again?')) { P = { stars: {}, unlockAll: false, teacher: P.teacher }; save(); viewHome(); } };
   }
@@ -461,7 +533,7 @@
       </div>
       ${recordingHtml(lvl)}
       <div class="activities">
-        ${acts.map(([m, e, t, d]) => `<a class="activity" href="${m === '__read' ? `#/prayers/read/${lvl.id}` : `#/level/${lvl.id}/${m}`}"><div class="emoji">${e}</div><h3>${t}</h3><p>${d}</p></a>`).join('')}
+        ${acts.map(([m, e, t, d]) => { const locked = PRACTICE[m] && !canPractice(); return `<a class="activity${locked ? ' locked' : ''}" href="${m === '__read' ? `#/prayers/read/${lvl.id}` : `#/level/${lvl.id}/${m}`}"><div class="emoji">${e}</div><h3>${t}${locked ? ' 🔒' : ''}</h3><p>${locked ? 'Members only — join free' : d}</p></a>`; }).join('')}
       </div>`;
   }
 
@@ -906,7 +978,7 @@
     stopAudio();
     if (recorder) recorder.stop();
     if (!DATA) {
-      try { [DATA] = await Promise.all([fetch('api/curriculum').then(r => r.json()), loadAudio()]); }
+      try { [DATA] = await Promise.all([fetch('api/curriculum').then(r => r.json()), loadAudio(), loadAccount()]); }
       catch { app.innerHTML = '<p class="loading">Could not load lessons. Is the server running?</p>'; return; }
       indexItems();
       updateStarCount();
@@ -917,6 +989,7 @@
       const lvl = DATA.levels.find(l => l.id === id);
       if (!lvl || !isUnlocked(lvl)) return go('#/learn');
       const views = { learn: viewLearn, cards: viewCards, quiz: viewQuiz, trace: lvl.trace ? viewTrace : null };
+      if (PRACTICE[mode] && views[mode] && !canPractice()) return viewLocked(lvl, mode);
       return (views[mode] || viewLevel)(lvl);
     }
     app.classList.toggle('wide', !section);

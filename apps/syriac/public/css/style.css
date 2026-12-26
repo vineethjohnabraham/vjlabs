@@ -476,3 +476,20 @@ main.wide { max-width: none; padding: 0; }
 .hp-body small { color: var(--muted); font-size: .95rem; }
 .hp-go { font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
 .pl-meaning { font-style: normal; color: var(--muted); font-size: .85em; margin-top: 2px; }
+
+/* ---------- Account (VJ Labs sign-in) ---------- */
+.acct { display: inline-flex; gap: 8px; align-items: center; }
+.acct:empty { display: none; }
+.acct-btn {
+  border: none; cursor: pointer; font: inherit; font-weight: 800; font-size: .92rem; border-radius: 999px; padding: 6px 16px;
+  background: var(--primary); color: #fff; box-shadow: 0 3px 0 var(--primary-dark);
+}
+.acct-btn.ghost { background: #fff; color: var(--primary-dark); box-shadow: 0 3px 0 #d9e8d2; border: 2px solid #d9e8d2; padding: 4px 14px; }
+.acct-name { font-weight: 800; color: var(--ink); }
+.activity.locked { opacity: .8; background: #f7faf5; }
+.lock-card { gap: 10px; }
+.lock-card h1 { margin: 0; }
+.lock-card p { font-size: 1.1rem; color: var(--muted); max-width: 460px; margin: 0; }
+.lock-icon { font-size: 3.5rem; }
+.lock-steps { text-align: left; color: var(--ink); line-height: 1.7; margin: 6px 0; }
+@media (max-width: 600px) { .acct-name { display: none; } .acct-btn { padding: 5px 12px; font-size: .85rem; } }

@@ -84,11 +84,12 @@
   VJ.me().then((u) => { if (u) location.replace(next); });
 
   // Tools to choose from at sign-up (pre-tick one if they came from a tool's page)
+  // (e.g. next=/microtools/contacts/… or next=/apps/syriac/…)
   const wanted = (next.match(/^\/microtools\/([^/]+)\//) || [])[1];
   VJ.api("/api/tools").then((tools) => {
     // Only real tools to choose from (not "Request a Microtool", which needs no access)
     document.getElementById("toolList").innerHTML = tools.filter((t) => !t.public).map((t) => {
-      const on = t.url === `/microtools/${wanted}/`;
+      const on = t.url === `/microtools/${wanted}/` || (t.url.startsWith("/apps/") && next.startsWith(t.url));
       return `<label><input type="checkbox" name="tools" value="${VJ.esc(t.id)}" ${on ? "checked" : ""}><span>${VJ.esc(t.icon || "")} ${VJ.esc(t.name)}<small>${VJ.esc(t.desc)}</small></span></label>`;
     }).join("");
   }).catch(() => { document.getElementById("toolList").textContent = "Couldn't load the tool list — please refresh."; });
