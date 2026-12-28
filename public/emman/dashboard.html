@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#6c5ce7">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>My dashboard · Emman's Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="emman.css">
+  <script src="emman.js"></script>
+  <style>
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 6px 0 4px; }
+    .tabs button { min-height: 52px; padding: 0 20px; border-radius: 999px; border: 0; background: #fff; font: 800 1rem var(--font); cursor: pointer; box-shadow: 0 6px 16px -10px rgba(60,40,140,.5); }
+    .tabs button.on { background: var(--ink); color: #fff; }
+    .weak { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .weak:last-child { border-bottom: 0; }
+    .weak b { font-size: 1.05rem; } .weak .pct { font-weight: 900; font-size: 1.1rem; }
+    .weak .bar { grid-column: 1 / -1; }
+    .weak small { grid-column: 1 / -1; color: var(--muted); font-weight: 700; }
+    .badge { display: inline-block; font-size: .78rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; color: #fff; margin-left: 6px; vertical-align: middle; }
+    .badge.low { background: var(--bad); } .badge.mid { background: var(--warn); } .badge.high { background: var(--good); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+    tr.att { cursor: pointer; } tr.att:active { background: #f7f5ff; }
+    .score-pill { font-weight: 900; padding: 4px 12px; border-radius: 999px; color: #fff; }
+    .chart { display: flex; align-items: flex-end; gap: 8px; height: 170px; padding: 10px 4px 0; overflow-x: auto; }
+    .chart .col { flex: 0 0 34px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; }
+    .chart .col i { width: 100%; border-radius: 10px 10px 4px 4px; display: block; }
+    .chart .col span { font-size: .72rem; font-weight: 800; color: var(--muted); }
+    .mistake { border-left: 6px solid var(--bad); margin-bottom: 12px; padding: 16px 18px; }
+    .mistake .sec { display: inline-block; font-weight: 800; font-size: .82rem; padding: 4px 12px; border-radius: 999px; background: #f1edff; margin-bottom: 8px; }
+    .mistake .why { margin: 8px 0 0; background: #f7f5ff; padding: 10px 12px; border-radius: 12px; }
+    .empty { text-align: center; padding: 40px 20px; }
+    .empty .big { font-size: 3.2rem; }
+    .sheet { position: fixed; inset: 0; background: rgba(36,31,61,.45); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+    .sheet.open { display: flex; }
+    .sheet .panel { background: #fff; width: min(900px, 100%); max-height: 88vh; overflow: auto; border-radius: 30px 30px 0 0; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="logo">🎒</span><span>Emman's Prep</span></a>
+      <nav class="pillnav"><a href="./">🏠 Home</a></nav>
+    </header>
+    <section class="hero" style="padding-bottom:16px">
+      <span class="tag">📊 Scoreboard</span>
+      <h1>My dashboard</h1>
+      <p>Every paper you've finished on this iPad, and the topics to practise next.</p>
+    </section>
+    <div class="tabs" id="tabs"></div>
+    <div id="body"></div>
+    <footer class="foot"><button class="btn ghost" id="reset">🗑️ Clear all scores on this iPad</button></footer>
+  </div>
+  <div class="sheet" id="sheet"><div class="panel" id="sheetBody"></div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SUBJ = EM.SUBJECTS;
+let tab = (location.hash || "#all").slice(1);
+if (tab !== "all" && !SUBJ[tab]) tab = "all";
+
+function renderTabs() {
+  $("tabs").innerHTML = [["all", "🌈 All subjects"], ...Object.entries(SUBJ).map(([id, s]) => [id, `${s.icon} ${s.name}`])]
+    .map(([id, l]) => `<button data-t="${id}" class="${tab === id ? "on" : ""}">${l}</button>`).join("");
+}
+$("tabs").onclick = (e) => { const b = e.target.closest("[data-t]"); if (!b) return; tab = b.dataset.t; history.replaceState(null, "", "#" + tab); render(); };
+
+// latest result for each question → current mistakes
+function mistakes(list) {
+  const last = new Map();
+  for (const a of [...list].sort((x, y) => x.date.localeCompare(y.date))) for (const r of a.answers) last.set(r.qid, { ...r, subject: a.subject });
+  return [...last.values()].filter((r) => !r.ok);
+}
+// accuracy per subject + section, across every attempt
+function sectionStats(list) {
+  const m = new Map();
+  for (const a of list) for (const [sec, s] of Object.entries(a.sections)) {
+    const k = a.subject + "|" + sec, v = m.get(k) || { subject: a.subject, sec, right: 0, total: 0 };
+    v.right += s.right; v.total += s.total; m.set(k, v);
+  }
+  return [...m.values()].map((v) => ({ ...v, pct: Math.round(v.right / v.total * 100) })).sort((a, b) => a.pct - b.pct || b.total - a.total);
+}
+const pillColor = (p) => p >= 80 ? "var(--good)" : p >= 50 ? "var(--warn)" : "var(--bad)";
+
+function render() {
+  renderTabs();
+  const all = EM.attempts().filter((a) => tab === "all" || a.subject === tab).sort((a, b) => b.date.localeCompare(a.date));
+  if (!all.length) {
+    $("body").innerHTML = `<div class="card empty"><div class="big">🚀</div><h2>No papers finished yet</h2><p class="muted">Finish a paper and your scores and study tips will appear here.</p><a class="btn primary" href="${tab === "all" ? "./" : "subject.html?s=" + tab}">Start a paper</a></div>`;
+    return;
+  }
+  const total = all.reduce((n, a) => n + a.total, 0), right = all.reduce((n, a) => n + a.score, 0);
+  const avg = Math.round(all.reduce((n, a) => n + a.pct, 0) / all.length);
+  const time = all.reduce((n, a) => n + (a.durationSec || 0), 0);
+  const secs = sectionStats(all);
+  const weak = secs.filter((s) => s.pct < 80);
+  const wrongNow = mistakes(all);
+
+  let h = `<section class="grid four" style="margin-top:22px">
+    ${[["📝", all.length, "Papers done"], ["🎯", Math.round(right / total * 100) + "%", "Accuracy"], ["📈", avg + "%", "Average score"], ["🏆", EM.best(all) + "%", "Best score"]]
+      .map(([i, n, l]) => `<div class="card tile"><div style="font-size:1.6rem">${i}</div><b>${n}</b><span>${l}</span></div>`).join("")}
+  </section>
+  <p class="muted" style="text-align:center;font-weight:700">${total} questions answered · ${EM.fmtDur(time)} of practice</p>`;
+
+  // score trend (oldest → newest)
+  const trend = [...all].reverse().slice(-20);
+  h += `<h2 class="section-title">📈 My scores over time</h2><div class="card"><div class="chart">${trend.map((a, i) =>
+    `<div class="col" title="${EM.esc(a.paperTitle)} · ${a.pct}%"><span>${a.pct}%</span><i style="height:${Math.max(a.pct, 4)}%;background:${pillColor(a.pct)}"></i><span>#${i + 1}</span></div>`).join("")}</div></div>`;
+
+  // subjects
+  if (tab === "all") {
+    h += `<h2 class="section-title">📚 By subject</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${Object.entries(SUBJ).map(([id, s]) => {
+      const mine = all.filter((a) => a.subject === id);
+      const acc = mine.length ? Math.round(mine.reduce((n, a) => n + a.score, 0) / mine.reduce((n, a) => n + a.total, 0) * 100) : null;
+      return `<a class="card" href="#${id}" data-t="${id}" style="text-decoration:none;border-top:8px solid ${s.color}">
+        <div style="font-size:2rem">${s.icon}</div><b style="font-size:1.3rem">${s.name}</b>
+        <p class="muted" style="margin:4px 0 10px;font-weight:700">${mine.length ? `${mine.length} paper${mine.length > 1 ? "s" : ""} · best ${EM.best(mine)}%` : "Not started yet"}</p>
+        ${acc !== null ? `<div class="bar"><i class="${EM.level(acc)}" style="width:${acc}%"></i></div><p style="margin:6px 0 0;font-weight:800">${acc}% accuracy</p>` : ""}
+      </a>`;
+    }).join("")}</div>`;
+  }
+
+  // needs more study
+  h += `<h2 class="section-title">🔍 Needs more study</h2><div class="card">${weak.length ? weak.map((s) => `
+    <div class="weak"><b>${SUBJ[s.subject].icon} ${EM.esc(s.sec)}<span class="badge ${EM.level(s.pct)}">${s.pct < 50 ? "Practise first" : "Almost there"}</span></b><span class="pct">${s.pct}%</span>
+      <div class="bar"><i class="${EM.level(s.pct)}" style="width:${s.pct}%"></i></div><small>${s.right} of ${s.total} correct across all tries</small></div>`).join("")
+    : `<div class="empty"><div class="big">🌟</div><h3>Every topic is at 80% or more. Brilliant!</h3></div>`}</div>`;
+  const strong = secs.filter((s) => s.pct >= 80).reverse();
+  if (strong.length) h += `<h2 class="section-title">💪 Strong topics</h2><div class="card">${strong.map((s) => `<div class="weak"><b>${SUBJ[s.subject].icon} ${EM.esc(s.sec)}</b><span class="pct">${s.pct}%</span><div class="bar"><i class="high" style="width:${s.pct}%"></i></div></div>`).join("")}</div>`;
+
+  // mistakes bank
+  h += `<h2 class="section-title">❌ Questions to fix (${wrongNow.length})</h2>`;
+  if (wrongNow.length) {
+    const subs = [...new Set(wrongNow.map((r) => r.subject))];
+    h += `<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">${subs.map((s) => `<a class="btn warn" href="paper.html?s=${s}&mode=mistakes">🔁 Practise my ${SUBJ[s].name} mistakes (${wrongNow.filter((r) => r.subject === s).length})</a>`).join("")}</div>`;
+    const bySec = {};
+    wrongNow.forEach((r) => (bySec[r.sec] ||= []).push(r));
+    h += Object.entries(bySec).map(([sec, list]) => `<details class="card" style="margin-bottom:12px" ${Object.keys(bySec).length <= 3 ? "open" : ""}>
+      <summary style="font-weight:900;font-size:1.1rem;cursor:pointer">${EM.esc(sec)} · ${list.length}</summary>
+      <div style="margin-top:12px">${list.map((r) => `<div class="mistake card" style="box-shadow:none;background:#fff9fa">
+        <p style="margin:0;font-weight:800">${r.q}</p>
+        <p style="margin:8px 0 0;font-weight:700"><span style="color:var(--bad)">✘ ${r.picked === null ? "Not answered" : r.picked}</span><br><span style="color:var(--good)">✔ ${r.correct}</span></p>
+        <p class="why">💡 ${r.e}</p></div>`).join("")}</div></details>`).join("");
+  } else h += `<div class="card empty"><div class="big">🎉</div><h3>No mistakes left to fix!</h3></div>`;
+
+  // attempts
+  h += `<h2 class="section-title">🗂️ All attempts</h2><div class="card" style="overflow-x:auto"><table>
+    <tr><th>Date</th><th>Paper</th><th>Score</th><th>Time</th></tr>
+    ${all.map((a) => `<tr class="att" data-id="${a.id}"><td>${EM.fmtDate(a.date)}<br><small class="muted">${EM.fmtTime(a.date)}</small></td>
+      <td>${SUBJ[a.subject].icon} ${EM.esc(a.paperTitle)}</td>
+      <td><span class="score-pill" style="background:${pillColor(a.pct)}">${a.pct}%</span> <small class="muted">${a.score}/${a.total}</small></td>
+      <td>${EM.fmtDur(a.durationSec || 0)}</td></tr>`).join("")}
+  </table><p class="muted" style="margin:10px 0 0">Tap an attempt to see its answers.</p></div>`;
+  $("body").innerHTML = h;
+}
+
+$("body").addEventListener("click", (e) => {
+  const t = e.target.closest("a[data-t]");
+  if (t) { e.preventDefault(); tab = t.dataset.t; history.replaceState(null, "", "#" + tab); render(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const row = e.target.closest("tr.att");
+  if (!row) return;
+  const a = EM.attempts().find((x) => x.id === row.dataset.id);
+  if (!a) return;
+  $("sheetBody").innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h2 style="margin:0">${SUBJ[a.subject].icon} ${EM.esc(a.paperTitle)}</h2><button class="btn ghost" id="closeSheet">Close ✕</button></div>
+    <p style="font-weight:800">${EM.fmtDate(a.date)} · ${a.score}/${a.total} (${a.pct}%) · ${EM.fmtDur(a.durationSec || 0)}</p>
+    ${a.answers.map((r, i) => `<div class="mistake card" style="box-shadow:none;border-left-color:${r.ok ? "var(--good)" : "var(--bad)"}">
+      <span class="sec">${EM.esc(r.sec)}</span><p style="margin:0;font-weight:800">${i + 1}. ${r.q}</p>
+      <p style="margin:8px 0 0;font-weight:700">${r.ok ? `<span style="color:var(--good)">✔ ${r.correct}</span>` : `<span style="color:var(--bad)">✘ ${r.picked === null ? "Not answered" : r.picked}</span><br><span style="color:var(--good)">✔ ${r.correct}</span>`}</p>
+      ${r.ok ? "" : `<p class="why">💡 ${r.e}</p>`}</div>`).join("")}`;
+  $("sheet").classList.add("open");
+  $("closeSheet").onclick = () => $("sheet").classList.remove("open");
+});
+$("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").classList.remove("open"); });
+$("reset").onclick = () => {
+  if (!confirm("Clear ALL scores and unfinished papers saved on this iPad? This can't be undone.")) return;
+  EM.clearAttempts(); render();
+};
+render();
+</script>
+</body>
+</html>

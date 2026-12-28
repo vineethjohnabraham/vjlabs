@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#6c5ce7">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>Papers · Emman's Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="emman.css">
+  <script src="emman.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="logo">🎒</span><span>Emman's Prep</span></a>
+      <nav class="pillnav"><a href="./">🏠 Home</a><a href="dashboard.html">📊 Dashboard</a></nav>
+    </header>
+    <section class="hero" id="hero"></section>
+    <section class="grid" id="papers"></section>
+    <footer class="foot" id="foot"></footer>
+  </div>
+<script>
+  const id = new URLSearchParams(location.search).get("s");
+  const s = EM.SUBJECTS[id];
+  if (!s) location.replace("./");
+  document.title = `${s.name} · Emman's Prep`;
+  document.documentElement.style.setProperty("--english", s.color);
+  document.getElementById("hero").innerHTML = `<span class="tag" style="color:${s.color}">${s.icon} ${EM.esc(s.name)}</span>
+    <h1>${EM.esc(s.name)} papers</h1><p>${EM.esc(s.blurb)}</p>`;
+
+  document.getElementById("papers").innerHTML = s.papers.length ? s.papers.map((p, i) => {
+    const tries = EM.paperAttempts(id, p.id);
+    const best = EM.best(tries);
+    const unfinished = EM.getProgress(id, p.id);
+    return `<a class="card paper" href="paper.html?s=${id}&p=${encodeURIComponent(p.id)}">
+      <span class="num" style="background:linear-gradient(135deg, ${s.color}, ${s.color}aa)">${i + 1}</span>
+      <div><h3>${EM.esc(p.title)}</h3><p>${EM.esc(p.desc)} · ${p.count} questions</p>
+        ${unfinished ? `<p style="color:${s.color}">⏸️ In progress: ${Object.keys(unfinished.answers || {}).length} answered, tap to carry on</p>` : ""}</div>
+      ${tries.length ? `<span class="best">🏆 ${best}%</span>` : ""}
+      <span class="go">➜</span>
+    </a>`;
+  }).join("") : `<div class="card soon"><div class="big">${s.icon}</div><h2>Papers coming soon</h2><p class="muted">New ${EM.esc(s.name)} papers will appear here as soon as they're added.</p></div>`;
+
+  const tries = EM.attempts().filter((a) => a.subject === id);
+  document.getElementById("foot").innerHTML = tries.length ? `${tries.length} attempt${tries.length > 1 ? "s" : ""} so far · <a href="dashboard.html#${id}">See what to study →</a>` : "";
+</script>
+</body>
+</html>

@@ -14,6 +14,7 @@ startup.log
 
 # build output
 vjlabs-deploy.zip
+*.zip
 
 # editor / tool settings
 .claude/
