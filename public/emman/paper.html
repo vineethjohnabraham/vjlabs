@@ -47,13 +47,18 @@
     .navbar .spacer { flex: 1; }
 
     /* sheets */
-    .sheet { position: fixed; inset: 0; background: rgba(36,31,61,.45); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
+    .sheet { position: fixed; inset: 0; background: rgba(36,31,61,.45); display: none; align-items: flex-end; justify-content: center; z-index: 20; overscroll-behavior: contain; }
     .sheet.open { display: flex; }
-    .sheet .panel { background: #fff; width: min(900px, 100%); max-height: 86vh; overflow: auto; border-radius: 30px 30px 0 0; padding: 26px 26px calc(26px + env(safe-area-inset-bottom)); animation: up .25s ease; }
+    /* iPad: dvh = the part of the screen you can actually see; scroll inside the panel only */
+    .sheet .panel { background: #fff; width: min(900px, 100%); max-height: 86vh; max-height: 86dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; border-radius: 30px 30px 0 0; padding: 26px 26px calc(26px + env(safe-area-inset-bottom)); animation: up .25s ease; }
     @keyframes up { from { transform: translateY(40px); opacity: 0 } }
     .sheet .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .sheet h2 { margin: 0; }
     .passage { font-size: 1.15rem; line-height: 1.7; }
+    #passageSheet .panel { height: 92vh; height: 92dvh; max-height: none; display: flex; flex-direction: column; }
+    #passageSheet .head { position: sticky; top: -26px; background: #fff; padding-top: 4px; z-index: 1; }
+    #passageSheet .passage { flex: 1; }
+    html.locked, html.locked body { overflow: hidden; height: 100%; }
     .passage h3 { font-size: 1.35rem; }
     .dots { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 10px; }
     .dot { height: 58px; border-radius: 18px; border: 2px solid var(--line); background: #fff; font: 900 1.05rem var(--font); cursor: pointer; color: var(--ink); }
@@ -154,7 +159,7 @@ async function load() {
 // Latest answer for each question across all attempts; wrong ones form the bank
 function mistakeBank(subj) {
   const last = new Map();
-  for (const a of EM.attempts().filter((x) => x.subject === subj).sort((x, y) => x.date.localeCompare(y.date)))
+  for (const a of EM.mine().filter((x) => x.subject === subj).sort((x, y) => x.date.localeCompare(y.date)))
     for (const r of a.answers) last.set(r.qid, r);
   return [...last.values()].filter((r) => !r.ok);
 }
@@ -169,6 +174,7 @@ function intro() {
     <div class="big">${mode === "mistakes" ? "🔁" : subject.icon}</div>
     <h1>${EM.esc(meta.title)}</h1>
     <p class="muted" style="font-size:1.1rem">${Q.length} questions · choose the best answer for each one</p>
+    <p style="font-weight:800;margin:4px 0 0">🙋 Answering as ${EM.esc(EM.currentName())} · <a href="./" style="color:var(--c)">not you?</a></p>
     <div class="chips">${secs.map((s) => `<span>${EM.esc(s)}</span>`).join("")}</div>
     ${tries.length ? `<p style="font-weight:800">🏆 Best so far: ${EM.best(tries)}% · ${tries.length} tr${tries.length > 1 ? "ies" : "y"}</p>` : ""}
     <div class="row">
@@ -213,7 +219,7 @@ function show(i) {
     <span class="sec">${EM.esc(q.sec)}</span>
     <p class="qtext"><span class="n">${i + 1}.</span>${q.q}</p>
     <div class="helpers">
-      ${q.audio ? `<button class="btn warn" id="play">🔊 Play audio</button>` : ""}
+      ${q.audio ? `<button class="btn warn" id="play">🔊 Play audio</button><button class="btn ghost" id="pause" hidden>⏸ Pause</button><button class="btn ghost" id="stop" hidden>⏹ Stop</button>` : ""}
       ${q.passage ? `<button class="btn ghost" id="readP">📖 Read the passage</button>` : ""}
     </div>
     <div class="opts ${long ? "" : "two"}">
@@ -221,8 +227,23 @@ function show(i) {
     </div>
   </div>`;
   $("exit").onclick = () => { persist(); location.href = `subject.html?s=${subjectId}`; };
-  if ($("play")) $("play").onclick = () => EM.speak(q.audio.text, q.audio.lang);
-  if ($("readP")) $("readP").onclick = () => { $("passageText").innerHTML = q.passageHtml || paper.passage; $("passageSheet").classList.add("open"); };
+  EM.stop();   // never let audio carry on into the next question
+  if ($("play")) {
+    const paint = (s) => {
+      if (!$("play")) return;
+      $("play").textContent = s === "stopped" ? "🔊 Play audio" : "🔁 Play again";
+      $("pause").hidden = s === "stopped"; $("stop").hidden = s === "stopped";
+      $("pause").textContent = s === "paused" ? "▶ Resume" : "⏸ Pause";
+    };
+    $("play").onclick = () => EM.play(q.audio.text, q.audio.lang, paint);
+    $("pause").onclick = () => (EM.audio.state === "paused" ? EM.resume() : EM.pause());
+    $("stop").onclick = () => EM.stop();
+  }
+  if ($("readP")) $("readP").onclick = () => {
+    $("passageText").innerHTML = q.passageHtml || paper.passage;
+    $("passageSheet").classList.add("open");
+    $("passageSheet").querySelector(".panel").scrollTop = 0;
+  };
   document.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
     st.answers[i] = +b.dataset.o; persist();
     document.querySelectorAll(".opt").forEach((x) => x.classList.toggle("on", x === b));
@@ -247,6 +268,9 @@ $("grid").onclick = () => {
 };
 $("dots").onclick = (e) => { const d = e.target.closest("[data-i]"); if (d) { $("gridSheet").classList.remove("open"); show(+d.dataset.i); } };
 $("finishFromGrid").onclick = () => { $("gridSheet").classList.remove("open"); finish(); };
+// While a panel is open, freeze the page behind it so swipes scroll the panel (iPad)
+new MutationObserver(() => document.documentElement.classList.toggle("locked", !!document.querySelector(".sheet.open")))
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
 document.querySelectorAll("[data-close]").forEach((b) => b.onclick = () => b.closest(".sheet").classList.remove("open"));
 document.querySelectorAll(".sheet").forEach((s) => s.addEventListener("click", (e) => { if (e.target === s) s.classList.remove("open"); }));
 
@@ -257,7 +281,8 @@ function finish() {
     const first = Q.findIndex((_, i) => st.answers[i] === undefined);
     return show(first);
   }
-  askName((name) => record(name));
+  // the name was chosen on the home page; ask only if it's somehow missing
+  if (EM.currentName()) record(EM.currentName()); else askName((name) => { EM.setCurrentName(name); record(name); });
 }
 // Ask who is answering (names used before on this iPad are one tap away)
 function askName(done) {

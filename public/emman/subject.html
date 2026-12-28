@@ -45,7 +45,7 @@
     </a>`;
   }).join("") : `<div class="card soon"><div class="big">${s.icon}</div><h2>Papers coming soon</h2><p class="muted">New ${EM.esc(s.name)} papers will appear here as soon as they're added.</p></div>`;
 
-  const tries = EM.attempts().filter((a) => a.subject === id);
+  const tries = EM.mine().filter((a) => a.subject === id);
   document.getElementById("foot").innerHTML = tries.length ? `${tries.length} attempt${tries.length > 1 ? "s" : ""} so far · <a href="dashboard.html#${id}">See what to study →</a>` : "";
 </script>
 </body>

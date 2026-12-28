@@ -16,15 +16,28 @@
   <script src="emman.js"></script>
 </head>
 <body>
+  <!-- Who's using the iPad? -->
+  <div id="gate" class="gate" hidden>
+    <div class="card gatecard">
+      <div style="font-size:3.4rem">🎒</div>
+      <h1>Welcome! What's your name?</h1>
+      <p class="muted">Your scores and progress are saved under your name.</p>
+      <div class="namechips" id="gateChips"></div>
+      <input id="gateName" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="Type your name">
+      <p id="gateErr"></p>
+      <button class="btn go" id="gateGo">Let's go ➜</button>
+    </div>
+  </div>
+
   <div class="wrap">
     <header class="topbar">
       <a class="brand" href="./"><span class="logo">🎒</span><span>Emman's Prep</span></a>
-      <nav class="pillnav"><a href="dashboard.html">📊 My dashboard</a></nav>
+      <nav class="pillnav"><a href="dashboard.html">📊 My dashboard</a><a href="#" id="switch" hidden>🔄 Switch</a></nav>
     </header>
 
     <section class="hero">
       <span class="tag">Grade 5 · Term 1</span>
-      <h1>Hi Emman! <span class="wave">👋</span><br>Ready to practise?</h1>
+      <h1>Hi <span id="hiName">there</span>! <span class="wave">👋</span><br>Ready to practise?</h1>
       <p>Pick a subject, choose a paper and answer one question at a time. You'll see your score and what to study next at the end.</p>
     </section>
 
@@ -37,7 +50,40 @@
   </div>
 
 <script>
-  const all = EM.attempts();
+  // ---- name first ----
+  const params = new URLSearchParams(location.search);
+  function openGate() {
+    const prev = EM.names();
+    document.getElementById("gateChips").innerHTML = prev.length ? `<p class="muted" style="margin:0 0 8px;font-weight:800">Tap your name:</p>` + prev.map((n) => `<button type="button" data-n="${EM.esc(n)}">🙋 ${EM.esc(n)}</button>`).join("") : "";
+    document.getElementById("gateName").value = "";
+    document.getElementById("gateErr").textContent = "";
+    document.getElementById("gate").hidden = false;
+    if (!prev.length) setTimeout(() => document.getElementById("gateName").focus(), 200);
+  }
+  function chooseName(n) {
+    n = String(n || "").trim();
+    if (n.length < 2) { document.getElementById("gateErr").textContent = "Please type your name."; return; }
+    EM.setCurrentName(n);
+    const next = params.get("next");
+    if (next && /^[\w.-]+\.html/.test(next)) { location.replace(next); return; }
+    document.getElementById("gate").hidden = true;
+    greet();
+  }
+  document.getElementById("gateChips").onclick = (e) => { const b = e.target.closest("[data-n]"); if (b) chooseName(b.dataset.n); };
+  document.getElementById("gateGo").onclick = () => chooseName(document.getElementById("gateName").value);
+  document.getElementById("gateName").onkeydown = (e) => { if (e.key === "Enter") chooseName(e.target.value); };
+  document.getElementById("switch").onclick = (e) => { e.preventDefault(); EM.signOutName(); openGate(); };
+  function greet() {
+    const n = EM.currentName();
+    document.getElementById("hiName").textContent = n;
+    document.getElementById("switch").hidden = false;
+    document.getElementById("switch").textContent = `🔄 Not ${n}? Switch`;
+    document.title = `Hi ${n} · Grade 5 Term 1 Prep`;
+    render();
+  }
+
+  function render() {
+  const all = EM.attempts().filter((a) => !a.name || a.name === EM.currentName());
   document.getElementById("subjects").innerHTML = Object.entries(EM.SUBJECTS).map(([id, s]) => {
     const mine = all.filter((a) => a.subject === id);
     const best = EM.best(mine);
@@ -60,6 +106,8 @@
     ["🏆", all.length ? EM.best(all) + "%" : "–", "Best score"],
   ];
   document.getElementById("stats").innerHTML = tiles.map(([i, n, l]) => `<div class="card tile"><div style="font-size:1.6rem">${i}</div><b>${n}</b><span>${l}</span></div>`).join("");
+  }
+  if (EM.currentName()) greet(); else openGate();
 </script>
 </body>
 </html>

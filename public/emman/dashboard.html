@@ -39,7 +39,7 @@
     .empty .big { font-size: 3.2rem; }
     .sheet { position: fixed; inset: 0; background: rgba(36,31,61,.45); display: none; align-items: flex-end; justify-content: center; z-index: 20; }
     .sheet.open { display: flex; }
-    .sheet .panel { background: #fff; width: min(900px, 100%); max-height: 88vh; overflow: auto; border-radius: 30px 30px 0 0; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); }
+    .sheet .panel { background: #fff; width: min(900px, 100%); max-height: 88vh; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; border-radius: 30px 30px 0 0; padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); }
   </style>
 </head>
 <body>
@@ -64,7 +64,7 @@
 const $ = (id) => document.getElementById(id);
 const SUBJ = EM.SUBJECTS;
 let tab = (location.hash || "#all").slice(1);
-let who = "";   // "" = everyone on this iPad
+let who = EM.currentName();   // starts on the current student; "" = everyone on this iPad
 if (tab !== "all" && !SUBJ[tab]) tab = "all";
 
 function renderTabs() {
