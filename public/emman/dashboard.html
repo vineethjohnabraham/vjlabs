@@ -54,6 +54,7 @@
       <p>Every paper you've finished on this iPad, and the topics to practise next.</p>
     </section>
     <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="who" style="margin-top:10px"></div>
     <div id="body"></div>
     <footer class="foot"><button class="btn ghost" id="reset">🗑️ Clear all scores on this iPad</button></footer>
   </div>
@@ -63,6 +64,7 @@
 const $ = (id) => document.getElementById(id);
 const SUBJ = EM.SUBJECTS;
 let tab = (location.hash || "#all").slice(1);
+let who = "";   // "" = everyone on this iPad
 if (tab !== "all" && !SUBJ[tab]) tab = "all";
 
 function renderTabs() {
@@ -88,9 +90,16 @@ function sectionStats(list) {
 }
 const pillColor = (p) => p >= 80 ? "var(--good)" : p >= 50 ? "var(--warn)" : "var(--bad)";
 
+function renderWho() {
+  const names = [...new Set(EM.attempts().map((a) => a.name).filter(Boolean))];
+  $("who").innerHTML = names.length > 1 ? [["", "👥 Everyone"], ...names.map((n) => [n, "🙋 " + EM.esc(n)])]
+    .map(([v, l]) => `<button data-w="${EM.esc(v)}" class="${who === v ? "on" : ""}">${l}</button>`).join("") : "";
+}
+$("who").onclick = (e) => { const b = e.target.closest("[data-w]"); if (!b) return; who = b.dataset.w; render(); };
+
 function render() {
-  renderTabs();
-  const all = EM.attempts().filter((a) => tab === "all" || a.subject === tab).sort((a, b) => b.date.localeCompare(a.date));
+  renderTabs(); renderWho();
+  const all = EM.attempts().filter((a) => (tab === "all" || a.subject === tab) && (!who || a.name === who)).sort((a, b) => b.date.localeCompare(a.date));
   if (!all.length) {
     $("body").innerHTML = `<div class="card empty"><div class="big">🚀</div><h2>No papers finished yet</h2><p class="muted">Finish a paper and your scores and study tips will appear here.</p><a class="btn primary" href="${tab === "all" ? "./" : "subject.html?s=" + tab}">Start a paper</a></div>`;
     return;
@@ -153,7 +162,7 @@ function render() {
   h += `<h2 class="section-title">🗂️ All attempts</h2><div class="card" style="overflow-x:auto"><table>
     <tr><th>Date</th><th>Paper</th><th>Score</th><th>Time</th></tr>
     ${all.map((a) => `<tr class="att" data-id="${a.id}"><td>${EM.fmtDate(a.date)}<br><small class="muted">${EM.fmtTime(a.date)}</small></td>
-      <td>${SUBJ[a.subject].icon} ${EM.esc(a.paperTitle)}</td>
+      <td>${SUBJ[a.subject].icon} ${EM.esc(a.paperTitle)}${a.name ? `<br><small class="muted">🙋 ${EM.esc(a.name)}</small>` : ""}</td>
       <td><span class="score-pill" style="background:${pillColor(a.pct)}">${a.pct}%</span> <small class="muted">${a.score}/${a.total}</small></td>
       <td>${EM.fmtDur(a.durationSec || 0)}</td></tr>`).join("")}
   </table><p class="muted" style="margin:10px 0 0">Tap an attempt to see its answers.</p></div>`;

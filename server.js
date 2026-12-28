@@ -1028,6 +1028,9 @@ app.get("/api/blogs/:kind", async (req, res) => {
   res.json(data);
 });
 
+// ---- Emman Grade 5 prep: who attempted papers (lib/emman-api.js) ----
+require("./lib/emman-api")(app, { DATA_DIR, readJson, writeJson, requireApi, requireSuperadmin, throttle });
+
 // ---- static site ----
 // Books and Idea2PoC now live inside the About VJ page
 app.get(["/books", "/books.html"], (req, res) => res.redirect(301, "/about.html#books"));

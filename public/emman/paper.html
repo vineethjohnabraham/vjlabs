@@ -66,6 +66,9 @@
     .intro h1 { margin: 8px 0; font-size: clamp(1.8rem, 4.5vw, 2.6rem); }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 16px 0 24px; }
     .chips span { background: #f1edff; color: var(--c); padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: .9rem; }
+    .chips button { min-height: 48px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--line); background: #fff; font: 800 1rem var(--font); cursor: pointer; }
+    .chips button:active { transform: scale(.96); }
+    #nameInput:focus { border-color: var(--c) !important; }
     .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .ring { --p: 0; width: 210px; height: 210px; border-radius: 50%; margin: 6px auto 16px; display: grid; place-items: center;
       background: conic-gradient(var(--rc, var(--good)) calc(var(--p) * 1%), #efeafd 0); }
@@ -100,6 +103,15 @@
   <div class="sheet" id="passageSheet"><div class="panel">
     <div class="head"><h2>📖 Reading passage</h2><button class="btn ghost" data-close>Close ✕</button></div>
     <div class="passage" id="passageText"></div>
+  </div></div>
+  <div class="sheet" id="nameSheet"><div class="panel" style="text-align:center">
+    <div style="font-size:3rem">🙋</div>
+    <h2 style="margin:6px 0">Who's answering?</h2>
+    <p class="muted" style="margin-top:0">Type your name so your teacher can see your score.</p>
+    <div class="chips" id="nameChips"></div>
+    <input id="nameInput" maxlength="40" autocomplete="name" autocapitalize="words" placeholder="Your name" style="width:min(420px,100%);min-height:60px;font:800 1.3rem var(--font);text-align:center;border-radius:20px;border:3px solid var(--line);padding:0 18px;outline:none">
+    <p class="muted" id="nameErr" style="color:var(--bad);font-weight:800;min-height:1.4em"></p>
+    <div class="row"><button class="btn go" id="nameGo" style="min-width:220px">✓ See my score</button></div>
   </div></div>
   <div class="sheet" id="gridSheet"><div class="panel">
     <div class="head"><h2>🔢 Jump to a question</h2><button class="btn ghost" data-close>Close ✕</button></div>
@@ -174,10 +186,12 @@ function start(saved) {
   st = saved && saved.order && saved.order.length === Q.length ? saved : {
     startedAt: new Date().toISOString(), elapsed: 0, current: 0, answers: {},
     order: Q.map((q) => shuffle(q.o.length)),
+    qtime: {},   // seconds spent on each question
   };
   $("navbar").hidden = false;
   clearInterval(timerId);
-  timerId = setInterval(() => { st.elapsed++; const t = $("timer"); if (t) t.textContent = clock(st.elapsed); if (st.elapsed % 10 === 0) persist(); }, 1000);
+  st.qtime ||= {};
+  timerId = setInterval(() => { if (document.hidden) return; st.elapsed++; st.qtime[st.current] = (st.qtime[st.current] || 0) + 1; const t = $("timer"); if (t) t.textContent = clock(st.elapsed); if (st.elapsed % 10 === 0) persist(); }, 1000);
   show(st.current || 0);
 }
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -243,6 +257,28 @@ function finish() {
     const first = Q.findIndex((_, i) => st.answers[i] === undefined);
     return show(first);
   }
+  askName((name) => record(name));
+}
+// Ask who is answering (names used before on this iPad are one tap away)
+function askName(done) {
+  const prev = EM.names();
+  $("nameChips").innerHTML = prev.map((n) => `<button type="button" data-n="${EM.esc(n)}">${EM.esc(n)}</button>`).join("");
+  $("nameInput").value = prev[0] || "";
+  $("nameErr").textContent = "";
+  $("nameSheet").classList.add("open");
+  setTimeout(() => $("nameInput").focus(), 200);
+  const go = () => {
+    const n = $("nameInput").value.trim().replace(/\s+/g, " ");
+    if (n.length < 2) { $("nameErr").textContent = "Please type your name."; return; }
+    $("nameSheet").classList.remove("open");
+    EM.rememberName(n);
+    done(n);
+  };
+  $("nameChips").onclick = (e) => { const b = e.target.closest("[data-n]"); if (b) { $("nameInput").value = b.dataset.n; go(); } };
+  $("nameGo").onclick = go;
+  $("nameInput").onkeydown = (e) => { if (e.key === "Enter") go(); };
+}
+function record(name) {
   clearInterval(timerId);
   const sections = {}, answers = [];
   let score = 0;
@@ -250,18 +286,20 @@ function finish() {
     const pick = st.answers[i];
     const ok = pick === q.a;
     if (ok) score++;
-    (sections[q.sec] ||= { right: 0, total: 0 }).total++;
+    (sections[q.sec] ||= { right: 0, total: 0, time: 0 }).total++;
+    sections[q.sec].time += st.qtime[i] || 0;
     if (ok) sections[q.sec].right++;
     answers.push({
-      qid: q.qid, sec: q.sec, q: q.q, options: q.o, picked: pick === undefined ? null : q.o[pick], correct: q.o[q.a], ok, e: q.e,
+      qid: q.qid, sec: q.sec, q: q.q, options: q.o, picked: pick === undefined ? null : q.o[pick], correct: q.o[q.a], ok, e: q.e, time: st.qtime[i] || 0,
       ...(q.audio ? { audio: q.audio } : {}), ...(q.passage ? { passageHtml: q.passageHtml || paper.passage } : {}),
     });
   });
   const attempt = {
-    id: Date.now().toString(36), subject: subjectId, paperId: meta.id, paperTitle: meta.title, mode,
+    id: Date.now().toString(36), name, startedAt: st.startedAt, subject: subjectId, paperId: meta.id, paperTitle: meta.title, mode,
     date: new Date().toISOString(), durationSec: st.elapsed, score, total: Q.length, pct: Math.round(score / Q.length * 100), sections, answers,
   };
   EM.saveAttempt(attempt);
+  EM.sendAttempt(attempt);   // shows on /emman/admin (queued if offline)
   EM.setProgress(subjectId, progressKey(), null);
   $("navbar").hidden = true;
   results(attempt);
@@ -277,6 +315,7 @@ function results(a) {
   <div class="bar-top"><a class="x" href="subject.html?s=${subjectId}" style="display:grid;place-items:center;text-decoration:none">✕</a><span class="title">${EM.esc(meta.title)}</span></div>
   <div class="card intro">
     <h1>${emoji} ${EM.esc(msg)}</h1>
+    <p style="font-weight:800;margin:0">Well done, ${EM.esc(a.name)}!</p>
     <div class="ring" style="--p:${a.pct};--rc:${color}"><div><div><b>${a.pct}%</b><span>${a.score} / ${a.total}</span></div></div></div>
     <p class="muted" style="font-weight:700">⏱️ ${EM.fmtDur(a.durationSec)} · ${wrong} to review</p>
     <div class="row">
@@ -287,7 +326,7 @@ function results(a) {
   </div>
   ${weak.length ? `<h2 class="section-title">📚 Study these next</h2><div class="grid">${weak.map((s) => `<div class="card" style="border-left:8px solid var(--bad)"><b style="font-size:1.15rem">${EM.esc(s.name)}</b><p class="muted" style="margin:4px 0 0">${s.right} of ${s.total} right (${s.pct}%)</p></div>`).join("")}</div>` : `<h2 class="section-title">🌟 Strong in every section!</h2>`}
   <h2 class="section-title">📊 Score by section</h2>
-  <div class="card">${secs.map((s) => `<div class="secrow"><b>${EM.esc(s.name)}</b><span class="sc">${s.right}/${s.total}</span><div class="bar"><i class="${EM.level(s.pct)}" style="width:${s.pct}%"></i></div></div>`).join("")}</div>
+  <div class="card">${secs.map((s) => `<div class="secrow"><b>${EM.esc(s.name)} <small class="muted" style="font-weight:700">· ⏱️ ${EM.fmtDur(s.time || 0)}</small></b><span class="sc">${s.right}/${s.total}</span><div class="bar"><i class="${EM.level(s.pct)}" style="width:${s.pct}%"></i></div></div>`).join("")}</div>
   <h2 class="section-title" id="revTitle">📝 Answers</h2>
   <div class="filter"><button data-f="wrong" class="on">Mistakes (${wrong})</button><button data-f="all">All (${a.total})</button></div>
   <div class="review" id="review"></div>`;
@@ -297,7 +336,7 @@ function results(a) {
       <span class="sec">${EM.esc(r.sec)}</span>
       <p style="margin:0;font-weight:800;font-size:1.1rem">${r.n}. ${r.q}</p>
       <p class="ans">${r.ok ? `<span class="c">✔ ${r.correct}</span>` : `<span class="y">✘ ${r.picked === null ? "Not answered" : "You chose: " + r.picked}</span><br><span class="c">✔ Correct: ${r.correct}</span>`}</p>
-      <p class="why">💡 ${r.e}</p></div>`).join("") : `<div class="card soon"><div class="big">🎉</div><h2>No mistakes!</h2></div>`;
+      <p class="why">💡 ${r.e}</p><p class="muted" style="margin:6px 0 0;font-weight:700">⏱️ ${EM.fmtDur(r.time || 0)} on this question</p></div>`).join("") : `<div class="card soon"><div class="big">🎉</div><h2>No mistakes!</h2></div>`;
   };
   renderReview("wrong");
   document.querySelectorAll(".filter button").forEach((b) => b.onclick = () => { document.querySelectorAll(".filter button").forEach((x) => x.classList.toggle("on", x === b)); renderReview(b.dataset.f); });
