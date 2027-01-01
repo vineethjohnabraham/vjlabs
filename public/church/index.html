@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0c10">
+  <title>Church · Calendar &amp; Sermons 2027 · VJLabs</title>
+  <meta name="description" content="Church calendar 2027 for the Malankara Jacobite Syriac Orthodox Church: feasts, fasts, Holy Week and Sunday sermons.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="church.css">
+  <script src="calendar-2027.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="topnav"><a href="/">VJLabs</a><a class="pill" href="#calendar">📅 Calendar 2027</a></nav>
+      <!-- Syriac budded cross -->
+      <svg class="cross" viewBox="0 0 100 100" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a6"/><stop offset=".5" stop-color="#d7b45c"/><stop offset="1" stop-color="#b48a2c"/></linearGradient></defs>
+        <g fill="url(#g)">
+          <rect x="45" y="14" width="10" height="72" rx="3"/><rect x="14" y="45" width="72" height="10" rx="3"/>
+          <circle cx="50" cy="10" r="6"/><circle cx="43" cy="15" r="4"/><circle cx="57" cy="15" r="4"/>
+          <circle cx="50" cy="90" r="6"/><circle cx="43" cy="85" r="4"/><circle cx="57" cy="85" r="4"/>
+          <circle cx="10" cy="50" r="6"/><circle cx="15" cy="43" r="4"/><circle cx="15" cy="57" r="4"/>
+          <circle cx="90" cy="50" r="6"/><circle cx="85" cy="43" r="4"/><circle cx="85" cy="57" r="4"/>
+          <circle cx="50" cy="50" r="9" fill="none" stroke="url(#g)" stroke-width="3"/>
+        </g>
+      </svg>
+      <p class="greet syr" lang="syc">ܫܠܡܐ ܥܡܟܘܢ</p>
+      <p class="greet-en">Shlomo ʿamkhun · Peace be with you</p>
+      <h1>Church<span>Calendar &amp; Sermons · 2027</span></h1>
+      <p class="verse">“I was glad when they said unto me, Let us go into the house of the Lord.”<small>Psalm 122:1</small></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="now" id="now"></section>
+
+    <div class="sec-head" id="calendar">
+      <div class="divider">✠</div>
+      <h2>Church Calendar 2027</h2>
+      <p>Feasts, fasts and Holy Week for the Malankara Jacobite Syriac Orthodox Church, with a sermon for every Sunday of the year.</p>
+    </div>
+  </main>
+
+  <div class="controls">
+    <div class="wrap">
+      <div class="chips" id="chips"></div>
+      <div class="months" id="months"></div>
+    </div>
+  </div>
+
+  <main class="wrap" id="cal"></main>
+
+  <footer class="foot wrap">
+    <p class="syr" lang="syc">ܒܫܠܡܐ ܕܡܪܝܐ</p>
+    <p style="margin-top:-8px;font-style:italic">Bashlomo d’Moryo · In the peace of the Lord</p>
+    <p>Dates follow the Gregorian calendar as observed by the Malankara Jacobite Syriac Orthodox Church in India (Easter 2027: 28 March). Please confirm local observances with your parish calendar.</p>
+    <p><a href="/">← VJLabs</a></p>
+  </footer>
+
+<script>
+(() => {
+  const C = window.CHURCH_2027;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const D = (iso) => new Date(iso + "T00:00:00");
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const today = iso(new Date());
+  const long = (s) => D(s).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const short = (s) => D(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const SYR_MONTHS = ["ܟܢܘܢ ܐܚܪܝ", "ܫܒܛ", "ܐܕܪ", "ܢܝܣܢ", "ܐܝܪ", "ܚܙܝܪܢ", "ܬܡܘܙ", "ܐܒ", "ܐܝܠܘܠ", "ܬܫܪܝ ܩܕܝܡ", "ܬܫܪܝ ܐܚܪܝ", "ܟܢܘܢ ܩܕܝܡ"];
+  const TYPE = { lord: "Feast of our Lord", feast: "Feast", saint: "Saint", fast: "Fast", holyweek: "Holy Week" };
+
+  // every Sunday of the year, with its sermon (if any)
+  const sundays = [];
+  for (let d = new Date(C.year, 0, 1); d.getFullYear() === C.year; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) sundays.push(iso(d));
+
+  // build one list of days
+  const days = new Map();
+  const dayOf = (k) => days.get(k) || days.set(k, { date: k, events: [], sunday: false }).get(k);
+  C.events.forEach((e) => dayOf(e.date).events.push(e));
+  sundays.forEach((s) => { dayOf(s).sunday = true; });
+  const list = [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
+
+  // ---------- this week ----------
+  const nextSun = sundays.find((s) => s >= today) || sundays[sundays.length - 1];
+  const nextEvent = C.events.find((e) => e.date >= today && e.type !== "fast") || null;
+  const season = C.events.find((e) => e.type === "fast" && e.end && e.date <= today && today <= e.end);
+  const upcomingFast = C.events.find((e) => e.type === "fast" && e.date > today);
+  const serm = C.sermons[nextSun];
+  let seasonCard;
+  if (season) {
+    const total = (D(season.end) - D(season.date)) / 864e5 + 1, n = (D(today) - D(season.date)) / 864e5 + 1;
+    seasonCard = `<div class="card season"><span class="lbl">Now observing</span><h3>${esc(season.title)}</h3><p>Day ${n} of ${total} · until ${short(season.end)}</p><div class="bar"><i style="width:${n / total * 100}%"></i></div></div>`;
+  } else if (upcomingFast) {
+    const inDays = Math.round((D(upcomingFast.date) - D(today)) / 864e5);
+    seasonCard = `<div class="card season"><span class="lbl">Next fast</span><h3>${esc(upcomingFast.title)}</h3><p>Begins ${long(upcomingFast.date)} · in ${inDays} day${inDays === 1 ? "" : "s"}</p></div>`;
+  } else seasonCard = `<div class="card season"><span class="lbl">Season</span><h3>Ordinary time</h3><p>No fast is being kept now.</p></div>`;
+  $("now").innerHTML = `
+    <div class="card"><span class="lbl">${nextSun === today ? "Today" : "Next Sunday"}</span><h3>${long(nextSun)}</h3>
+      <p>${serm && serm.title ? `Sermon: <b>${esc(serm.title)}</b>${serm.preacher ? " · " + esc(serm.preacher) : ""}` : "Sermon to be added"}</p></div>
+    <div class="card"><span class="lbl">${nextEvent && nextEvent.date === today ? "Today" : "Next feast"}</span>${nextEvent ? `<h3>${esc(nextEvent.title)}</h3><p>${long(nextEvent.date)}</p>` : `<h3>—</h3>`}</div>
+    ${seasonCard}`;
+
+  // ---------- filters + month jump ----------
+  const FILTERS = [["all", "All"], ["feasts", "✠ Feasts"], ["fast", "🕯️ Fasts"], ["holyweek", "✝ Holy Week"], ["sunday", "📖 Sundays & sermons"]];
+  let filter = "all";
+  $("chips").innerHTML = FILTERS.map(([k, l]) => `<button class="chip ${k === filter ? "on" : ""}" data-f="${k}">${l}</button>`).join("");
+  $("chips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; $("chips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b)); render(); };
+  const thisMonth = new Date().getFullYear() === C.year ? new Date().getMonth() : -1;
+  $("months").innerHTML = MONTHS.map((m, i) => `<button class="mon ${i === thisMonth ? "now-m" : ""}" data-m="${i}">${m.slice(0, 3)}</button>`).join("");
+  $("months").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) { const el = $("m" + b.dataset.m); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
+
+  const keep = (e) => filter === "all" || (filter === "feasts" && ["lord", "feast", "saint"].includes(e.type)) || e.type === filter;
+  function sermonBox(date) {
+    const s = C.sermons[date];
+    if (!s || !s.title) return `<div class="sermon"><span class="lbl">Sermon</span><div class="tba">Sermon to be added</div></div>`;
+    return `<div class="sermon"><span class="lbl">Sermon${s.preacher ? " · " + esc(s.preacher) : ""}</span><b>${esc(s.title)}</b>
+      ${s.readings ? `<div>📖 ${esc(s.readings)}</div>` : ""}${s.notes ? `<p style="margin:6px 0 0">${esc(s.notes)}</p>` : ""}
+      ${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">Listen / watch ↗</a>` : ""}</div>`;
+  }
+
+  function render() {
+    let html = "";
+    MONTHS.forEach((m, mi) => {
+      const rows = list.filter((d) => D(d.date).getMonth() === mi).map((d) => {
+        const evs = d.events.filter(keep);
+        const showSunday = d.sunday && (filter === "all" || filter === "sunday");
+        if (!evs.length && !showSunday) return "";
+        const dt = D(d.date);
+        return `<div class="card day ${d.date < today ? "past" : ""} ${d.date === today ? "today" : ""}">
+          <div class="date ${d.sunday ? "sun" : ""}"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</span></div>
+          <div>
+            ${evs.map((e) => `<div class="ev"><span class="tag ${e.type}">${TYPE[e.type]}</span>
+              <h4>${esc(e.title)}${e.syriac ? ` <span class="syr" lang="syc">${esc(e.syriac)}</span>` : ""}</h4>
+              ${e.end ? `<p>${short(e.date)} – ${short(e.end)}</p>` : ""}${e.note ? `<p>${esc(e.note)}</p>` : ""}</div>`).join("")}
+            ${showSunday ? `${evs.length ? "" : `<div class="ev"><h4>Sunday Holy Qurbono</h4></div>`}${sermonBox(d.date)}` : ""}
+          </div></div>`;
+      }).join("");
+      if (rows) html += `<section class="month" id="m${mi}"><div class="month-head"><h3>${m}</h3><span class="syr" lang="syc">${SYR_MONTHS[mi]}</span></div>${rows}</section>`;
+    });
+    $("cal").innerHTML = html || `<p class="empty">Nothing to show for this filter.</p>`;
+  }
+  render();
+  // open on the current month during the year
+  if (thisMonth >= 0 && !location.hash) setTimeout(() => { const el = $("m" + thisMonth); if (el && thisMonth > 0) el.scrollIntoView({ block: "start" }); }, 50);
+})();
+</script>
+</body>
+</html>
