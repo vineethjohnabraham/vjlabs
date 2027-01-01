@@ -4,39 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a0c10">
-  <title>Church · Calendar &amp; Sermons 2027 · VJLabs</title>
-  <meta name="description" content="Church calendar 2027 for the Malankara Jacobite Syriac Orthodox Church: feasts, fasts, Holy Week and Sunday sermons.">
+  <title>Church · Calendar, Prayers &amp; Learn Syriac · VJLabs</title>
+  <meta name="description" content="Malankara Jacobite Syriac Orthodox Church: the 2027 calendar with feasts, fasts and sermons, the seven hours of prayer with the prayer of the hour, and Learn Syriac.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="church.css?v=20270523">
-  <script src="calendar-2027.js?v=20270523"></script>
-  <script src="sermons-2027.js?v=20270523"></script>
+  <link rel="stylesheet" href="church.css?v=20271227">
+  <script src="calendar-2027.js?v=20271227"></script>
+  <script src="sermons-2027.js?v=20271227"></script>
+  <script src="prayers.js?v=20271227"></script>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
-      <nav class="topnav"><a href="/">VJLabs</a><a class="pill" href="#calendar">Calendar 2027</a></nav>
+      <nav class="topnav"><a href="/">VJLabs</a><a class="pill" href="#prayers" data-tab="prayers">Prayer of the hour</a></nav>
       <img class="medallion" src="img/cross-manarcad.webp" width="150" height="150" alt="The stone cross in front of St. Mary's Jacobite Syrian Cathedral, Manarcad">
       <p class="greet syr" lang="syc">ܫܠܡܐ ܥܡܟܘܢ</p>
       <p class="greet-en">Shlomo ʿamkhun · Peace be with you</p>
-      <h1>Church<span>Calendar &amp; Sermons · 2027</span></h1>
+      <h1>Church<span>Calendar · Prayers · Learn Syriac</span></h1>
       <p class="verse">“I was glad when they said unto me, Let us go into the house of the Lord.”<small>Psalm 122:1</small></p>
     </div>
   </header>
 
+  <nav class="tabs" aria-label="Church sections">
+    <div class="wrap tabs-in" role="tablist">
+      <a href="#calendar" data-tab="calendar" role="tab"><span aria-hidden="true">📅</span> Calendar</a>
+      <a href="#prayers" data-tab="prayers" role="tab"><span aria-hidden="true">🙏</span> Prayers</a>
+      <a href="#learn-syriac" data-tab="learn" role="tab"><span class="syr" aria-hidden="true" lang="syc">ܐ</span> Learn Syriac</a>
+    </div>
+  </nav>
+
+  <div class="tab" id="tab-calendar" role="tabpanel">
   <main class="wrap">
     <section class="card thisweek">
       <div class="tw-head"><h2>Today &amp; this week</h2><span id="weekRange"></span></div>
       <div class="today-line" id="todayLine"></div>
+      <a class="hour-line" id="hourLine" href="#prayers" data-tab="prayers"></a>
       <div class="week" id="week"></div>
     </section>
 
     <section class="now" id="now"></section>
 
 
-    <div class="sec-head" id="calendar">
+    <div class="sec-head" id="calendar-list">
       <div class="divider"><i></i></div>
       <h2>Church Calendar 2027</h2>
       <p>Feasts, fasts and Holy Week for the Malankara Jacobite Syriac Orthodox Church, with a sermon for every Sunday of the year.</p>
@@ -45,12 +56,61 @@
 
   <div class="controls">
     <div class="wrap">
+      <div class="finder" role="search">
+        <div class="qbox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="q" placeholder="Search feasts, fasts, saints, readings, sermons…" autocomplete="off" aria-label="Search special days" aria-controls="results" aria-expanded="false">
+          <div class="results" id="results" role="listbox" hidden></div>
+        </div>
+        <label class="godate"><span>Go to date</span><input type="date" id="goDate" min="2027-01-01" max="2027-12-31" aria-label="Go to a date"></label>
+      </div>
       <div class="chips" id="chips"></div>
       <div class="months" id="months"></div>
     </div>
   </div>
 
   <main class="wrap" id="cal"></main>
+  </div>
+
+  <div class="tab" id="tab-prayers" role="tabpanel" hidden>
+    <main class="wrap">
+      <div class="sec-head">
+        <div class="divider"><i></i></div>
+        <h2>Prayers</h2>
+        <p>The seven hours of prayer (Shehimo) that our Church keeps every day, and the prayers said at every hour.</p>
+      </div>
+      <section class="hour-now" id="hourNow" aria-live="polite"></section>
+      <h3 class="sub-h">The seven hours</h3>
+      <p class="sub-p">Our Church’s day begins in the evening with Ramsho. Tap an hour to read about it.</p>
+      <div class="hours" id="hours"></div>
+      <h3 class="sub-h" id="prayer-list">Prayers of every hour</h3>
+      <div class="prayers" id="prayerList"></div>
+    </main>
+  </div>
+
+  <div class="tab" id="tab-learn" role="tabpanel" hidden>
+    <main class="wrap">
+      <div class="sec-head">
+        <div class="divider"><i></i></div>
+        <h2>Learn Syriac <span class="syr" lang="syc">ܠܫܢܐ ܣܘܪܝܝܐ</span></h2>
+        <p>Learn to read and pray in Syriac, the language of our liturgy: from the letters to the Psalms and the daily prayers. West Syriac (Serto) script with Syriac Orthodox pronunciation.</p>
+      </div>
+      <section class="card learn-hero">
+        <div class="lh-letters syr" lang="syc" aria-hidden="true">ܐ ܒ ܓ ܕ</div>
+        <div>
+          <h3>Syriac for children and families</h3>
+          <p>Short lessons with sound, flashcards, quizzes and letter tracing. Children win stars and unlock the next level; a few minutes a day is enough.</p>
+          <a class="btn-gold" href="/church/learn-syriac/">Start learning</a>
+        </div>
+      </section>
+      <div class="learn-cards">
+        <a class="card lcard" href="/church/learn-syriac/#/learn"><span class="li" aria-hidden="true">🌱</span><h4>Letters &amp; lessons</h4><p>From Olaph to Taw, vowels, words of our faith, greetings and holy prayers.</p></a>
+        <a class="card lcard" href="/church/learn-syriac/#/psalms"><span class="li" aria-hidden="true">📖</span><h4>Psalms</h4><p>Read the Psalms of the Shehimo line by line, with sound and pronunciation.</p></a>
+        <a class="card lcard" href="/church/learn-syriac/#/prayers"><span class="li" aria-hidden="true">⛪</span><h4>Daily prayers in Syriac</h4><p>Qaumo, the Lord’s Prayer, the Hail Mary and the hours of prayer.</p></a>
+      </div>
+      <p class="learn-note">Lessons and reading are open to everyone. Practising (flashcards, quizzes and tracing) needs a free VJ Labs account, so children’s stars are saved.</p>
+    </main>
+  </div>
 
   <section class="wrap gallery-end">
     <div class="sec-head">
@@ -65,6 +125,11 @@
       <figure><img src="img/church-malekurish.webp" alt="Inside St. George's Monastery, Malekurish" loading="lazy" width="800" height="560"><figcaption><b>St. George's Dayro</b>Malekurish</figcaption></figure>
     </section>
   </section>
+
+  <dialog id="prayerDlg" class="sermon-dlg prayer-dlg" aria-label="Prayer of the hour">
+    <button class="closebtn" id="prayerClose" aria-label="Close">Close</button>
+    <article id="prayerBody"></article>
+  </dialog>
 
   <dialog id="sermonDlg" class="sermon-dlg" aria-label="Sermon">
     <button class="closebtn" id="sermonClose" aria-label="Close">Close</button>
@@ -248,7 +313,7 @@
         if (!evs.length && !showSunday) return "";
         const dt = D(d.date);
         const titled = evs.length > 0;
-        return `<div class="card day ${d.date < today ? "past" : ""} ${d.date === today ? "today" : ""}">
+        return `<div id="d-${d.date}" class="card day ${d.date < today ? "past" : ""} ${d.date === today ? "today" : ""}">
           <div class="date ${d.sunday ? "sun" : ""}"><b>${dt.getDate()}</b><span>${wk(d.date)}</span></div>
           <div>
             ${evs.map((e) => `<div class="ev"><span class="tag ${e.type}">${TYPE[e.type]}</span>
@@ -263,6 +328,175 @@
     $("cal").innerHTML = html || `<p class="empty">Nothing to show for this filter.</p>`;
   }
   render();
+
+  // ---------- search special days + go to date ----------
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`]/g, "").replace(/st\./g, "st").replace(/[^a-z0-9\u0700-\u074f]+/g, " ").trim();
+  const ALIAS = { christmas: "yeldo nativity", yeldo: "christmas", easter: "resurrection kyomtho", palm: "hosanna", hosanna: "palm", baptism: "denaha epiphany", epiphany: "denaha", assumption: "shunoyo", shunoyo: "assumption", cross: "sleeba sleebo", sleeba: "cross sleebo", sleebo: "cross sleeba", pentecost: "holy spirit", lent: "fast", nombu: "fast lent", ettu: "eight day", maundy: "pesaha pesaho", pesaha: "pesaho maundy", pesaho: "pesaha maundy", annunciation: "suboro", transfiguration: "koodaara tabor", mary: "theotokos", parumala: "gregorios" };
+  const index = list.map((d) => {
+    const evs = d.events, sers = sermonsOn[d.date] || [];
+    const dt = D(d.date);
+    const mo = MONTHS[dt.getMonth()], n = dt.getDate();
+    const text = [d.date, `${n} ${mo}`, `${mo} ${n}`, `${n} ${mo.slice(0, 3)}`, `${mo.slice(0, 3)} ${n}`, mo, wk(d.date), d.sunday ? "sunday" : "",
+      ...evs.flatMap((e) => [e.title, e.note, e.syriac, TYPE[e.type], ...[].concat(e.readings || [])]),
+      ...sers.flatMap((s) => [s.title, s.occasion, s.readings, "sermon"])].join(" ");
+    let t = norm(text);
+    Object.entries(ALIAS).forEach(([k, v]) => { if (t.includes(k)) t += " " + v; });
+    return { d, t };
+  });
+  const rowsFor = (items) => items.map(({ d }) => {
+    const evs = shown(d).filter((e) => e.type !== "sunday" || true);
+    const title = evs.map((e) => e.title).join(" · ") || dayName(d) || "Sunday Holy Qurbono";
+    const type = (evs.find((e) => e.type !== "sunday") || evs[0] || { type: "sunday" }).type;
+    const sers = sermonsOn[d.date] || [];
+    return `<div class="res" role="option" tabindex="-1" data-go="${d.date}">
+      <div class="rdate"><b>${D(d.date).getDate()}</b><span>${MONTHS[D(d.date).getMonth()].slice(0, 3)}</span></div>
+      <div class="rbody"><span class="tag ${type}">${TYPE[type]}</span><h5>${esc(title)}</h5>
+        ${sers.map((s) => `<button class="rser" data-sermon="${s.key}">Sermon: ${esc(s.title)}</button>`).join("")}</div></div>`;
+  }).join("");
+  const showResults = (html, label) => {
+    $("results").innerHTML = html ? `<p class="rlabel">${label}</p>${html}` : `<p class="rlabel">${label}</p><p class="none">No matching day. Try a feast, saint, season or Bible book (e.g. “Pentecost”, “St. Thomas”, “Luke 1”).</p>`;
+    $("results").hidden = false; $("q").setAttribute("aria-expanded", "true");
+  };
+  const hideResults = () => { $("results").hidden = true; $("q").setAttribute("aria-expanded", "false"); };
+  const search = () => {
+    const q = norm($("q").value);
+    if (!q) {
+      const up = index.filter(({ d }) => d.date >= today && shown(d).some(important)).slice(0, 8);
+      return showResults(rowsFor(up), "Coming special days");
+    }
+    // numbers must match as whole words in order ("luke 1" ≠ "luke 10"); plain words match the start of a word
+    const words = q.split(" ");
+    const hasNum = /\d/.test(q);
+    const re = new RegExp("(^| )" + words.join(" ") + "( |$)"); // norm() leaves only letters, digits and spaces
+    const hits = index.filter(({ t }) => hasNum ? re.test(t) : words.every((w) => (" " + t).includes(" " + w)));
+    showResults(rowsFor(hits.slice(0, 40)), hits.length ? `${hits.length} day${hits.length === 1 ? "" : "s"} found${hits.length > 40 ? " · showing 40" : ""}` : "");
+  };
+  function goTo(date) {
+    hideResults();
+    if (filter !== "all") { filter = "all"; $("chips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c.dataset.f === "all")); render(); }
+    let el = $("d-" + date), exact = !!el;
+    if (!el) { const next = list.find((d) => d.date > date && $("d-" + d.date)); if (next) el = $("d-" + next.date); }
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    if (!exact) toast(`No special observance on ${long(date)} — showing the next special day.`);
+  }
+  function toast(msg) {
+    let t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 3500);
+  }
+  $("q").addEventListener("input", search);
+  $("q").addEventListener("focus", search);
+  $("q").addEventListener("keydown", (e) => {
+    const opts = [...$("results").querySelectorAll(".res")];
+    const i = opts.indexOf(document.activeElement);
+    if (e.key === "Escape") { hideResults(); $("q").blur(); }
+    else if (e.key === "Enter" && opts[0]) { e.preventDefault(); goTo(opts[0].dataset.go); }
+    else if (e.key === "ArrowDown" && opts[0]) { e.preventDefault(); opts[0].focus(); }
+  });
+  $("results").addEventListener("keydown", (e) => {
+    const opts = [...$("results").querySelectorAll(".res")], i = opts.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (opts[i + 1] || opts[i]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); i > 0 ? opts[i - 1].focus() : $("q").focus(); }
+    else if (e.key === "Enter" && i >= 0) { e.preventDefault(); goTo(opts[i].dataset.go); }
+    else if (e.key === "Escape") { hideResults(); $("q").focus(); }
+  });
+  $("results").addEventListener("click", (e) => {
+    const s = e.target.closest("[data-sermon]"); if (s) { hideResults(); openSermon(s.dataset.sermon); return; }
+    const r = e.target.closest("[data-go]"); if (r) goTo(r.dataset.go);
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".qbox")) hideResults(); });
+  $("goDate").value = today;
+  $("goDate").addEventListener("change", () => { if (/^2027-/.test($("goDate").value)) goTo($("goDate").value); });
+
+  // ---------- prayers: the prayer of the hour ----------
+  const P = window.CHURCH_PRAYERS || { hours: [], prayers: [] };
+  const hourAt = (d) => P.hours.find((x) => d.getHours() >= x.from && d.getHours() < x.to) || P.hours[0];
+  const nextHour = (h) => P.hours[(P.hours.indexOf(h) + 1) % P.hours.length];
+  const clock = (d) => d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true });
+  let viewing = null;   // an hour the reader tapped, instead of the current one
+  function untilNext(now, nh) {
+    const t = new Date(now); t.setHours(nh.from % 24, 0, 0, 0); if (t <= now) t.setDate(t.getDate() + 1);
+    const m = Math.round((t - now) / 60000), hh = Math.floor(m / 60), mm = m % 60;
+    return (hh ? hh + " h " : "") + mm + " min";
+  }
+  function renderHours() {
+    if (!P.hours.length) return;
+    const now = new Date(), cur = hourAt(now), h = viewing || cur, nh = nextHour(cur);
+    $("hourLine").innerHTML = `<span class="hl-ic" aria-hidden="true">${cur.icon}</span><span><b>Prayer of the hour · ${esc(cur.name)}</b> <span class="syr" lang="syc">${esc(cur.syriac)}</span><br><small>${esc(cur.english)} — ${esc(cur.verse.text)} (${esc(cur.verse.ref)})</small></span><span class="hl-go">Pray →</span>`;
+    $("hourNow").innerHTML = `
+      <div class="hn-top"><span class="lbl">${h === cur ? "Prayer of the hour · now " + clock(now) : "Viewing · prayed at " + esc(h.time)}</span>
+        ${h !== cur ? `<button class="hn-back" id="hnBack">Back to now</button>` : ""}</div>
+      <div class="hn-title"><span class="hn-ic" aria-hidden="true">${h.icon}</span><div><h3>${esc(h.name)} <span class="syr" lang="syc">${esc(h.syriac)}</span></h3><p>${esc(h.english)} · ${esc(h.time)}</p></div></div>
+      <p class="hn-rem">${esc(h.remembers)}</p>
+      <blockquote>“${esc(h.verse.text)}”<cite>${esc(h.verse.ref)}</cite></blockquote>
+      <div class="hn-prayer"><span>Pray</span><p>${esc(h.prayer)}</p></div>
+      <details class="hn-order"><summary>What is prayed at ${esc(h.name)}</summary><ol>${h.order.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
+      <div class="hn-btns">${h.text ? `<button class="btn-gold" data-pray="${h.id}">Pray ${esc(h.name)} in full</button>` : `<a class="btn-gold" href="#prayer-qaumo">Pray the Qaumo</a>`}<a class="btn-line" href="/church/learn-syriac/#/prayers/${h.id}">Pray it in Syriac</a></div>
+      ${h === cur ? `<p class="hn-next">Next: <b>${esc(nh.name)}</b> at ${esc(nh.time)} · in ${untilNext(now, nh)}</p>` : ""}`;
+    if ($("hnBack")) $("hnBack").onclick = () => { viewing = null; renderHours(); };
+    $("hours").innerHTML = P.hours.slice(5).concat(P.hours.slice(0, 5)).map((x) => `<button class="hr ${x === cur ? "cur" : ""} ${x === h ? "sel" : ""}" data-hour="${x.id}">
+      <span class="hr-ic" aria-hidden="true">${x.icon}</span><b>${esc(x.name)}</b><span class="syr" lang="syc">${esc(x.syriac)}</span><small>${esc(x.english)} · ${esc(x.time)}</small>${x.text ? '<em>Full prayer</em>' : ""}${x === cur ? '<i>Now</i>' : ""}</button>`).join("");
+  }
+  $("hours").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-hour]"); if (!b) return;
+    const x = P.hours.find((y) => y.id === b.dataset.hour); viewing = x === hourAt(new Date()) ? null : x; renderHours();
+    $("hourNow").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  // a prayer line: "Leader: …", "People: …", "» instruction", "+ with the sign of the cross", "## heading", "" (gap)
+  const lineHTML = (l) => {
+    if (l === "") return `<p class="gap"></p>`;
+    if (l.startsWith("## ")) return `<h5 class="psub">${esc(l.slice(3))}</h5>`;
+    if (l.startsWith("» ")) return `<p class="rub">${esc(l.slice(2))}</p>`;
+    const m = l.match(/^(Leader|People):\s*(.*)$/);
+    const body = m ? m[2] : l, cross = body.startsWith("+ ");
+    return `<p class="${m ? m[1].toLowerCase() : ""}${cross ? " crs" : ""}">${m ? `<b>${m[1]}</b> ` : ""}${cross ? '<span class="x" aria-label="sign of the cross">✚</span> ' + esc(body.slice(2)) : esc(body)}</p>`;
+  };
+  const block = (b) => typeof b === "string" ? { id: b, ...(P.blocks || {})[b] } : b;
+  const blockHTML = (b, tag = "h4") => `<${tag}>${esc(b.title)}${b.syriac ? ` <span class="syr" lang="syc">${esc(b.syriac)}</span>` : ""}${b.note ? ` <small>${esc(b.note)}</small>` : ""}</${tag}>
+    ${b.when ? `<p class="pw">${esc(b.when)}</p>` : ""}<div class="pl">${(b.lines || []).map(lineHTML).join("")}</div>${b.source ? `<p class="ps">${esc(b.source)}</p>` : ""}`;
+  $("prayerList").innerHTML = P.prayers.map(block).filter((b) => b.lines).map((b) => `<article class="card prayer" id="prayer-${b.id}">${blockHTML(b)}</article>`).join("");
+
+  // the full order of an hour, in a reader (shared prayers after their first use fold away)
+  function openPrayer(id) {
+    const h = P.hours.find((x) => x.id === id); if (!h || !h.text) return;
+    const seen = new Set();
+    $("prayerBody").innerHTML = `<p class="s-occ">${esc(h.english)} · ${esc(h.time)}</p>
+      <h2>${h.icon} ${esc(h.name)} <span class="syr" lang="syc">${esc(h.syriac)}</span></h2>
+      <p class="pr-legend"><b>Leader</b> and <b>People</b> mark who prays each part · <span class="x">✚</span> sign of the cross</p>
+      <div class="divider"><i></i></div>
+      ${h.text.map((part) => { const b = block(part); if (!b.lines) return "";
+        if (typeof part === "string" && seen.has(part)) return `<details class="pr-sec again"><summary>${esc(b.title)}</summary>${blockHTML(b, "h3")}</details>`;
+        if (typeof part === "string") seen.add(part);
+        return `<section class="pr-sec">${blockHTML(b, "h3")}</section>`; }).join("")}
+      <p class="ps">Text from the parish prayer book.</p>`;
+    $("prayerDlg").showModal(); $("prayerDlg").scrollTop = 0;
+    history.replaceState(null, "", "#pray-" + id);
+  }
+  $("prayerClose").onclick = () => $("prayerDlg").close();
+  $("prayerDlg").addEventListener("close", () => { if (location.hash.startsWith("#pray-")) history.replaceState(null, "", "#prayers"); });
+  $("prayerDlg").addEventListener("click", (e) => { if (e.target === $("prayerDlg")) $("prayerDlg").close(); });
+  $("hourNow").addEventListener("click", (e) => { const b = e.target.closest("[data-pray]"); if (b) openPrayer(b.dataset.pray); });
+  renderHours();
+  setInterval(() => { renderHours(); }, 60000);
+
+  // ---------- section tabs: Calendar · Prayers · Learn Syriac ----------
+  const TABS = { calendar: "tab-calendar", prayers: "tab-prayers", learn: "tab-learn" };
+  const HASH = { calendar: "#calendar", prayers: "#prayers", learn: "#learn-syriac" };
+  function showTab(name, scroll) {
+    Object.entries(TABS).forEach(([k, id]) => { $(id).hidden = k !== name; });
+    document.querySelectorAll(".tabs [data-tab]").forEach((a) => { const on = a.dataset.tab === name; a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
+    if (scroll) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-tab]"); if (!a) return;
+    e.preventDefault(); history.replaceState(null, "", HASH[a.dataset.tab]); showTab(a.dataset.tab, true);
+  });
+  const tabFromHash = () => /^#pray/.test(location.hash) ? "prayers" : location.hash === "#learn-syriac" ? "learn" : "calendar";
+  showTab(tabFromHash(), false);
+  if (/^#prayer-/.test(location.hash) && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
+  { const pm = location.hash.match(/^#pray-(\w+)$/); if (pm) openPrayer(pm[1]); }
+  window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#sermon-")) showTab(tabFromHash(), false); });
 
   // open a shared sermon link (#sermon-2027-01-17)
   const m = location.hash.match(/^#sermon-(.+)$/);

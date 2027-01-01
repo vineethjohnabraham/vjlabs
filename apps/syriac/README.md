@@ -4,13 +4,13 @@ A kid-friendly website for learning Syriac in the **West Syriac (Serto)** script
 
 ## Run it
 
-This app is part of the VJ Labs site. It is listed on the **Idea2PoC** tab, and the main `server.js` mounts it at **`/apps/syriac/`**. Start VJ Labs from the repository root:
+This app is part of the VJ Labs site. It is the **Learn Syriac** section of the Church page, and the main `server.js` mounts it at **`/church/learn-syriac/`** (old `/apps/syriac/` links redirect there). Start VJ Labs from the repository root:
 
 ```powershell
 npm start
 ```
 
-Then open http://localhost:3000/apps/syriac/.
+Then open http://localhost:3000/church/learn-syriac/.
 
 To work on it by itself, run `node apps/syriac/server.js` and open http://localhost:3100/.
 
@@ -83,7 +83,7 @@ All lessons are in [`data/curriculum.js`](data/curriculum.js). Each item needs `
 ## Project layout
 
 ```
-app.js               Mountable Express app + JSON API (used by VJ Labs at /apps/syriac/)
+app.js               Mountable Express app + JSON API (used by VJ Labs at /church/learn-syriac/)
 server.js            Runs app.js on its own for development (port 3100)
 data/shhimo.js       Daily Prayers: the seven hours and the prayer chapters
 data/psalms.json     Psalms (built by scripts/build-psalms.js)

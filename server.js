@@ -1047,7 +1047,7 @@ app.get("/api/health", (req, res) => res.json({
   // packages from package.json that aren't installed (fix: Run NPM Install)
   missingPackages: Object.keys(require("./package.json").dependencies).filter((m) => { try { require.resolve(m); return false; } catch { return true; } }),
 }));
-// ---- Syriac for Kids (Idea2PoC app, apps/syriac) ----
+// ---- Learn Syriac (Syriac for Kids, apps/syriac) — part of the Church page at /church/learn-syriac/ ----
 // Lessons, Psalms and Daily Prayers in Syriac. It uses the same accounts as the Microtools: anyone can
 // read the lessons, but practising (Flashcards, Quiz, Trace) needs a signed-in account that has the
 // "syriac" tool (picked at sign-up and granted by the superadmin, like any Microtool). Learners' stars
@@ -1057,7 +1057,11 @@ const syriacUser = async (req) => {
   if (dbStatus !== "ok" && users.kind !== "file") return null;   // database down: treat as signed out
   return currentUser(req);
 };
-app.use("/apps/syriac", require("./apps/syriac/app")({
+// It used to live at /apps/syriac/ — keep old links and bookmarks working.
+app.use("/apps/syriac", (req, res) => res.redirect(301, "/church/learn-syriac" + (req.url === "/" ? "/" : req.url)));
+// (the app uses relative links, so it needs the trailing slash)
+app.use("/church/learn-syriac", (req, res, next) => (req.originalUrl.split("?")[0] === "/church/learn-syriac" ? res.redirect(301, "/church/learn-syriac/") : next()));
+app.use("/church/learn-syriac", require("./apps/syriac/app")({
   audioDir: path.join(DATA_DIR, "syriac-audio"),
   isTeacher: async (req) => isSuperadmin(await syriacUser(req)),
   account: {

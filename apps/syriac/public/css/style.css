@@ -493,3 +493,6 @@ main.wide { max-width: none; padding: 0; }
 .lock-icon { font-size: 3.5rem; }
 .lock-steps { text-align: left; color: var(--ink); line-height: 1.7; margin: 6px 0; }
 @media (max-width: 600px) { .acct-name { display: none; } .acct-btn { padding: 5px 12px; font-size: .85rem; } }
+
+/* Link back to the Church page (stays visible on phones) */
+.top-link.church-link { display: inline; color: var(--primary); }

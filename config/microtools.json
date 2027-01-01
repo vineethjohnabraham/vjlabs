@@ -50,10 +50,10 @@
   },
   {
     "id": "syriac",
-    "name": "Syriac for Kids",
+    "name": "Learn Syriac (Church)",
     "icon": "✝️",
     "desc": "Learn Syriac from the letters to the Psalms and daily prayers. Lessons are open to all; practice (flashcards, quizzes, tracing) needs this tool.",
-    "url": "/apps/syriac/"
+    "url": "/church/learn-syriac/"
   },
   {
     "id": "build-a-tool",
