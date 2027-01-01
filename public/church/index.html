@@ -27,12 +27,13 @@
   </header>
 
   <main class="wrap">
-    <section class="now" id="now"></section>
-
     <section class="card thisweek">
-      <div class="tw-head"><h2>This week</h2><span id="weekRange"></span></div>
+      <div class="tw-head"><h2>Today &amp; this week</h2><span id="weekRange"></span></div>
+      <div class="today-line" id="todayLine"></div>
       <div class="week" id="week"></div>
     </section>
+
+    <section class="now" id="now"></section>
 
 
     <div class="sec-head" id="calendar">
@@ -173,7 +174,7 @@
 
   // ---------- top: next Sunday, next important day, season ----------
   const nextSun = sundays.find((s) => s >= today) || sundays[sundays.length - 1];
-  const nextImp = C.events.filter((e) => e.date >= today && important(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const nextImp = C.events.filter((e) => e.date > today && important(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
   const impSameDay = nextImp ? C.events.filter((e) => e.date === nextImp.date && important(e)) : [];
   const season = C.events.find((e) => e.type === "fast" && e.end && e.date <= today && today <= e.end);
   const upcomingFast = C.events.find((e) => e.type === "fast" && e.end && e.date > today);
@@ -194,13 +195,16 @@
       ${readingsOf(sunDay).map((r) => `<p class="rd">${esc(r)}</p>`).join("")}
       ${sermonBtns(nextSun) || `<p>Sermon to be added</p>`}</div></div>
     <div class="card photo"><img src="img/perunnal-manarcad.webp" alt="Perunnal lights at Manarcad Cathedral" width="700" height="460"><div class="in">
-      <span class="lbl">${nextImp ? (when(nextImp.date) || "Next important day") + " · " + long(nextImp.date) : "Next important day"}</span>
+      <span class="lbl">${nextImp ? (when(nextImp.date) || "Coming feast / fast") + " · " + long(nextImp.date) : "Coming feast / fast"}</span>
       ${nextImp ? impSameDay.map((e) => `<h3>${esc(e.title)}</h3>${e.readings ? `<p class="rd">${esc(e.readings)}</p>` : ""}`).join("") + sermonBtns(nextImp.date) : `<h3>—</h3>`}</div></div>
     ${seasonCard}`;
 
   // ---------- this week (Sunday to Saturday) ----------
   const weekStart = addDays(today, -D(today).getDay());
   const week = [...Array(7)].map((_, i) => addDays(weekStart, i));
+  { const td = days.get(today) || { date: today, events: [], sunday: D(today).getDay() === 0 };
+    const tn = [dayName(td), ...shown(td).filter((e) => e.type !== "sunday").map((e) => e.title)].filter(Boolean);
+    $("todayLine").innerHTML = `<span class="lbl">Today · ${long(today)}</span><b>${esc(tn.join(" · ") || "No special observance")}</b>${season ? `<em>${esc(season.title)}</em>` : ""}`; }
   $("weekRange").textContent = `${short(week[0])} – ${short(week[6])}`;
   $("week").innerHTML = week.map((d) => {
     const day = days.get(d) || { date: d, events: [], sunday: D(d).getDay() === 0 };

@@ -55,7 +55,7 @@ a { color: var(--wine-2); }
 .divider i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--gold); display: block; }
 
 /* ---------- this week ---------- */
-.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: -40px; position: relative; z-index: 2; }
+.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
 @media (max-width: 820px) { .now { grid-template-columns: 1fr; } }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 18px 40px -26px rgba(91, 15, 30, .45); }
 .now .card { padding: 20px 22px; }
@@ -134,7 +134,11 @@ footer.foot .syr { color: var(--gold); font-size: 1.4rem; }
 @media (max-width: 560px) { .day { grid-template-columns: 58px 1fr; gap: 12px; padding: 12px; } .date b { font-size: 1.6rem; } }
 
 /* ---------- this week ---------- */
-.thisweek { margin-top: 22px; padding: 22px; }
+.thisweek { margin-top: -40px; position: relative; z-index: 2; padding: 22px; }
+.today-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; background: linear-gradient(135deg, var(--wine), var(--wine-2)); color: var(--ivory); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+.today-line .lbl { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--gold-2); }
+.today-line b { font-family: var(--serif); font-size: 1.35rem; }
+.today-line em { font-style: normal; font-size: .9rem; opacity: .85; }
 .tw-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin-bottom: 14px; }
 .tw-head h2 { font-family: var(--serif); font-size: 2rem; margin: 0; color: var(--wine); }
 .tw-head span { color: var(--muted); font-weight: 600; }
