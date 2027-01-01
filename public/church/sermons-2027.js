@@ -2032,5 +2032,718 @@ window.SERMONS_2027 = {
   "conclusion": "The stone is rolled away and death is defeated. Christ sends us, like the women, to tell the good news, and He gives us His peace, which the world cannot give or take away. Let us live as Easter people: full of hope, eager to share His joy, and at peace with God and one another.",
   "takeaway": "Christ is risen: death is defeated, the news is ours to share, and His peace is ours to keep.",
   "prayer": "O risen Lord Jesus Christ, who trampled down death by Your death and rose in glory on the third day, fill our hearts with the joy of Your Resurrection. Roll away every stone that weighs us down, make us bold messengers of Your good news, and give us Your peace, that we may rise with You on the last day. Glory to You, with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-04-04": {
+  "date": "2027-04-04",
+  "title": "My Lord and My God",
+  "occasion": "New Sunday · 1st Sunday after Easter",
+  "readings": "St. John 20:19–31",
+  "intro": [
+   "On the evening of the Resurrection the disciples sat behind locked doors, afraid, and the risen Lord stood among them and said, “Peace be unto you” (St. John 20:19). But St. Thomas was not there. He said he would not believe unless he touched the Lord's wounds.",
+   "Eight days later Jesus came again, and this time Thomas was with them. He cried, “My Lord and my God” (St. John 20:28). For us in Malankara this is a family Gospel, because that Apostle is the father of our faith in India. We learn three things from him: the Lord seeks those who struggle to believe, the true confession of faith, and the blessing on those who believe without seeing."
+  ],
+  "points": [
+   {
+    "heading": "1. The Lord Comes for the One Who Doubts",
+    "body": [
+     "Jesus did not scold Thomas. He came back a week later, as if for Thomas alone, and said, “Reach hither thy finger, and behold my hands; and reach hither thy hand, and thrust it into my side: and be not faithless, but believing” (St. John 20:27). And notice where Thomas met Him: back among the disciples, on the first day of the week.",
+     "If you carry doubts, do not run away from the Church with them; bring them to the Holy Qurbono, to your priest, to prayer. The Lord is patient, and He comes to find us."
+    ],
+    "ot": "In Psalm 73 the psalmist almost lost his faith when he saw the wicked prospering. He writes, “When I thought to know this, it was too painful for me; Until I went into the sanctuary of God; then understood I their end” (Psalm 73:16–17). Like Thomas, he found his answer in the house of God.",
+    "nt": "When the eleven met the risen Lord on a mountain in Galilee, St. Matthew records honestly, “And when they saw him, they worshipped him: but some doubted” (St. Matthew 28:17). Jesus did not send the doubters away; He came near and spoke to them all, and sent them out together.",
+    "history": "Tradition says that the relics of St. Thomas were later brought from India to Edessa (Urhoy), a great centre of Syriac Christianity, where they were honoured with much love. St. Ephrem the Syrian wrote hymns rejoicing over the Apostle's bones, and our Church keeps 3 July as the Dukrono of St. Thomas.",
+    "life": {
+     "name": "The father of the boy with a dumb spirit",
+     "text": "A father brought his suffering son to Jesus and was told that all things are possible to him that believes. He cried out with tears, “Lord, I believe; help thou mine unbelief” (St. Mark 9:24). Jesus healed the boy. An honest, weak faith is enough for the Lord to work with."
+    }
+   },
+   {
+    "heading": "2. “My Lord and My God”",
+    "body": [
+     "The words of Thomas are the clearest confession of faith in the Gospels. He calls Jesus both Lord and God. The man who doubted most ends up confessing most, and the Church confesses the same in the Creed at every Holy Qurbono.",
+     "Say these words in your heart too. Faith is not only knowing facts about Jesus; it is bowing before Him and calling Him mine."
+    ],
+    "ot": "The psalmist prayed in a time of trouble, “Stir up thyself, and awake to my judgment, even unto my cause, my God and my Lord” (Psalm 35:23). The words Israel used to call upon the LORD, Thomas says to the risen Jesus.",
+    "nt": "St. Paul teaches that this confession saves: “That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved” (Romans 10:9).",
+    "history": "In 1547, workers digging on St. Thomas Mount near Chennai, a hill linked by tradition with the martyrdom of St. Thomas, uncovered an ancient stone cross carved with an old Persian (Pahlavi) inscription. Crosses of the same style are honoured in Kerala, such as those at Kottayam Valiyapally, and we know them as the Mar Thoma Sleeba. It is an empty cross that blossoms, confessing a Lord who died and rose again.",
+    "life": {
+     "name": "The Bereans",
+     "text": "When St. Paul preached in Berea, the people there “received the word with all readiness of mind, and searched the scriptures daily, whether those things were so” (Acts 17:11), and many of them believed. Like Thomas, they asked honest questions, and their searching ended in faith."
+    }
+   },
+   {
+    "heading": "3. Blessed Are They That Have Not Seen",
+    "body": [
+     "Jesus said, “Thomas, because thou hast seen me, thou hast believed: blessed are they that have not seen, and yet have believed” (St. John 20:29). That blessing is for us, who have received the witness of the Apostles handed down in the Church. St. John tells us why he wrote: “these are written, that ye might believe that Jesus is the Christ, the Son of God; and that believing ye might have life through his name” (St. John 20:31).",
+     "So read the Gospel at home and listen closely when it is sung in church. There the risen Lord comes to us too."
+    ],
+    "ot": "Jochebed, the mother of Moses, could not see how her baby could survive Pharaoh's order. She laid him in an ark of bulrushes among the reeds by the river (Exodus 2), trusting God with what she could not see, and God saved the child.",
+    "nt": "St. Peter writes to Christians who had never met the Lord in the flesh: “Whom having not seen, ye love; in whom, though now ye see him not, yet believing, ye rejoice with joy unspeakable and full of glory” (1 Peter 1:8).",
+    "history": "Our Church reads the Holy Scriptures in the Peshitta, the ancient Syriac translation of the Bible, one of the oldest translations in the world. For centuries scribes copied it by hand, so that people who had never seen the Lord could hear His words and believe.",
+    "life": {
+     "name": "The nobleman of Capernaum",
+     "text": "A royal official begged Jesus to come and heal his dying son. Jesus said, “Go thy way; thy son liveth. And the man believed the word that Jesus had spoken unto him, and he went his way” (St. John 4:50). At home he found that his son had been healed at that very hour."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Kite Above the Clouds",
+   "body": [
+    "A story is often told of a boy flying a kite on a grey afternoon until it disappeared into the low clouds. A man walking past asked what he was doing.",
+    "“How do you know your kite is still there?” he laughed. The boy held out the string. “I can't see it,” he said, “but I can feel it pulling.”",
+    "That is how we know the risen Lord. We cannot see Him as Thomas did, but we feel Him drawing us: in prayer, in the Holy Qurbono, in forgiveness, in the love of His people."
+   ]
+  },
+  "conclusion": "The Lord came back for Thomas and He comes back for us, doubts and all. Like Thomas, we are called to say, “My Lord and my God.” And we are blessed to believe without seeing, through the Gospel brought to our land by that same Apostle.",
+  "takeaway": "Bring your doubts to Jesus, and let them end where Thomas' ended: “My Lord and my God.”",
+  "prayer": "O risen Lord, who came to St. Thomas and showed him Your wounds, come to us also when our faith is weak. Teach us to confess You as our Lord and our God, and by the prayers of the holy Apostle Thomas, keep our Church faithful. Amen."
+ },
+ "2027-04-11": {
+  "date": "2027-04-11",
+  "title": "It Is the Lord",
+  "occasion": "1st Sunday after New Sunday · 2nd Sunday after Easter",
+  "readings": "St. John 21:1–14",
+  "intro": [
+   "After the Resurrection, seven disciples went fishing on the Sea of Tiberias and worked all night for nothing. At dawn a stranger on the shore told them to cast the net on the right side of the ship, and suddenly it was too full to draw in.",
+   "John was the first to understand: “It is the Lord” (St. John 21:7). When they reached land there was a fire of coals, with fish and bread, and Jesus said, “Come and dine” (St. John 21:12). We learn three things: without Christ our work is empty, love recognises Him, and He invites us to His table."
+  ],
+  "points": [
+   {
+    "heading": "1. All Night, and Nothing",
+    "body": [
+     "These were experienced fishermen, yet “that night they caught nothing” (St. John 21:3). One word from Jesus changed everything. Jesus had told them, “without me ye can do nothing” (St. John 15:5), and that night they learned it again.",
+     "Hard work is good, but when we leave God out we can labour all night and come home empty. Begin the day with prayer, offer your work to Him, and listen for His word. Sometimes the change He asks is small, like the other side of the boat."
+    ],
+    "ot": "The prophet Haggai told the people who were busy with their own houses while God's house lay in ruins: “Ye have sown much, and bring in little; ye eat, but ye have not enough” (Haggai 1:6).",
+    "nt": "At the very beginning, Simon had said almost the same thing: “Master, we have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net” (St. Luke 5:5).",
+    "history": "Hudson Taylor, an English missionary, founded the China Inland Mission in 1865 to carry the Gospel deep into China. He decided that the mission would not ask people for money, but would make its needs known to God in prayer. The work grew and was supplied for many years.",
+    "life": {
+     "name": "The Shunammite woman",
+     "text": "Elisha warned the woman of Shunem that a seven-year famine was coming and told her to leave her home. “And the woman arose, and did after the saying of the man of God” (2 Kings 8:2). When she returned, her house and land were given back to her. She trusted God's word and acted on it."
+    }
+   },
+   {
+    "heading": "2. Love Recognises the Lord",
+    "body": [
+     "At first “the disciples knew not that it was Jesus” (St. John 21:4). It was the disciple whom Jesus loved who saw first and said, “It is the Lord.” Love has sharp eyes. Then Peter threw himself into the sea to reach Jesus sooner. John saw first; Peter ran first.",
+     "Christ is often near us before we notice Him: in a kind word, an unexpected help, the Gospel read at church. The more we love Him, the sooner we will recognise Him."
+    ],
+    "ot": "When Hagar fled into the wilderness, the angel of the LORD met her by a spring, and “she called the name of the LORD that spake unto her, Thou God seest me” (Genesis 16:13).",
+    "nt": "The old man Simeon had waited many years. When Mary and Joseph brought the infant Jesus into the Temple, Simeon took Him in his arms and knew Him at once: “For mine eyes have seen thy salvation” (St. Luke 2:30).",
+    "history": "The English historian Bede records that St. Cuthbert, as a youth keeping sheep on the hills, saw a great light in the night sky and angels carrying a soul to heaven. He later learned that St. Aidan, the holy bishop of Lindisfarne, had died that very night in 651. Cuthbert recognised God's call, entered the monastery at Melrose, and became a much-loved monk and bishop.",
+    "life": {
+     "name": "Obadiah the steward",
+     "text": "Obadiah served in wicked King Ahab's palace, yet “Obadiah feared the LORD greatly” (1 Kings 18:3) and hid a hundred of the Lord's prophets in caves. When he met Elijah on the road, he knew him at once and fell on his face. A heart that loves God recognises God's servants."
+    }
+   },
+   {
+    "heading": "3. “Come and Dine”",
+    "body": [
+     "When the tired disciples came ashore, the Lord had already made a fire and prepared food. The risen Son of God cooked breakfast for fishermen! “Jesus then cometh, and taketh bread, and giveth them, and fish likewise” (St. John 21:13). And St. John notes that though there were a hundred and fifty and three great fishes, “yet was not the net broken” (St. John 21:11).",
+     "Christians have long seen in that unbroken net a picture of the Church, holding people of every kind together. And in the Holy Qurbono He still says to us, “Come and dine,” and feeds us with Himself."
+    ],
+    "ot": "The psalmist sang of the Good Shepherd who feeds His people even in hard times: “Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over” (Psalm 23:5).",
+    "nt": "On a ship about to be wrecked, after fourteen days of fear, St. Paul “took bread, and gave thanks to God in presence of them all: and when he had broken it, he began to eat. Then were they all of good cheer” (Acts 27:35–36). A meal with thanksgiving gave frightened people courage.",
+    "history": "In 563 St. Columba sailed from Ireland with twelve companions and founded a monastery on the small island of Iona, off the coast of Scotland. There the monks prayed, worked and ate together as one family, and from that community missionaries went out to bring the Gospel to Scotland and northern England.",
+    "life": {
+     "name": "Onesiphorus",
+     "text": "St. Paul wrote from prison, “The Lord give mercy unto the house of Onesiphorus; for he oft refreshed me, and was not ashamed of my chain” (2 Timothy 1:16). Like the Lord on the shore, he served a weary friend."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Plate Kept Warm",
+   "body": [
+    "Imagine a teenage boy named Rohan who stormed out of the house after a bitter argument with his parents. He walked for hours, angry, then tired, then ashamed. Near midnight he came back, expecting a lecture.",
+    "The door was open. The kitchen light was on. His mother had fallen asleep at the table, and in front of her was a plate covered with a cloth, his favourite food, kept warm on a low flame. When she woke she did not mention the argument. She simply said, “Come and eat. You must be hungry.”",
+    "Rohan never forgot that plate. The disciples who had run away when the Lord was arrested found the same on the shore: a fire lit and a meal ready. He was waiting for them, and He is waiting for us."
+   ]
+  },
+  "conclusion": "Without Christ we toil all night and catch nothing; at His word the net is full. Love teaches us to recognise Him and run to Him. And when we come, He has already prepared the table and says, “Come and dine.”",
+  "takeaway": "Without Him, nothing; at His word, a full net; at His table, everything we need.",
+  "prayer": "Lord Jesus Christ, who stood on the shore at dawn and fed Your weary disciples, bless our work with Your word, open our eyes to see You near us, and make us worthy to come to Your holy table with love. Keep us together in Your Church as one unbroken net. Amen."
+ },
+ "2027-04-18": {
+  "date": "2027-04-18",
+  "title": "Lift Up Your Eyes",
+  "occasion": "2nd Sunday after New Sunday · 3rd Sunday after Easter",
+  "readings": "St. John 4:31–38",
+  "intro": [
+   "The disciples came back from the town with food and urged Jesus, “Master, eat.” He answered, “I have meat to eat that ye know not of” (St. John 4:32).",
+   "Then He pointed to the fields and spoke of the harvest, teaching three things: doing God's will is our true food, the harvest is ready now, and in God's field we all work together."
+  ],
+  "points": [
+   {
+    "heading": "1. Food That Others Know Not Of",
+    "body": [
+     "Jesus said, “My meat is to do the will of him that sent me, and to finish his work” (St. John 4:34). The Lord was tired and hungry, yet doing His Father's will fed Him more than bread.",
+     "The world says we will be happy if we get more: more things, more likes, more success. Yet the deepest joy comes from doing what God asks: helping at home without being told, being honest when it costs us, praying when we would rather not. Try it this week, and taste this hidden food."
+    ],
+    "ot": "The psalmist speaks for every faithful heart and, in the fullest sense, for Christ: “I delight to do thy will, O my God: yea, thy law is within my heart” (Psalm 40:8).",
+    "nt": "The Epistle to the Hebrews applies those very words to the Son coming into the world: “Lo, I come (in the volume of the book it is written of me,) to do thy will, O God” (Hebrews 10:7).",
+    "history": "At the 1924 Olympic Games in Paris, the Scottish runner Eric Liddell learned that the heats of his best race, the 100 metres, were to be run on a Sunday. He withdrew rather than race on the Lord's Day, trained for the 400 metres instead, and won the gold medal. He later served in China as a missionary teacher and died in an internment camp there in 1945.",
+    "life": {
+     "name": "Epaphroditus",
+     "text": "Epaphroditus carried gifts from the Church in Philippi to St. Paul in prison and fell gravely ill while serving him. Paul wrote that “for the work of Christ he was nigh unto death, not regarding his life” (Philippians 2:30)."
+    }
+   },
+   {
+    "heading": "2. The Fields Are White Already",
+    "body": [
+     "Jesus said, “Say not ye, There are yet four months, and then cometh harvest? behold, I say unto you, Lift up your eyes, and look on the fields; for they are white already to harvest” (St. John 4:35). The harvest He means is people, ready to hear about God.",
+     "We often say, “Later”: later I will pray more, go to confession, make peace with my brother. But the Lord says: lift up your eyes, now. Someone in your class, office or family may be ready today for a kind word, an invitation to church, or a prayer."
+    ],
+    "ot": "The Book of Proverbs puts it simply: “He that gathereth in summer is a wise son: but he that sleepeth in harvest is a son that causeth shame” (Proverbs 10:5).",
+    "nt": "St. Paul urges the Corinthians not to delay: “behold, now is the accepted time; behold, now is the day of salvation” (2 Corinthians 6:2).",
+    "history": "William Carey, a poor English shoemaker, reached India in 1793. From 1800, at Serampore near Calcutta, he and his companions translated the Bible, in whole or in part, into dozens of languages of India and Asia. In 1812 a fire destroyed their printing works and many manuscripts, yet they began again at once, because the fields were waiting.",
+    "life": {
+     "name": "St. Andrew the Apostle",
+     "text": "As soon as he met Jesus, Andrew “first findeth his own brother Simon, and saith unto him, We have found the Messias” (St. John 1:41), and he brought him to Jesus. Later, when some Greeks wished to see Jesus, Andrew helped bring them too."
+    }
+   },
+   {
+    "heading": "3. One Soweth, Another Reapeth",
+    "body": [
+     "Jesus told His disciples, “I sent you to reap that whereon ye bestowed no labour: other men laboured, and ye are entered into their labours” (St. John 4:38). The prophets had sown; the Apostles would reap. And He promises “that both he that soweth and he that reapeth may rejoice together” (St. John 4:36).",
+     "This takes away both pride and discouragement. If you see fruit, remember the parents, teachers and priests who sowed before you. If you sow and see nothing, do not lose heart; someone else may reap it."
+    ],
+    "ot": "The Preacher gives wise advice to every sower: “In the morning sow thy seed, and in the evening withhold not thine hand: for thou knowest not whether shall prosper, either this or that, or whether they both shall be alike good” (Ecclesiastes 11:6).",
+    "nt": "The Epistle to the Hebrews says of the patriarchs and prophets, “These all died in faith, not having received the promises, but having seen them afar off, and were persuaded of them, and embraced them” (Hebrews 11:13).",
+    "history": "St. Boniface, a monk from the south of England, spent most of his long life carrying the Gospel to the German peoples. In 754, when he was an old man, he was martyred in Frisia while preparing to confirm new believers. He did not live to see the full harvest, but the Church he sowed grew strong across Germany.",
+    "life": {
+     "name": "Lois and Eunice",
+     "text": "St. Paul reminded Timothy of “the unfeigned faith that is in thee, which dwelt first in thy grandmother Lois, and thy mother Eunice” (2 Timothy 1:5). They sowed faith in a little boy at home; St. Paul reaped a faithful helper."
+    }
+   }
+  ],
+  "story": {
+   "title": "The First Runner",
+   "body": [
+    "Imagine a school relay race. Anjali runs the first leg with all her strength and hands the baton cleanly on. Then she stands at the side of the track, out of breath. She will not cross the finish line.",
+    "But when the last runner crosses the line first, the whole team jumps and hugs together, and Anjali is in the middle of them. Her teacher puts an arm around her and says, “You won this race too. The last runner could only finish because you started well.”",
+    "God's harvest is like that. What matters is to run our part faithfully and hand on the faith well. In the end, the sower and the reaper rejoice together."
+   ]
+  },
+  "conclusion": "Jesus found His food in doing His Father's will. He calls us to lift up our eyes and see that the harvest is ready now, not someday. And He reminds us that in His field no one works alone: we reap what others sowed, and others will reap what we sow, and all of us will rejoice together.",
+  "takeaway": "Do God's will today, look up for the harvest, and sow faithfully even if someone else reaps.",
+  "prayer": "Lord of the harvest, let doing Your will be our daily food. Open our eyes to the people around us who are ready to hear of You, and make us faithful sowers and glad reapers. Bless all who laboured before us in Your field, and grant that we may rejoice together with them in Your Kingdom. Amen."
+ },
+ "2027-04-25": {
+  "date": "2027-04-25",
+  "title": "Bread for the Life of the World",
+  "occasion": "3rd Sunday after New Sunday · 4th Sunday after Easter",
+  "readings": "St. John 6:47–58",
+  "intro": [
+   "In the synagogue at Capernaum the crowds spoke of the manna their fathers ate in the wilderness. Jesus answered, “I am that bread of life. Your fathers did eat manna in the wilderness, and are dead” (St. John 6:48–49). Then He said: “the bread that I will give is my flesh, which I will give for the life of the world” (St. John 6:51).",
+   "The Church has always heard here the mystery of the Holy Qurbono. We look at three things: the bread that gives lasting life, the abiding that comes from receiving it worthily, and the way it sends us out for the life of the world."
+  ],
+  "points": [
+   {
+    "heading": "1. Better Than Manna",
+    "body": [
+     "Manna was a true miracle, yet it fed the body one day at a time, and those who ate it still died. Jesus offers a bread of a different kind: “This is the bread which cometh down from heaven, that a man may eat thereof, and not die” (St. John 6:50). In the Holy Qurbono we receive not a sign only, but the living Lord Himself, who gives us a share in His risen life.",
+     "We eat every day; how often do we feed our souls? Let us hunger for this bread more than any other."
+    ],
+    "ot": "In the wilderness the people grew tired of God's gift and complained, “But now our soul is dried away: there is nothing at all, beside this manna, before our eyes” (Numbers 11:6). It is possible to become bored with heavenly food. We must guard against taking the Holy Mysteries for granted.",
+    "nt": "When the devil tempted the Lord to turn stones into bread, He answered, “Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God” (St. Matthew 4:4).",
+    "history": "In the fifteenth century Thomas à Kempis wrote The Imitation of Christ, one of the most widely read Christian books ever written. Its whole fourth part is about Holy Communion. It speaks of the soul's longing to receive the Lord, and urges the believer to come often, with reverence and desire, rather than carelessly.",
+    "life": {
+     "name": "Achsah, daughter of Caleb",
+     "text": "When Achsah was given land in the dry south country, she was not content. She went to her father and said, “Give me a blessing; for thou hast given me a south land; give me also springs of water” (Joshua 15:19). And he gave her the upper springs and the nether springs."
+    }
+   },
+   {
+    "heading": "2. Abide in Me",
+    "body": [
+     "Jesus said, “He that eateth my flesh, and drinketh my blood, dwelleth in me, and I in him” (St. John 6:56). Communion is the Lord coming to live in us, and we in Him. That is why our Church teaches us to prepare: to fast from the night before, to make our confession, to be reconciled with those we have hurt, and to pray the preparatory prayers. We come not because we are worthy, but because we long to be made whole.",
+     "And after we receive, stay for the thanksgiving prayers, and let the Lord who lives in you shape your words that day."
+    ],
+    "ot": "The psalmist asks, “Who shall ascend into the hill of the LORD? or who shall stand in his holy place? He that hath clean hands, and a pure heart” (Psalm 24:3–4).",
+    "nt": "St. Paul writes to the Corinthians, “But let a man examine himself, and so let him eat of that bread, and drink of that cup” (1 Corinthians 11:28). And the Lord Himself told us to leave our gift at the altar and first be reconciled with our brother (St. Matthew 5:23–24).",
+    "history": "An old tradition of the Church of Rome, recorded in a verse inscription by Pope Damasus in the fourth century, tells of a young Christian named Tarcisius who was carrying the Holy Mysteries to believers in time of persecution. Attacked by a mob, he chose to die rather than let the holy gifts be profaned.",
+    "life": {
+     "name": "St. Mary of Bethany",
+     "text": "While her sister Martha was busy serving, Mary “sat at Jesus' feet, and heard his word” (St. Luke 10:39). Jesus said, “Mary hath chosen that good part, which shall not be taken away from her” (St. Luke 10:42)."
+    }
+   },
+   {
+    "heading": "3. For the Life of the World",
+    "body": [
+     "The Lord did not give His flesh only for a few pious people. He gave it “for the life of the world”. Those who receive this bread are meant to become like it: broken and shared for others. At the end of the Holy Qurbono we are sent out in peace, carrying Christ into our homes, schools and workplaces.",
+     "So the question for us after Communion is not only, “Did I receive?” but also, “Whom will I feed?” A lonely classmate, a sick neighbour, a family struggling to pay for food: these are the places where the bread of life wants to go next."
+    ],
+    "ot": "Through His prophet, God described the fast He truly wants: “Is it not to deal thy bread to the hungry, and that thou bring the poor that are cast out to thy house?” (Isaiah 58:7).",
+    "nt": "In the early Church in Jerusalem, the Apostles saw that widows were being overlooked in the daily ministration of food. They chose seven men full of the Holy Spirit and wisdom to take care of it (Acts 6:1–6).",
+    "history": "In the third century St. Cyprian, bishop of Carthage, taught that the bread of the Holy Mysteries is made from many grains of wheat gathered and ground together into one loaf. In the same way, he said, the many members of Christ's people are made one body. The bread we receive unites us with Christ and with one another.",
+    "life": {
+     "name": "Gaius of Corinth",
+     "text": "At the end of his letter to the Romans, St. Paul sends greetings from “Gaius mine host, and of the whole church” (Romans 16:23). Gaius opened his home so that believers could gather, eat and pray together."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Bread Under the Pillow",
+   "body": [
+    "A story is often told about hungry children gathered into a shelter after a long war. Though they were now fed each day, many could not sleep, afraid there would be nothing tomorrow.",
+    "Someone had a simple idea. At bedtime each child was given a piece of bread, not to eat, but just to hold. Holding the bread, the children fell asleep peacefully. It reminded them: I have eaten today, and there will be bread tomorrow too.",
+    "The Holy Qurbono is like that bread in the hand. It feeds us today and it promises us tomorrow: “he that eateth me, even he shall live by me” (St. John 6:57)."
+   ]
+  },
+  "conclusion": "The manna fed the body for a day; Christ, the living bread, gives everlasting life. When we prepare well and receive Him, He abides in us and we in Him. And because He gave Himself for the life of the world, we who receive Him are sent out to become bread for others.",
+  "takeaway": "Come hungry, come prepared, and go out as bread for the world.",
+  "prayer": "O Christ our God, living bread come down from heaven, make us hunger for You above all things. Prepare our hearts to receive Your holy Body and Blood worthily, abide in us and let us abide in You, and send us out to share Your life with a hungry world. Amen."
+ },
+ "2027-05-02": {
+  "date": "2027-05-02",
+  "title": "Hand to the Plough",
+  "occasion": "4th Sunday after New Sunday · 5th Sunday after Easter",
+  "readings": "St. Luke 9:51–62",
+  "intro": [
+   "Today's Gospel marks a turning point. “When the time was come that he should be received up, he stedfastly set his face to go to Jerusalem” (St. Luke 9:51). The Lord knew the Cross was waiting there, and He did not turn aside. On the way, a Samaritan village refused to receive Him, and James and John wanted to call down fire from heaven on it. Then three people spoke to Him about following.",
+   "It ends with a saying every farmer understands: “No man, having put his hand to the plough, and looking back, is fit for the kingdom of God” (St. Luke 9:62). From this Gospel we learn three things: to set our faces steadfastly, to answer rejection with mercy, and to follow without looking back."
+  ],
+  "points": [
+   {
+    "heading": "1. He Set His Face",
+    "body": [
+     "The Lord chose this journey, knowing it meant suffering, because it was the Father's will and the way of our salvation. Nothing could turn Him aside.",
+     "Good intentions are easy at the start of Lent or a school year. But the Christian life is a long road. Set your face: decide that you will pray each day, keep the fasts, come to the Holy Qurbono and live honestly, and keep going when it becomes hard."
+    ],
+    "ot": "The prophet foretold the suffering Servant: “For the Lord GOD will help me; therefore shall I not be confounded: therefore have I set my face like a flint, and I know that I shall not be ashamed” (Isaiah 50:7).",
+    "nt": "The Epistle to the Hebrews tells us to keep “Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame” (Hebrews 12:2).",
+    "history": "Bartholomaeus Ziegenbalg, a young German missionary, landed at Tranquebar on the Tamil coast in 1706. He faced strong opposition and was even imprisoned for some months, yet he kept going. He learned Tamil, opened schools, and within a few years the New Testament had been translated and printed in Tamil.",
+    "life": {
+     "name": "Shiphrah and Puah",
+     "text": "Pharaoh ordered the Hebrew midwives to kill the baby boys. “But the midwives feared God, and did not as the king of Egypt commanded them, but saved the men children alive” (Exodus 1:17). They set their faces to obey God, whatever it might cost them."
+    }
+   },
+   {
+    "heading": "2. Not Fire, but Mercy",
+    "body": [
+     "When the Samaritans refused Jesus, James and John asked, “Lord, wilt thou that we command fire to come down from heaven, and consume them, even as Elias did?” (St. Luke 9:54). Jesus turned and rebuked them: “Ye know not what manner of spirit ye are of. For the Son of man is not come to destroy men's lives, but to save them” (St. Luke 9:55–56). Then they simply went to another village.",
+     "When people mock our faith or treat us unfairly, we may want to call down fire: an angry message, a cruel word. But the Spirit of Christ is a spirit of mercy, giving us strength to walk on, pray for those who hurt us, and leave judgment to God. Later, Samaria received the Gospel with great joy (Acts 8)."
+    ],
+    "ot": "Long before the Gospel, God's law of wisdom taught, “If thine enemy be hungry, give him bread to eat; and if he be thirsty, give him water to drink” (Proverbs 25:21).",
+    "nt": "St. Paul sums up Christ's way: “Be not overcome of evil, but overcome evil with good” (Romans 12:21).",
+    "history": "In October 2006 a gunman attacked a small Amish school at Nickel Mines in Pennsylvania, USA, killing five girls before taking his own life. The grieving Amish community quickly spoke words of forgiveness, went to comfort the gunman's family, and many of them attended his funeral.",
+    "life": {
+     "name": "Gamaliel",
+     "text": "When the council wanted to kill the Apostles, the respected teacher Gamaliel counselled restraint: “Refrain from these men, and let them alone: for if this counsel or this work be of men, it will come to nought: But if it be of God, ye cannot overthrow it” (Acts 5:38–39)."
+    }
+   },
+   {
+    "heading": "3. No Looking Back",
+    "body": [
+     "Three people spoke to Jesus on the road. One promised to follow Him anywhere, and Jesus warned him that “the Son of man hath not where to lay his head” (St. Luke 9:58). Another wanted first to bury his father; another wanted first to say farewell at home. The Lord taught that following Him cannot be half-hearted or postponed.",
+     "A ploughman who keeps looking over his shoulder ploughs a crooked furrow. So does a Christian who follows Jesus with one eye on old sins, old grudges or worldly comforts. Jesus does not ask us to stop loving our families, but to love Him first."
+    ],
+    "ot": "As Lot's family fled from Sodom, they were told not to look back. But “his wife looked back from behind him, and she became a pillar of salt” (Genesis 19:26). The Lord Himself later said, “Remember Lot's wife” (St. Luke 17:32).",
+    "nt": "When Jesus called the fishermen by the Sea of Galilee, “they straightway left their nets, and followed him” (St. Matthew 4:20).",
+    "history": "St. Gregorios of Parumala was made a metropolitan of our Malankara Church in 1876, while still a young man. He gave the rest of his life to prayer, fasting, teaching, and care for the poor and the sick, until he fell asleep in the Lord in 1902. Pilgrims of every faith still come to his tomb at Parumala, drawn by a life that never turned back.",
+    "life": {
+     "name": "The Prophet Elisha",
+     "text": "Elisha was ploughing with twelve yoke of oxen when Elijah cast his mantle upon him. He asked only to kiss his parents goodbye; then he slew his oxen, boiled their flesh with the wooden yokes, and fed the people. “Then he arose, and went after Elijah, and ministered unto him” (1 Kings 19:21). He burned his plough so that he could never go back."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Straight Furrow",
+   "body": [
+    "An old farming story tells of a boy learning to plough behind a pair of bullocks. His furrows wandered like a snake, because he kept looking back to see how he was doing.",
+    "His grandfather took the reins. “Pick a mark at the far end of the field,” he said, “that coconut tree there. Fix your eyes on it and don't look anywhere else.” The boy tried again, eyes on the tree, and for the first time the furrow ran straight from one end of the field to the other.",
+    "Our mark is Christ. If we keep looking back at what we have left behind, or down at how well we are doing, our lives will wander. But if we fix our eyes on Him, as He fixed His face towards Jerusalem, He will lead us straight into His Kingdom."
+   ]
+  },
+  "conclusion": "Christ set His face steadfastly towards Jerusalem and the Cross. When He was rejected, He answered with mercy, not fire. And He calls us to follow Him with our whole heart, with our hand on the plough and our eyes ahead. Let us walk with Him on that road, steady, merciful and wholehearted.",
+  "takeaway": "Set your face, show mercy, don't look back.",
+  "prayer": "Lord Jesus Christ, who set Your face to go to Jerusalem for our salvation, give us steady hearts to follow You. Fill us with Your spirit of mercy when others reject us, and keep our eyes fixed on You, so that we may never look back but plough straight until we reach Your Kingdom. Amen."
+ },
+ "2027-05-06": {
+  "date": "2027-05-06",
+  "title": "He Lifted Up His Hands and Blessed Them",
+  "occasion": "Ascension of our Lord · Thursday, fortieth day after Easter",
+  "readings": "St. Mark 16:14–20 · St. Luke 24:36–53",
+  "intro": [
+   "Forty days after His Resurrection, the Lord led His disciples out as far as Bethany. St. Luke tells us, “he lifted up his hands, and blessed them. And it came to pass, while he blessed them, he was parted from them, and carried up into heaven” (St. Luke 24:50–51). St. Mark adds that He “sat on the right hand of God” (St. Mark 16:19). The psalmist had sung long before, “God is gone up with a shout, the LORD with the sound of a trumpet” (Psalm 47:5).",
+   "Today's Gospels give us three gifts: the blessing of the ascended Lord, the command to carry His Gospel to every creature, and the joy of those who wait for His Spirit."
+  ],
+  "points": [
+   {
+    "heading": "1. Under His Blessing Hands",
+    "body": [
+     "The last thing the disciples saw of Jesus on earth was His hands raised in blessing, hands that still carried the marks of the nails. He did not leave them with a warning or a rebuke. He left them blessed. The Ascension does not mean that Christ has gone far away from us. He has taken our human nature, body and soul, into heaven, and from the right hand of the Father He still blesses His Church. In every Holy Qurbono, when the priest turns and blesses the people, we stand under those same hands."
+    ],
+    "ot": "When Aaron had finished the first sacrifices of the tabernacle, “Aaron lifted up his hand toward the people, and blessed them” (Leviticus 9:22). The high priest's blessing was only a shadow of the blessing our great High Priest gives from heaven.",
+    "nt": "The Epistle to the Hebrews tells us what the ascended Lord is doing now: “he is able also to save them to the uttermost that come unto God by him, seeing he ever liveth to make intercession for them” (Hebrews 7:25). He has not stopped caring for us; He prays for us.",
+    "history": "In the fourth century Christians built a church on the Mount of Olives to mark the place remembered for the Lord's Ascension. A small chapel still stands on the site today, a reminder that the Ascension happened in a real place, to real people.",
+    "life": {
+     "name": "Enoch",
+     "text": "Before the Flood, “Enoch walked with God: and he was not; for God took him” (Genesis 5:24). His life shows that walking with God leads to being with God. Christ's Ascension opened that road for every one of us."
+    }
+   },
+   {
+    "heading": "2. Go Ye into All the World",
+    "body": [
+     "Before He was taken up, the Lord gave His disciples work to do: “Go ye into all the world, and preach the gospel to every creature” (St. Mark 16:15). St. Luke records that repentance and forgiveness were to be preached in His name “among all nations, beginning at Jerusalem” (St. Luke 24:47). That is how it reached Malankara.",
+     "St. Mark ends by saying that they went forth and preached everywhere, “the Lord working with them”. We do not go alone. At school, at work and in our homes, the Lord who ascended works with us."
+    ],
+    "ot": "God said of His Servant, “I will also give thee for a light to the Gentiles, that thou mayest be my salvation unto the end of the earth” (Isaiah 49:6). Salvation was always meant for the whole world.",
+    "nt": "St. Paul asks how people can believe without a preacher, and answers, “How beautiful are the feet of them that preach the gospel of peace, and bring glad tidings of good things!” (Romans 10:15).",
+    "history": "Benjamin Bailey, a missionary who worked among the Malankara Christians at Kottayam in the early nineteenth century, helped prepare Malayalam printing type so the Scriptures could be printed. In 1841 the first complete Bible in Malayalam was printed at Kottayam, and ordinary families could read God's word in their own language.",
+    "life": {
+     "name": "Silas",
+     "text": "Silas travelled with St. Paul across land and sea to carry the Gospel. Beaten and locked in the stocks at Philippi, he and Paul prayed and sang praises to God at midnight (Acts 16). Those who carry the Gospel do not lose their song."
+    }
+   },
+   {
+    "heading": "3. Returning with Great Joy",
+    "body": [
+     "The disciples “worshipped him, and returned to Jerusalem with great joy: And were continually in the temple, praising and blessing God” (St. Luke 24:52–53). Their joy came from knowing that Jesus is Lord of heaven and earth, and that He had promised them power from on high. So they did not scatter. They went back, prayed together and waited for the Holy Spirit. Ascension leads us straight towards Pentecost. Let these ten days be days of prayer in our homes and in our church."
+    ],
+    "ot": "The pilgrim's song says, “I was glad when they said unto me, Let us go into the house of the LORD” (Psalm 122:1). The disciples' first response to the Ascension was to go back to the house of prayer.",
+    "nt": "St. Paul, writing from prison, says, “Rejoice in the Lord alway: and again I say, Rejoice” (Philippians 4:4). Christian joy does not depend on our circumstances but on the Lord who reigns.",
+    "history": "From early centuries Christians have prayed facing the east, and our churches are built with the altar towards the east. The angels said the Lord would come again in like manner as He went into heaven (Acts 1:11), so the Church watches for Him as people watch for the dawn.",
+    "life": {
+     "name": "Matthias",
+     "text": "In the days of waiting after the Ascension, the disciples prayed together and chose a witness to take the place of Judas; “the lot fell upon Matthias; and he was numbered with the eleven apostles” (Acts 1:26). He had followed the Lord quietly from the beginning, and his faithful waiting was rewarded."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Blessing at the Airport",
+   "body": [
+    "Imagine a girl named Anju whose father works in the Gulf. Each time his leave ends, the family goes to the airport before dawn. At the gate he puts his hands on her head and on her brother's, makes the sign of the Cross, and says, “May God keep you. I will come again.”",
+    "The first year Anju cried all the way home. But slowly she changed. She remembered his hands on her head. She spoke to him every evening on the phone, worked hard in school, and helped her mother. She knew he was working for them, and she knew he was coming back. The house was not empty; it was waiting.",
+    "That is how the Church lives after the Ascension. Christ blessed us, He works for us at the Father's right hand, and He will come again. So we go home not in tears but with great joy."
+   ]
+  },
+  "conclusion": "Our Lord ascended with His hands raised in blessing, and He still blesses and prays for us. He sent His disciples into all the world, and He works with all who carry His Gospel. And He gave them a joy that sent them back to prayer, waiting for the Holy Spirit. Let us live under His blessing, share His Gospel, and wait for Him with joy.",
+  "takeaway": "Christ has not left us; He has gone up to bless us, and He will come again.",
+  "prayer": "O Lord Jesus Christ, who ascended in glory and sat at the right hand of the Father, bless us with Your pierced hands. Make us faithful witnesses of Your Gospel, fill us with joy as we wait for Your Holy Spirit, and count us among those who will meet You when You come again. Amen."
+ },
+ "2027-05-09": {
+  "date": "2027-05-09",
+  "title": "Come, and Be One in Him",
+  "occasion": "Sunday before Pentecost",
+  "readings": "St. John 6:35–46",
+  "intro": [
+   "In today's Gospel the Lord says, “I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst” (St. John 6:35). The Church also sets before us the Lord's prayer in St. John 17, where He prays for His disciples and for all who will believe through them, “That they all may be one” (St. John 17:21).",
+   "On this Sunday between the Ascension and Pentecost, we hear three things: Christ invites us to come to Him; the Father Himself draws us; and those who come to Christ are made one family."
+  ],
+  "points": [
+   {
+    "heading": "1. Come, and You Will Never Be Cast Out",
+    "body": [
+     "Every person is hungry for something: to be loved, to matter, to be forgiven, to have peace. We try to fill that hunger with phones, money, praise and pleasure, and we stay hungry. Jesus says the hunger of the heart is satisfied only in Him. Then He adds a wonderful promise: “him that cometh to me I will in no wise cast out” (St. John 6:37).",
+     "Some of us think we are too sinful, too ordinary or too far away to come. The Lord does not ask us to be good enough first. He asks us to come, in prayer, in confession, in the Holy Qurbono, and He will not turn us away."
+    ],
+    "ot": "The psalmist describes this hunger: “As the hart panteth after the water brooks, so panteth my soul after thee, O God” (Psalm 42:1). Only God can fill the thirst He has placed in us.",
+    "nt": "Jesus calls, “Come unto me, all ye that labour and are heavy laden, and I will give you rest” (St. Matthew 11:28). The invitation is open to everyone who is tired and burdened.",
+    "history": "In every Holy Qurbono our priest prays for the Patriarch of Antioch, for our bishops and for the whole Church throughout the world. Syriac Orthodox Christians in Syria, Iraq, Turkey, India and many other lands are one family of faith. Whoever comes to Christ in His Church, from whatever place, is not a stranger but a brother or sister.",
+    "life": {
+     "name": "Naomi",
+     "text": "Naomi had lost her husband and sons in Moab. Then she heard “that the LORD had visited his people in giving them bread” (Ruth 1:6), and she set out for Bethlehem, the ‘house of bread’. Coming home to God's people, empty, she found her life filled again."
+    }
+   },
+   {
+    "heading": "2. Drawn by the Father",
+    "body": [
+     "The Lord says, “No man can come to me, except the Father which hath sent me draw him” (St. John 6:44). This is not meant to frighten us. It means that our faith does not begin with us. Long before we looked for God, He was looking for us. Every good desire to pray, every pang of conscience, every longing for holiness is the Father gently drawing us to His Son.",
+     "The Lord adds, “And they shall be all taught of God” (St. John 6:45). So listen when God is drawing you, and do not harden your heart against Him."
+    ],
+    "ot": "Through Jeremiah God says, “Yea, I have loved thee with an everlasting love: therefore with lovingkindness have I drawn thee” (Jeremiah 31:3). God draws us with love, not with force.",
+    "nt": "St. John writes, “We love him, because he first loved us” (1 John 4:19). Our love for God is always an answer to His love that came first.",
+    "history": "On 24 May 1738, John Wesley, already a clergyman in England, attended a meeting in Aldersgate Street in London, where a reading on the Epistle to the Romans was being heard. He wrote in his journal that he felt his heart ‘strangely warmed’ and knew that Christ had taken away his sins. God was still drawing a man who thought he already knew Him.",
+    "life": {
+     "name": "The household of Stephanas",
+     "text": "St. Paul calls the house of Stephanas “the firstfruits of Achaia”, and says “they have addicted themselves to the ministry of the saints” (1 Corinthians 16:15). Drawn to Christ among the first in their land, a whole family answered by giving themselves to serve His people."
+    }
+   },
+   {
+    "heading": "3. That They All May Be One",
+    "body": [
+     "On the night before His Passion, Jesus prayed for us: “That they all may be one; as thou, Father, art in me, and I in thee, that they also may be one in us: that the world may believe that thou hast sent me” (St. John 17:21). When we come to Christ, we do not come alone. We come into a family.",
+     "Quarrels in a parish, coldness between relatives and pride between groups all work against this prayer. Our unity is a witness to the world. Before Pentecost, let us forgive one another, so that the Holy Spirit finds us of one heart."
+    ],
+    "ot": "“Behold, how good and how pleasant it is for brethren to dwell together in unity!” (Psalm 133:1). Unity among God's people is something beautiful that God delights in.",
+    "nt": "St. Paul urges the Ephesians to be “Endeavouring to keep the unity of the Spirit in the bond of peace” (Ephesians 4:3). Unity needs effort, patience and humility from each of us.",
+    "history": "In 1727 the Moravian community at Herrnhut in Saxony, after a time of bitter quarrelling, was reconciled and came together in prayer. That same year its members began a prayer watch, taking turns so that prayer went on day and night. It is said to have continued without a break for about a hundred years.",
+    "life": {
+     "name": "Apollos",
+     "text": "When the Corinthians divided into groups, some saying “I am of Paul” and others “I am of Apollos”, Paul answered, “I have planted, Apollos watered; but God gave the increase” (1 Corinthians 3:6). Apollos and Paul were fellow workers, not rivals."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Bundle of Sticks",
+   "body": [
+    "There is an old fable about a father whose sons were always quarrelling. One day he called them together and gave each son a single stick. “Break it,” he said, and each one snapped his stick easily.",
+    "Then he tied a bundle of sticks together and handed it to each son in turn. Push and pull as they might, none of them could break it. “You see,” said the father, “alone you are easily broken. Bound together, you are strong.”",
+    "Christ does not only feed us one by one. He binds us together in Himself, by His Holy Spirit, so that His Church stands firm."
+   ]
+  },
+  "conclusion": "The Bread of life invites every hungry heart to come, and promises never to cast us out. The Father draws us with an everlasting love, even before we know it. And those who come to Christ are made one, so that the world may believe. As Pentecost draws near, let us come, let ourselves be drawn, and be reconciled with one another.",
+  "takeaway": "Come to Christ, let the Father draw you, and stay one with His family.",
+  "prayer": "Lord Jesus Christ, Bread of life, satisfy the hunger of our hearts. Let us never resist the Father when He draws us to You. Heal our quarrels and divisions, and make us one in You, so that the world may believe. Prepare us to receive Your Holy Spirit. Amen."
+ },
+ "2027-05-15": {
+  "date": "2027-05-15",
+  "title": "He Hath Filled the Hungry with Good Things",
+  "occasion": "Feast of St. Mary of the Harvest (for the Crops)",
+  "readings": "St. Luke 1:46–55 (suggested)",
+  "intro": [
+   "Today the Church keeps the Feast of St. Mary for the crops. We thank God for the fruit of the earth, and we ask the prayers of the Theotokos for our fields, our rain and our harvest. No reading is fixed for this day, so we listen to St. Mary's own song, the Magnificat: “My soul doth magnify the Lord, And my spirit hath rejoiced in God my Saviour” (St. Luke 1:46–47).",
+   "Mary sang this in the house of Elizabeth, carrying in her womb the One who would feed the world. Her song teaches us three things: to give thanks, to trust the God who feeds the hungry, and to honour her whose fruit is our salvation."
+  ],
+  "points": [
+   {
+    "heading": "1. A Soul That Magnifies the Lord",
+    "body": [
+     "To ‘magnify’ means to make great. Mary does not make herself great; she makes God great. She sings, “For he that is mighty hath done to me great things; and holy is his name” (St. Luke 1:49). A grateful heart sees God's hand in every good thing: the rain, the seed, the paddy ripening in the field, the rice on our plate.",
+     "Many of us buy our food in shops and never see a field. It is easy to forget that every grain is God's gift and the fruit of a farmer's labour. Today, let us say thank you, to God and to those who grow our food."
+    ],
+    "ot": "God told Israel to bring the first fruits of the harvest to His altar and to say, “A Syrian ready to perish was my father” (Deuteronomy 26:5). They were to remember that everything they had came from God's mercy, and to rejoice in it.",
+    "nt": "St. Paul writes, “In every thing give thanks: for this is the will of God in Christ Jesus concerning you” (1 Thessalonians 5:18). Thanksgiving is not only for feast days; it is a way of living.",
+    "history": "Our Syriac tradition holds that St. Mary gave her girdle, the Sunoro, to St. Thomas the Apostle. A girdle honoured as hers is kept at the Syriac Orthodox Church of the Holy Belt in Homs, Syria, where it was rediscovered in 1953. Pilgrims still come there to give thanks and to ask her prayers.",
+    "life": {
+     "name": "Leah",
+     "text": "Leah felt unloved, yet when her fourth son was born she said, “Now will I praise the LORD: therefore she called his name Judah” (Genesis 29:35). From Judah would come the Lord Himself. Leah learnt to praise God first, whatever her circumstances."
+    }
+   },
+   {
+    "heading": "2. He Feeds the Hungry",
+    "body": [
+     "Mary sings, “He hath filled the hungry with good things; and the rich he hath sent empty away” (St. Luke 1:53). God cares for the poor and the hungry. He sends rain on the fields and brings the crops to harvest. But He also asks us to be His hands. When we have plenty, we are meant to share.",
+     "On this feast, as we pray for good crops, let us remember the farmers who struggle with debt and failed rains, and the families in our own town who do not have enough. Prayer for the harvest and care for the hungry belong together."
+    ],
+    "ot": "The psalmist praises God for the harvest: “Thou crownest the year with thy goodness; and thy paths drop fatness” (Psalm 65:11). Every good harvest is God's crown of goodness on the year.",
+    "nt": "St. Paul says that God, who gives seed to the sower, will “both minister bread for your food, and multiply your seed sown, and increase the fruits of your righteousness” (2 Corinthians 9:10). God gives us enough to share.",
+    "history": "In many of our parishes in Kerala, families bring produce from their own land to the church: bunches of bananas, coconuts, rice and vegetables. These offerings are blessed, and often sold at an auction for the church's needs. In this way the harvest of our homes is offered back to God.",
+    "life": {
+     "name": "Rizpah",
+     "text": "In a time of famine, Rizpah kept watch over the bodies of her sons “from the beginning of harvest until water dropped upon them out of heaven” (2 Samuel 21:10). After that, the Scripture says, “God was intreated for the land” (2 Samuel 21:14). God saw her faithful sorrow and sent rain and food again."
+    }
+   },
+   {
+    "heading": "3. All Generations Shall Call Her Blessed",
+    "body": [
+     "Mary says, “For, behold, from henceforth all generations shall call me blessed” (St. Luke 1:48). Today we fulfil her words. We call her blessed because of the Fruit of her womb, Jesus Christ, who feeds us with His Body and Blood. The harvest of the fields points to the greater harvest of our salvation.",
+     "The Church asks her intercession because she is the Mother of our Lord and the Mother of all the faithful. She does not replace Christ. She always points to Him, and she prays for her children, as a mother does."
+    ],
+    "ot": "When Bathsheba, the mother of the king, came to her son on his throne, he rose up to meet her, bowed to her, and had a seat set for her at his right hand (1 Kings 2:19). The mother of the king was honoured in the kingdom.",
+    "nt": "At the wedding in Cana, Mary noticed that the wine had run out and told her Son. Then she said to the servants, “Whatsoever he saith unto you, do it” (St. John 2:5). She brings our needs to Christ and tells us to obey Him.",
+    "history": "One of the oldest known prayers to the Theotokos was found on an Egyptian papyrus, often dated to the third or fourth century. In it, Christians ask the Mother of God to shelter them under her compassion and to deliver them from danger. From the earliest times, the Church has asked her prayers.",
+    "life": {
+     "name": "St. Elizabeth",
+     "text": "When Mary came to her house, Elizabeth was filled with the Holy Ghost and cried, “Blessed art thou among women, and blessed is the fruit of thy womb” (St. Luke 1:42). She was the first to call Mary blessed; we join her."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Farmer Who Said Thank You First",
+   "body": [
+    "Imagine an old farmer in Kuttanad named Varkey. Every year, when the first sheaves of paddy were cut, he would carry one bundle straight to the church before he sold a single grain. His grandson asked him once, “Why do you give away the best first, before you know how much you will have?”",
+    "Varkey smiled. “Because it was never mine. God sent the rain, and the Mother of God prayed for us. If I thank Him first, I will never forget whose harvest it is.” In good years and in poor years, he did the same, and his family never went hungry.",
+    "A thankful heart gives God the first and best, and trusts Him for the rest."
+   ]
+  },
+  "conclusion": "With St. Mary we magnify the Lord for every grain of rice and every drop of rain. We trust the God who fills the hungry with good things, and we share what He gives us. And we call her blessed, asking her prayers for our crops, our homes and our souls, because she bore the Fruit that gives eternal life.",
+  "takeaway": "Magnify the Lord, share His harvest, and ask the prayers of His Mother.",
+  "prayer": "O Lord, who crownest the year with Thy goodness, bless our fields and our crops, and give us grateful hearts. Teach us to share with the hungry. By the prayers of Thy holy Mother, the blessed Theotokos, protect our land and our families, and bring us to the harvest of Thy kingdom. Amen."
+ },
+ "2027-05-16": {
+  "date": "2027-05-16",
+  "title": "Another Comforter",
+  "occasion": "Pentecost · the fiftieth day after Easter",
+  "readings": "St. John 14:1–17, 25–31 · St. John 16:1–15",
+  "intro": [
+   "On the fiftieth day after Easter, as the disciples were gathered together, the Holy Spirit came upon them like a mighty wind and tongues of fire, “And they were all filled with the Holy Ghost” (Acts 2:4). The Church was born in power. Today our Church keeps the solemn Pentecost service with its kneeling prayers, in which we bow down before God and ask Him to send His Spirit upon us, our homes and the whole world.",
+   "In the Gospels of today, Jesus had prepared His disciples for this day. He told them of the Comforter, the Spirit of truth. Let us hear three of His promises."
+  ],
+  "points": [
+   {
+    "heading": "1. He Will Not Leave Us Comfortless",
+    "body": [
+     "The disciples were troubled that Jesus was going away. He promised, “I will pray the Father, and he shall give you another Comforter, that he may abide with you for ever” (St. John 14:16). And again, “I will not leave you comfortless: I will come to you” (14:18). The word ‘Comforter’ means one who stands beside us, encourages us and helps us.",
+     "The Holy Spirit is not a force or a feeling. He is God, the third Person of the Holy Trinity, who lives in us from our Baptism and Holy Chrismation. We are never alone."
+    ],
+    "ot": "Through the prophet Joel God promised, “And it shall come to pass afterward, that I will pour out my spirit upon all flesh” (Joel 2:28). At Pentecost St. Peter declared that this promise had come true.",
+    "nt": "St. Paul tells us the Spirit helps us even in prayer: “the Spirit itself maketh intercession for us with groanings which cannot be uttered” (Romans 8:26). When we do not know what to say, the Comforter prays in us.",
+    "history": "In 381 the bishops gathered at the Council of Constantinople confessed the Holy Spirit as “the Lord, the Giver of life”, who proceeds from the Father and who with the Father and the Son is worshipped and glorified. We still say these words in the Creed at every Holy Qurbono.",
+    "life": {
+     "name": "Amasai",
+     "text": "When David was hunted and alone, “the spirit came upon Amasai”, and he said, “peace, peace be unto thee, and peace be to thine helpers; for thy God helpeth thee” (1 Chronicles 12:18). The Spirit spoke through him as a comforter to a troubled man."
+    }
+   },
+   {
+    "heading": "2. The Spirit of Truth Will Teach You",
+    "body": [
+     "Jesus said, “But the Comforter, which is the Holy Ghost, whom the Father will send in my name, he shall teach you all things, and bring all things to your remembrance” (St. John 14:26). And, “when he, the Spirit of truth, is come, he will guide you into all truth” (St. John 16:13).",
+     "The Spirit opened the Apostles' minds and gave them the words to preach. He still guides the Church in her faith and worship, and He helps each of us understand the Scriptures. Before you read the Bible or study for exams, ask the Holy Spirit to teach you."
+    ],
+    "ot": "Isaiah foretold the Spirit resting on the Messiah: “the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and of the fear of the LORD” (Isaiah 11:2). This same Spirit is given to the Church.",
+    "nt": "St. Paul writes, “no man can say that Jesus is the Lord, but by the Holy Ghost” (1 Corinthians 12:3). Every true confession of faith is the Spirit's work in us.",
+    "history": "In the ninth century two brothers from Thessalonica, Cyril and Methodius, were sent to teach the Slavic peoples. They created a new alphabet so that the Gospels and the prayers of the Church could be heard in the people's own tongue. As at Pentecost, each heard the wonderful works of God in his own language.",
+    "life": {
+     "name": "Bezalel",
+     "text": "God said of the craftsman Bezalel, “I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in all manner of workmanship” (Exodus 31:3). The Spirit gives wisdom and skill for every good work."
+    }
+   },
+   {
+    "heading": "3. Peace and Courage in the Spirit",
+    "body": [
+     "Twice in these chapters Jesus says, “Let not your heart be troubled” (St. John 14:1, 27). He adds, “Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you.” He warned that His disciples would face hatred, but the Spirit would give them courage.",
+     "Before Pentecost, Peter denied Christ before a servant girl. After Pentecost, he preached boldly before thousands. Many of us are troubled by exams, illness or fears about the future. The Spirit is given to make fearful people brave and restless hearts peaceful."
+    ],
+    "ot": "God promised through Ezekiel, “A new heart also will I give you, and a new spirit will I put within you” (Ezekiel 36:26). The Spirit does not only calm us; He makes us new.",
+    "nt": "St. Paul prays, “Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost” (Romans 15:13).",
+    "history": "St. Seraphim of Sarov, a Russian monk of the late eighteenth and early nineteenth centuries, taught that the true aim of the Christian life is to acquire the Holy Spirit. Prayer, fasting and good works, he said, are not the goal; they are the means by which we receive the Spirit.",
+    "life": {
+     "name": "Othniel",
+     "text": "When Israel was oppressed, “the Spirit of the LORD came upon him, and he judged Israel, and went out to war” (Judges 3:10). Othniel delivered his people, and the land had rest for forty years. The Spirit gives courage, and then peace."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Kite and the Wind",
+   "body": [
+    "Imagine a boy named Jithin who built a kite with his grandfather. It was beautiful: bright paper, a long tail, a strong string. He ran up and down the yard again and again, but the kite only bumped along the ground.",
+    "“Wait,” said his grandfather. “A kite cannot fly by running. It needs the wind.” They sat and waited. In the late afternoon a breeze came in from the sea. Jithin lifted the kite, and it rose high above the coconut palms.",
+    "Our good efforts are like that kite. Without the Holy Spirit they stay on the ground. When we pray and wait for Him, He lifts us up."
+   ]
+  },
+  "conclusion": "At Pentecost Christ keeps His promise. He sends the Comforter, so that we are never alone. He sends the Spirit of truth to teach and guide us. And He gives us His peace and the courage to live as His witnesses. As we kneel in prayer today, let us open our hearts to the Lord, the Giver of life.",
+  "takeaway": "The Holy Spirit is with you: let Him comfort, teach and strengthen you.",
+  "prayer": "O Heavenly King, Holy Spirit, the Comforter and Spirit of truth, come and dwell in us. Teach us all things, guide us into the truth, and give us Your peace and courage. Renew Your Church, bless our homes, and make us faithful witnesses of Christ, with the Father and the Son, one God for ever. Amen."
+ },
+ "2027-05-21": {
+  "date": "2027-05-21",
+  "title": "Who Is the Greatest?",
+  "occasion": "Golden Friday · 1st Friday after Pentecost",
+  "readings": "St. Luke 22:24–30",
+  "intro": [
+   "Golden Friday recalls one of the first works of the Spirit-filled Church. Soon after Pentecost, Peter and John went up to the Temple to pray and met a man lame from birth, begging at the Beautiful Gate. They had no money to give, but in the name of Jesus Christ of Nazareth the man was healed, and he went into the Temple “walking, and leaping, and praising God” (Acts 3:8).",
+   "The Gospel takes us back to the Last Supper, where “there was also a strife among them, which of them should be accounted the greatest” (St. Luke 22:24). The same Apostles who argued about greatness became the humble men at the Beautiful Gate. What changed them?"
+  ],
+  "points": [
+   {
+    "heading": "1. Ye Shall Not Be So",
+    "body": [
+     "Even at the Last Supper the disciples were arguing about rank. Jesus told them that the kings of this world love to rule and to be called benefactors, “But ye shall not be so: but he that is greatest among you, let him be as the younger” (St. Luke 22:26). In His kingdom greatness is measured by humility.",
+     "We all want to be noticed: the best marks, the best seat, the most likes. Jesus does not ask us to stop working hard. He asks us to stop comparing, and to use our gifts to lift others up."
+    ],
+    "ot": "The prophet Micah says what the Lord asks of us: “to do justly, and to love mercy, and to walk humbly with thy God” (Micah 6:8). Humility is not an extra; it is at the centre of faith.",
+    "nt": "St. Peter, who once argued about who was greatest, later wrote, “Yea, all of you be subject one to another, and be clothed with humility” (1 Peter 5:5). He had learnt the lesson.",
+    "history": "Dr. Paul Brand, a missionary surgeon at the Christian Medical College in Vellore in the mid-twentieth century, spent years caring for people with leprosy whom others avoided. Through careful, patient work he helped show that much of their injury came from loss of feeling, and he developed surgery to restore their hands.",
+    "life": {
+     "name": "Philip's four daughters",
+     "text": "St. Luke mentions in one line that Philip the evangelist “had four daughters, virgins, which did prophesy” (Acts 21:9). We do not even know their names. They served God faithfully without seeking to be great, and God knows each of them."
+    }
+   },
+   {
+    "heading": "2. What We Have, We Give",
+    "body": [
+     "At the Beautiful Gate, Peter and John had no silver or gold. But they had something far greater: the name of Jesus and the power of the Holy Spirit. They looked at the beggar, took him by the hand and lifted him up. Only weeks earlier they had argued about who was greatest. Now they did not care who received the praise; they pointed everyone to Christ.",
+     "We may think we have little to offer. But every Christian has something: a prayer, a kind word, time, a helping hand. When we give it in the name of Jesus, He works through it."
+    ],
+    "ot": "Isaiah saw the days of the Messiah: “Then shall the lame man leap as an hart, and the tongue of the dumb sing” (Isaiah 35:6). At the Beautiful Gate this prophecy came alive.",
+    "nt": "When the rulers saw the boldness of Peter and John, they marvelled, “and they took knowledge of them, that they had been with Jesus” (Acts 4:13). Their power came from being with Him.",
+    "history": "In the fourth century the Emperor Julian, who wanted to bring back the old pagan religion, complained in a letter that the Christians cared not only for their own poor but for the pagan poor as well. The early Church's love for the needy was so plain that even its opponents noticed.",
+    "life": {
+     "name": "Barzillai",
+     "text": "When King David fled from Absalom, the elderly Barzillai brought beds, food and supplies to him and his weary men (2 Samuel 17). He gave what he had, and David never forgot his kindness."
+    }
+   },
+   {
+    "heading": "3. Those Who Continued with Me",
+    "body": [
+     "Even after rebuking their pride, Jesus says to the Apostles, “Ye are they which have continued with me in my temptations. And I appoint unto you a kingdom, as my Father hath appointed unto me” (St. Luke 22:28–29). Despite their weakness, they stayed with Him, and He promised them a share in His kingdom.",
+     "Faithfulness matters more to God than brilliance. Keep coming to church, keep praying, keep trying again after failure, and do not walk away when it is hard."
+    ],
+    "ot": "Jeremiah tested the Rechabites by offering them wine, but they refused because their forefather had commanded them not to drink it. God held up their faithfulness as an example to Judah and promised that their family would always stand before Him (Jeremiah 35).",
+    "nt": "The risen Lord says to the church at Smyrna, “be thou faithful unto death, and I will give thee a crown of life” (Revelation 2:10).",
+    "history": "In the sixth century the Christians of Najran in southern Arabia were persecuted by a ruler who demanded that they deny Christ. Many men, women and children chose death rather than abandon their faith. Their memory has long been honoured in the Syriac Church.",
+    "life": {
+     "name": "St. Luke the Evangelist",
+     "text": "Luke, “the beloved physician” (Colossians 4:14), travelled with St. Paul through many dangers. Near the end, when others had left, Paul wrote, “Only Luke is with me” (2 Timothy 4:11). Luke stayed."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Captain Who Filled the Water Bottles",
+   "body": [
+    "Imagine a school cricket team whose new captain, Rohan, was the best batsman in the school. At the first practice the younger boys expected him to give orders and take the best spot in the shade. Instead, he arrived early, rolled the pitch, and filled everyone's water bottles.",
+    "Some of the older boys laughed. “You're the captain,” they said. “That's the juniors' job.” Rohan shrugged. “A captain is the one who makes the team strong.” By the end of the season, the whole team was fetching water for one another, and they played better than ever.",
+    "That is greatness in the kingdom of Christ."
+   ]
+  },
+  "conclusion": "Jesus turned arguing disciples into humble servants. He teaches us that true greatness is humility, that in His name we can give what we have to lift others up, and that those who stay faithful with Him will share His kingdom. May the Spirit who changed Peter and John change us too.",
+  "takeaway": "In Christ's kingdom, the greatest is the one who lifts others up.",
+  "prayer": "Lord Jesus Christ, who healed the lame man through Your Apostles, free us from the wish to be greatest. Fill us with Your Holy Spirit, that we may give what we have in Your name, serve others gladly, and continue faithfully with You until we see Your kingdom. Amen."
+ },
+ "2027-05-23": {
+  "date": "2027-05-23",
+  "title": "Labour for the Meat Which Endureth",
+  "occasion": "1st Sunday after Pentecost",
+  "readings": "St. John 6:26–35",
+  "intro": [
+   "The day after Jesus fed the five thousand, the crowd crossed the lake to find Him. He did not welcome them with praise. He looked at their hearts and said, “Ye seek me, not because ye saw the miracles, but because ye did eat of the loaves, and were filled” (St. John 6:26).",
+   "On this first Sunday after Pentecost, as we return to ordinary days of work and study, the Lord asks us three questions: why we seek Him, what we work for, and whether we trust Him."
+  ],
+  "points": [
+   {
+    "heading": "1. Why Do You Seek Him?",
+    "body": [
+     "The crowd came looking for Jesus, but their reason was their stomachs. They wanted another free meal, not the Giver. It is possible to do religious things for the wrong reasons: to be seen, to get something, or only out of habit.",
+     "Jesus is not harsh with the crowd; He is honest. He invites them to a better reason. Ask yourself today: Do I pray only when I need something? Do I come to church for Christ, or for people's approval? Let us seek Him for Himself."
+    ],
+    "ot": "When Samuel went to anoint a king, God told him, “for man looketh on the outward appearance, but the LORD looketh on the heart” (1 Samuel 16:7). God sees not only what we do but why we do it.",
+    "nt": "St. Paul writes, “And though I bestow all my goods to feed the poor, and though I give my body to be burned, and have not charity, it profiteth me nothing” (1 Corinthians 13:3). Even great deeds are empty without love.",
+    "history": "When Simon the sorcerer offered money to the Apostles to buy the power of the Holy Spirit, St. Peter rebuked him (Acts 8). Ever since, the Church has called the sin of buying spiritual gifts or church offices ‘simony’, and has always condemned it.",
+    "life": {
+     "name": "The poor widow at the Temple",
+     "text": "Jesus watched people giving at the treasury. A poor widow put in two small coins, and He said she had given more than all, for she “cast in all that she had, even all her living” (St. Mark 12:44). Her motive was pure."
+    }
+   },
+   {
+    "heading": "2. Labour Not for the Meat Which Perisheth",
+    "body": [
+     "Jesus says, “Labour not for the meat which perisheth, but for that meat which endureth unto everlasting life” (St. John 6:27). He is not telling us to stop working. Christ worked as a carpenter. But He warns us not to give our whole lives to things that will pass away.",
+     "Food spoils, phones become outdated, money is spent. What lasts is faith, love, prayer and the good we do in His name. Study and work hard, but do not let the busy week push out prayer, the Holy Qurbono and time for your family."
+    ],
+    "ot": "The prophet Haggai warned those who built their own houses and neglected God's house: “he that earneth wages earneth wages to put it into a bag with holes” (Haggai 1:6). Labour without God leaks away.",
+    "nt": "Jesus teaches, “But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you” (St. Matthew 6:33). When God comes first, everything else finds its place.",
+    "history": "Hermann Gundert, a German missionary who worked at Thalassery in North Malabar in the nineteenth century, spent many years studying Malayalam. He prepared a Malayalam grammar and a great Malayalam–English dictionary, and worked on translating the Bible. His patient labour has served Malayalam speakers long after his death.",
+    "life": {
+     "name": "Baruch the scribe",
+     "text": "Baruch faithfully wrote down Jeremiah's prophecies. When he was discouraged, God told him, “And seekest thou great things for thyself? seek them not” (Jeremiah 45:5). His labour for God's word has outlasted every empire of his day."
+    }
+   },
+   {
+    "heading": "3. This Is the Work of God",
+    "body": [
+     "The crowd asked, “What shall we do, that we might work the works of God?” Jesus answered, “This is the work of God, that ye believe on him whom he hath sent” (St. John 6:28–29). They wanted a list of tasks. He asked for trust.",
+     "They asked for a sign and remembered the manna. Jesus reminded them that Moses did not give that bread; the Father did, day by day. Faith means trusting God for today, as Israel did in the wilderness. Our good works matter, but they grow out of trust in Christ."
+    ],
+    "ot": "Isaiah says, “Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee” (Isaiah 26:3). Faith is resting our whole mind on God.",
+    "nt": "The Epistle to the Hebrews says, “But without faith it is impossible to please him” (Hebrews 11:6). Faith is the first work God asks of us.",
+    "history": "George Müller cared for thousands of orphans in Bristol, England, in the nineteenth century. He made it his practice not to ask anyone for money, but to bring every need to God in prayer. His orphan houses became a lasting witness that God can be trusted.",
+    "life": {
+     "name": "Jairus",
+     "text": "Jairus, a ruler of the synagogue, came to Jesus for his dying daughter. When news came that she had died, Jesus told him, “Be not afraid, only believe” (St. Mark 5:36). He kept trusting, and his daughter was raised."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Three Stonecutters",
+   "body": [
+    "A story is often told of a traveller who passed three men cutting stone. He asked the first what he was doing. “Cutting stone,” the man grumbled. “It is hard and it never ends.”",
+    "The second said, “I am earning a living for my family.” The third looked up with a smile and said, “I am helping to build a house of God, where people will pray for hundreds of years.”",
+    "All three did the same work. But the third knew what it was for. When we do our daily work with faith and for the love of God, even ordinary labour becomes part of something that lasts for ever."
+   ]
+  },
+  "conclusion": "The Lord asks us to seek Him for Himself, not only for His gifts. He warns us not to give our lives to what perishes, but to labour for what endures. And He tells us that the first work of God is to believe in the One He sent. Let us take this faith into our week of work and study.",
+  "takeaway": "Seek Christ for Himself, work for what lasts, and trust Him day by day.",
+  "prayer": "Lord Jesus Christ, true Bread from heaven, purify our hearts so that we seek You for Yourself. Teach us to labour for what endures to eternal life, and to do every task in faith. Increase our trust in You, day by day, through the grace of Your Holy Spirit. Amen."
  }
 };
