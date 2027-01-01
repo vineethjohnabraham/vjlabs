@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="church.css">
   <script src="calendar-2027.js"></script>
+  <script src="sermons-2027.js"></script>
 </head>
 <body>
   <header class="hero">
@@ -27,6 +28,11 @@
 
   <main class="wrap">
     <section class="now" id="now"></section>
+
+    <section class="card thisweek">
+      <div class="tw-head"><h2>This week</h2><span id="weekRange"></span></div>
+      <div class="week" id="week"></div>
+    </section>
 
     <div class="sec-head">
       <div class="divider"><i></i></div>
@@ -56,6 +62,11 @@
 
   <main class="wrap" id="cal"></main>
 
+  <dialog id="sermonDlg" class="sermon-dlg" aria-label="Sermon">
+    <button class="closebtn" id="sermonClose" aria-label="Close">Close</button>
+    <article id="sermonBody"></article>
+  </dialog>
+
   <footer class="foot wrap">
     <p class="syr" lang="syc">ܒܫܠܡܐ ܕܡܪܝܐ</p>
     <p style="margin-top:-8px;font-style:italic">Bashlomo d’Moryo · In the peace of the Lord</p>
@@ -78,82 +89,151 @@
 
 <script>
 (() => {
-  const C = window.CHURCH_2027;
+  const C = window.CHURCH_2027, SERMONS = window.SERMONS_2027 || {};
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const D = (iso) => new Date(iso + "T00:00:00");
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const today = iso(new Date());
+  const addDays = (s, n) => { const d = D(s); d.setDate(d.getDate() + n); return iso(d); };
+  // inside 2027 use today; otherwise show the start of the year
+  const realToday = iso(new Date());
+  const today = realToday.startsWith(String(C.year)) ? realToday : `${C.year}-01-01`;
   const long = (s) => D(s).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   const short = (s) => D(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const wk = (s) => D(s).toLocaleDateString("en-GB", { weekday: "short" });
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const SYR_MONTHS = ["ܟܢܘܢ ܐܚܪܝ", "ܫܒܛ", "ܐܕܪ", "ܢܝܣܢ", "ܐܝܪ", "ܚܙܝܪܢ", "ܬܡܘܙ", "ܐܒ", "ܐܝܠܘܠ", "ܬܫܪܝ ܩܕܝܡ", "ܬܫܪܝ ܐܚܪܝ", "ܟܢܘܢ ܩܕܝܡ"];
-  const TYPE = { lord: "Feast of our Lord", feast: "Feast", saint: "Saint", fast: "Fast", holyweek: "Holy Week" };
+  const TYPE = { lord: "Feast of our Lord", feast: "Feast", saint: "Saint", fast: "Fast", holyweek: "Holy Week", sunday: "Sunday" };
 
-  // every Sunday of the year, with its sermon (if any)
+  // sermons by date (a date can have more than one, e.g. Denaha)
+  const sermonsOn = {};
+  Object.entries(SERMONS).forEach(([key, s]) => { const d = s.date || key; (sermonsOn[d] ||= []).push({ key, ...s }); });
+
+  // every Sunday, and one entry per day that has anything on it
   const sundays = [];
   for (let d = new Date(C.year, 0, 1); d.getFullYear() === C.year; d.setDate(d.getDate() + 1)) if (d.getDay() === 0) sundays.push(iso(d));
-
-  // build one list of days
   const days = new Map();
   const dayOf = (k) => days.get(k) || days.set(k, { date: k, events: [], sunday: false }).get(k);
   C.events.forEach((e) => dayOf(e.date).events.push(e));
   sundays.forEach((s) => { dayOf(s).sunday = true; });
+  Object.keys(sermonsOn).forEach((d) => dayOf(d));
+  // a season entry (with an end date) is hidden on days that have their own entry
+  const shown = (d) => d.events.filter((e) => !(e.end && d.events.some((x) => x !== e && x.date === e.date)));
   const list = [...days.values()].sort((a, b) => a.date.localeCompare(b.date));
+  const important = (e) => e.type !== "sunday" && !(e.end && C.events.some((x) => x !== e && x.date === e.date));
+  const dayName = (d) => { const ev = shown(d).find((e) => e.type === "sunday"); return ev ? ev.title : d.sunday ? "Sunday Holy Qurbono" : ""; };
+  // readings for a day: from the calendar, plus any sermon reading not already listed there
+  const readingsOf = (d) => {
+    const fromCal = shown(d).map((e) => e.readings).filter(Boolean);
+    const norm = (s) => s.replace(/\s+/g, "");
+    const extra = (sermonsOn[d.date] || []).map((s) => s.readings).filter((r) => r && !fromCal.some((c) => norm(c).includes(norm(r))));
+    return [...new Set([...fromCal, ...extra])];
+  };
 
-  // ---------- this week ----------
+  // ---------- sermon buttons + reader ----------
+  const sermonBtns = (date) => (sermonsOn[date] || []).map((s) =>
+    `<button class="readbtn" data-sermon="${esc(s.key)}">Read sermon: <b>${esc(s.title)}</b></button>`).join("");
+  function openSermon(key) {
+    const s = SERMONS[key]; if (!s) return;
+    const date = s.date || key;
+    $("sermonBody").innerHTML = `
+      <p class="s-occ">${esc(s.occasion)} · ${long(date)}</p>
+      <h2>${esc(s.title)}</h2>
+      <p class="s-read">Reading: ${esc(s.readings)}</p>
+      <div class="divider"><i></i></div>
+      ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${s.takeaway ? `<p class="s-take"><b>Take home:</b> ${esc(s.takeaway)}</p>` : ""}
+      ${s.prayer ? `<div class="s-prayer"><span>Prayer</span><p>${esc(s.prayer)}</p></div>` : ""}`;
+    $("sermonDlg").showModal();
+    $("sermonDlg").scrollTop = 0;
+    history.replaceState(null, "", "#sermon-" + key);
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-sermon]"); if (b) openSermon(b.dataset.sermon); });
+  $("sermonClose").onclick = () => $("sermonDlg").close();
+  $("sermonDlg").addEventListener("close", () => { if (location.hash.startsWith("#sermon-")) history.replaceState(null, "", location.pathname); });
+  $("sermonDlg").addEventListener("click", (e) => { if (e.target === $("sermonDlg")) $("sermonDlg").close(); });
+
+  // ---------- top: next Sunday, next important day, season ----------
   const nextSun = sundays.find((s) => s >= today) || sundays[sundays.length - 1];
-  const nextEvent = C.events.find((e) => e.date >= today && e.type !== "fast") || null;
+  const nextImp = C.events.filter((e) => e.date >= today && important(e)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  const impSameDay = nextImp ? C.events.filter((e) => e.date === nextImp.date && important(e)) : [];
   const season = C.events.find((e) => e.type === "fast" && e.end && e.date <= today && today <= e.end);
-  const upcomingFast = C.events.find((e) => e.type === "fast" && e.date > today);
-  const serm = C.sermons[nextSun];
+  const upcomingFast = C.events.find((e) => e.type === "fast" && e.end && e.date > today);
+  const sunDay = dayOf(nextSun);
+  const when = (d) => d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : "";
+  const icon = `<img src="img/icon-manarcad.webp" alt="Icon of St. Mary with candles, Manarcad" width="700" height="460">`;
   let seasonCard;
   if (season) {
     const total = (D(season.end) - D(season.date)) / 864e5 + 1, n = (D(today) - D(season.date)) / 864e5 + 1;
-    seasonCard = `<div class="card season photo"><img src="img/icon-manarcad.webp" alt="Icon of St. Mary with candles, Manarcad" width="700" height="460"><div class="in"><span class="lbl">Now observing</span><h3>${esc(season.title)}</h3><p>Day ${n} of ${total} · until ${short(season.end)}</p><div class="bar"><i style="width:${n / total * 100}%"></i></div></div></div>`;
+    seasonCard = `<div class="card season photo">${icon}<div class="in"><span class="lbl">Now observing</span><h3>${esc(season.title)}</h3><p>Day ${n} of ${total} · until ${short(season.end)}</p><div class="bar"><i style="width:${n / total * 100}%"></i></div></div></div>`;
   } else if (upcomingFast) {
     const inDays = Math.round((D(upcomingFast.date) - D(today)) / 864e5);
-    seasonCard = `<div class="card season photo"><img src="img/icon-manarcad.webp" alt="Icon of St. Mary with candles, Manarcad" width="700" height="460"><div class="in"><span class="lbl">Next fast</span><h3>${esc(upcomingFast.title)}</h3><p>Begins ${long(upcomingFast.date)} · in ${inDays} day${inDays === 1 ? "" : "s"}</p></div></div>`;
-  } else seasonCard = `<div class="card season photo"><img src="img/icon-manarcad.webp" alt="Icon of St. Mary with candles, Manarcad" width="700" height="460"><div class="in"><span class="lbl">Season</span><h3>Ordinary time</h3><p>No fast is being kept now.</p></div></div>`;
+    seasonCard = `<div class="card season photo">${icon}<div class="in"><span class="lbl">Next fast</span><h3>${esc(upcomingFast.title)}</h3><p>Begins ${long(upcomingFast.date)} · in ${inDays} day${inDays === 1 ? "" : "s"}</p></div></div>`;
+  } else seasonCard = `<div class="card season photo">${icon}<div class="in"><span class="lbl">Season</span><h3>Ordinary time</h3><p>No fast is being kept now.</p></div></div>`;
   $("now").innerHTML = `
-    <div class="card photo"><img src="img/qurbono-kandanad.webp" alt="The Madbaha (altar) of Kandanad Cathedral" width="700" height="460"><div class="in"><span class="lbl">${nextSun === today ? "Today" : "Next Sunday"}</span><h3>${long(nextSun)}</h3>
-      <p>${serm && serm.title ? `Sermon: <b>${esc(serm.title)}</b>${serm.preacher ? " · " + esc(serm.preacher) : ""}` : "Holy Qurbono · sermon to be added"}</p></div></div>
-    <div class="card photo"><img src="img/perunnal-manarcad.webp" alt="Perunnal lights at Manarcad Cathedral" width="700" height="460"><div class="in"><span class="lbl">${nextEvent && nextEvent.date === today ? "Today" : "Next feast"}</span>${nextEvent ? `<h3>${esc(nextEvent.title)}</h3><p>${long(nextEvent.date)}</p>` : `<h3>—</h3>`}</div></div>
+    <div class="card photo"><img src="img/qurbono-kandanad.webp" alt="The Madbaha (altar) of Kandanad Cathedral" width="700" height="460"><div class="in">
+      <span class="lbl">${when(nextSun) || "Next Sunday"} · ${long(nextSun)}</span><h3>${esc(dayName(sunDay))}</h3>
+      ${readingsOf(sunDay).map((r) => `<p class="rd">${esc(r)}</p>`).join("")}
+      ${sermonBtns(nextSun) || `<p>Sermon to be added</p>`}</div></div>
+    <div class="card photo"><img src="img/perunnal-manarcad.webp" alt="Perunnal lights at Manarcad Cathedral" width="700" height="460"><div class="in">
+      <span class="lbl">${nextImp ? (when(nextImp.date) || "Next important day") + " · " + long(nextImp.date) : "Next important day"}</span>
+      ${nextImp ? impSameDay.map((e) => `<h3>${esc(e.title)}</h3>${e.readings ? `<p class="rd">${esc(e.readings)}</p>` : ""}`).join("") + sermonBtns(nextImp.date) : `<h3>—</h3>`}</div></div>
     ${seasonCard}`;
+
+  // ---------- this week (Sunday to Saturday) ----------
+  const weekStart = addDays(today, -D(today).getDay());
+  const week = [...Array(7)].map((_, i) => addDays(weekStart, i));
+  $("weekRange").textContent = `${short(week[0])} – ${short(week[6])}`;
+  $("week").innerHTML = week.map((d) => {
+    const day = days.get(d) || { date: d, events: [], sunday: D(d).getDay() === 0 };
+    const evs = shown(day).filter((e) => e.type !== "sunday");
+    const name = dayName(day);
+    const rds = readingsOf(day);
+    const empty = !evs.length && !name && !rds.length;
+    return `<div class="wday ${d === today ? "today" : ""} ${d < today ? "past" : ""} ${empty ? "quiet" : ""}">
+      <div class="wdate"><span>${wk(d)}</span><b>${D(d).getDate()}</b></div>
+      <div class="wbody">
+        ${name ? `<h4>${esc(name)}</h4>` : ""}
+        ${evs.map((e) => `<h4><span class="dot t-${e.type}"></span>${esc(e.title)}</h4>`).join("")}
+        ${rds.map((r) => `<p class="rd">${esc(r)}</p>`).join("")}
+        ${sermonBtns(d)}
+        ${empty ? `<p class="none">${d === today ? "Today" : "No special observance"}</p>` : ""}
+      </div></div>`;
+  }).join("");
 
   // ---------- filters + month jump ----------
   const FILTERS = [["all", "All", ""], ["feasts", "Feasts", "t-lord"], ["fast", "Fasts", "t-fast"], ["holyweek", "Holy Week", "t-holyweek"], ["sunday", "Sundays & sermons", "t-sunday"]];
   let filter = "all";
   $("chips").innerHTML = FILTERS.map(([k, l, dot]) => `<button class="chip ${k === filter ? "on" : ""}" data-f="${k}">${dot ? `<span class="dot ${dot}"></span>` : ""}${l}</button>`).join("");
   $("chips").onclick = (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filter = b.dataset.f; $("chips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b)); render(); };
-  const thisMonth = new Date().getFullYear() === C.year ? new Date().getMonth() : -1;
+  const thisMonth = D(today).getMonth();
   $("months").innerHTML = MONTHS.map((m, i) => `<button class="mon ${i === thisMonth ? "now-m" : ""}" data-m="${i}">${m.slice(0, 3)}</button>`).join("");
   $("months").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b) { const el = $("m" + b.dataset.m); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
 
   const keep = (e) => filter === "all" || (filter === "feasts" && ["lord", "feast", "saint"].includes(e.type)) || e.type === filter;
-  function sermonBox(date) {
-    const s = C.sermons[date];
-    if (!s || !s.title) return `<div class="sermon"><span class="lbl">Sermon</span><div class="tba">Sermon to be added</div></div>`;
-    return `<div class="sermon"><span class="lbl">Sermon${s.preacher ? " · " + esc(s.preacher) : ""}</span><b>${esc(s.title)}</b>
-      ${s.readings ? `<div><i>Readings:</i> ${esc(s.readings)}</div>` : ""}${s.notes ? `<p style="margin:6px 0 0">${esc(s.notes)}</p>` : ""}
-      ${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener">Listen / watch</a>` : ""}</div>`;
+  function sermonBox(d) {
+    const rds = readingsOf(d), btns = sermonBtns(d.date);
+    if (!rds.length && !btns) return d.sunday ? `<div class="sermon"><span class="lbl">Sermon</span><div class="tba">Sermon to be added</div></div>` : "";
+    return `<div class="sermon"><span class="lbl">${btns ? "Sermon" : "Readings"}</span>${rds.map((r) => `<div class="rd">${esc(r)}</div>`).join("")}${btns}</div>`;
   }
 
   function render() {
     let html = "";
     MONTHS.forEach((m, mi) => {
       const rows = list.filter((d) => D(d.date).getMonth() === mi).map((d) => {
-        const evs = d.events.filter(keep);
-        const showSunday = d.sunday && (filter === "all" || filter === "sunday");
+        const evs = shown(d).filter(keep);
+        const showSunday = (d.sunday || sermonsOn[d.date]) && (filter === "all" || filter === "sunday");
         if (!evs.length && !showSunday) return "";
         const dt = D(d.date);
+        const titled = evs.length > 0;
         return `<div class="card day ${d.date < today ? "past" : ""} ${d.date === today ? "today" : ""}">
-          <div class="date ${d.sunday ? "sun" : ""}"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString("en-GB", { weekday: "short" })}</span></div>
+          <div class="date ${d.sunday ? "sun" : ""}"><b>${dt.getDate()}</b><span>${wk(d.date)}</span></div>
           <div>
             ${evs.map((e) => `<div class="ev"><span class="tag ${e.type}">${TYPE[e.type]}</span>
               <h4>${esc(e.title)}${e.syriac ? ` <span class="syr" lang="syc">${esc(e.syriac)}</span>` : ""}</h4>
               ${e.end ? `<p>${short(e.date)} – ${short(e.end)}</p>` : ""}${e.note ? `<p>${esc(e.note)}</p>` : ""}</div>`).join("")}
-            ${showSunday ? `${evs.length ? "" : `<div class="ev"><h4>Sunday Holy Qurbono</h4></div>`}${sermonBox(d.date)}` : ""}
+            ${!titled && d.sunday ? `<div class="ev"><h4>Sunday Holy Qurbono</h4></div>` : ""}
+            ${sermonBox(d)}
           </div></div>`;
       }).join("");
       if (rows) html += `<section class="month" id="m${mi}"><div class="month-head"><h3>${m}</h3><span class="syr" lang="syc">${SYR_MONTHS[mi]}</span></div>${rows}</section>`;
@@ -161,8 +241,10 @@
     $("cal").innerHTML = html || `<p class="empty">Nothing to show for this filter.</p>`;
   }
   render();
-  // open on the current month during the year
-  if (thisMonth >= 0 && !location.hash) setTimeout(() => { const el = $("m" + thisMonth); if (el && thisMonth > 0) el.scrollIntoView({ block: "start" }); }, 50);
+
+  // open a shared sermon link (#sermon-2027-01-17)
+  const m = location.hash.match(/^#sermon-(.+)$/);
+  if (m && SERMONS[m[1]]) openSermon(m[1]);
 })();
 </script>
 </body>

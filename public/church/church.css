@@ -132,3 +132,48 @@ a { color: var(--wine-2); }
 footer.foot { text-align: center; color: var(--muted); padding: 40px 0 50px; font-size: .9rem; }
 footer.foot .syr { color: var(--gold); font-size: 1.4rem; }
 @media (max-width: 560px) { .day { grid-template-columns: 58px 1fr; gap: 12px; padding: 12px; } .date b { font-size: 1.6rem; } }
+
+/* ---------- this week ---------- */
+.thisweek { margin-top: 22px; padding: 22px; }
+.tw-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--gold); padding-bottom: 6px; margin-bottom: 14px; }
+.tw-head h2 { font-family: var(--serif); font-size: 2rem; margin: 0; color: var(--wine); }
+.tw-head span { color: var(--muted); font-weight: 600; }
+.week { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.wday { border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; background: #fffdf8; display: flex; flex-direction: row; align-items: flex-start; gap: 16px; min-width: 0; }
+.wday .wbody { flex: 1; min-width: 0; }
+.wday .readbtn { width: auto; display: inline-block; max-width: 100%; }
+.wday.quiet { padding: 8px 16px; }
+.wday.quiet .wdate b { font-size: 1.2rem; }
+.wday.today { border: 2px solid var(--gold); background: #fff8e6; box-shadow: 0 10px 24px -18px rgba(91, 15, 30, .6); }
+.wday.past { opacity: .6; }
+.wday.quiet .wbody { color: var(--muted); }
+.wdate { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 56px; }
+.wdate span { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.wdate b { font-family: var(--serif); font-size: 1.6rem; color: var(--wine); line-height: 1; }
+.wday.today .wdate span { color: var(--wine-2); }
+.wbody h4 { font-family: var(--serif); font-size: 1.08rem; line-height: 1.25; margin: 0 0 4px; }
+.wbody .none { margin: 0; font-style: italic; font-size: .9rem; }
+@media (max-width: 600px) { .wday { gap: 12px; padding: 12px; } .wday .readbtn { width: 100%; } }
+.rd { margin: 2px 0; font-size: .92rem; color: var(--wine-2); font-weight: 600; }
+.rd::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); margin-right: 8px; vertical-align: 2px; }
+.readbtn { display: block; width: 100%; text-align: left; margin-top: 8px; border: 1px solid var(--gold); background: #fffaf0; color: var(--ink); border-radius: 12px;
+  padding: 9px 12px; font: 400 .9rem var(--body); cursor: pointer; min-height: 44px; }
+.readbtn b { font-family: var(--serif); font-size: 1.05rem; color: var(--wine); }
+.readbtn:hover { background: #fff3d6; }
+.now .card h3 + .rd { margin-top: 2px; }
+
+/* ---------- sermon reader ---------- */
+.sermon-dlg { border: 0; padding: 0; width: min(760px, 94vw); max-height: 90vh; max-height: 90dvh; border-radius: 26px; background: var(--ivory); color: var(--ink);
+  overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; box-shadow: 0 30px 80px -30px rgba(26, 12, 16, .8); }
+.sermon-dlg::backdrop { background: rgba(26, 12, 16, .65); backdrop-filter: blur(3px); }
+.sermon-dlg article { padding: 34px clamp(20px, 5vw, 48px) 40px; }
+.sermon-dlg .closebtn { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font: 600 .9rem var(--body); cursor: pointer; z-index: 2; }
+.sermon-dlg h2 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--wine); margin: 4px 0 6px; line-height: 1.15; }
+.s-occ { margin: 0; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.s-read { margin: 0 0 16px; font-weight: 700; color: var(--wine-2); }
+.sermon-dlg article > p { font-size: 1.08rem; line-height: 1.8; }
+.s-take { background: #fff3d6; border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 0 14px 14px 0; }
+.s-prayer { margin-top: 22px; text-align: center; background: linear-gradient(135deg, var(--wine), var(--wine-2)); color: var(--ivory); border-radius: 18px; padding: 20px 22px; }
+.s-prayer span { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); font-weight: 700; }
+.s-prayer p { margin: 8px 0 0; font-family: var(--serif); font-size: 1.25rem; font-style: italic; line-height: 1.5; }
+.tag.sunday { background: var(--wine-2); }
