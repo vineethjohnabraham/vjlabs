@@ -1364,5 +1364,673 @@ window.SERMONS_2027 = {
   "conclusion": "The faith Jesus called great kept praying when heaven seemed silent, asked humbly for only a crumb of mercy, and came from an outsider whom Christ welcomed. As we pass the middle of the Great Lent, let us pray on with persistence, humility and hope, and let us open our hearts to everyone Christ came to save.",
   "takeaway": "Keep praying humbly, even when God seems silent; great faith does not give up.",
   "prayer": "Son of David, have mercy on us. Give us the persistent, humble faith of the Canaanite woman, heal our families by Your grace, and make our hearts open to all whom You came to save. Amen."
+ },
+ "2027-03-03": {
+  "date": "2027-03-03",
+  "title": "Look Up to the Cross",
+  "occasion": "Mid-Lent · 4th Wednesday of the Fifty Days Lent",
+  "readings": "St. John 3:13–21",
+  "intro": [
+   "Today we stand at the middle of the Great Lent. In many of our parishes the Holy Cross is carried in procession and set in the midst of the church, so that every tired pilgrim may lift up their eyes and take fresh courage for the road to Hosanna and the Passion.",
+   "Our Lord says to Nicodemus, “And as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up” (St. John 3:14). The Cross set before us today is the place where healing, love and light are given to the world."
+  ],
+  "points": [
+   {
+    "heading": "1. Look and Live",
+    "body": [
+     "In the wilderness God did not take the serpents away; He told Moses to lift up a bronze serpent, and whoever looked at it lived. Sin bites us all, but whoever looks to Christ lifted up on the Cross in faith receives life. Halfway through Lent our fasting may feel weak and our prayers distracted. The answer is not to stare at our failures but to lift our eyes to the Cross. Healing comes from looking at Christ, not at ourselves."
+    ],
+    "ot": "The Lord told Moses, “Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live” (Numbers 21:8). The cure was simple: one look of trust.",
+    "nt": "Our Lord spoke again of His Cross: “And I, if I be lifted up from the earth, will draw all men unto me” (St. John 12:32). The Cross draws people of every nation to Christ.",
+    "history": "Tradition says that St. Helena, the mother of the Emperor Constantine, travelled to Jerusalem as an elderly woman in the fourth century and searched for the true Cross of our Lord, and that it was found there. The Church still keeps the Feast of the Holy Cross on 14 September, when we lift up the Cross and sing its praises.",
+    "life": {
+     "name": "St. Peter the Apostle",
+     "text": "When St. Peter stepped out of the boat to walk to Jesus on the water, he walked as long as his eyes were on the Lord. When he looked at the wind and the waves, he began to sink and cried, “Lord, save me” (St. Matthew 14:30). Jesus at once caught him. So it is with us: keep looking at Christ."
+    }
+   },
+   {
+    "heading": "2. God So Loved the World",
+    "body": [
+     "“For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life” (St. John 3:16). The Cross is not a sign that God is angry with us; it is the proof of how much He loves us. The word “whosoever” leaves nobody out. And love that gives calls us to give: our fasting and almsgiving are small answers to this great love."
+    ],
+    "ot": "Through the prophet Hosea God spoke of His tender love for Israel, like a parent teaching a little child to walk: “I drew them with cords of a man, with bands of love” (Hosea 11:4). Even when His people turned away, His love kept calling them home.",
+    "nt": "St. Paul writes, “But God commendeth his love toward us, in that, while we were yet sinners, Christ died for us” (Romans 5:8). God did not wait for us to become good before He loved us.",
+    "history": "In 1941, in the Nazi camp at Auschwitz, a Polish Franciscan priest named Maximilian Kolbe offered to take the place of a man condemned to die by starvation, a husband and father. His offer was accepted, and he died in that cell; the man he saved survived the war.",
+    "life": {
+     "name": "St. John the Apostle",
+     "text": "St. John, the beloved disciple who wrote today's Gospel, spent his long life telling the Church about God's love. He wrote, “Herein is love, not that we loved God, but that he loved us, and sent his Son to be the propitiation for our sins” (1 John 4:10). He had stood by the Cross, and he never stopped speaking of that love."
+    }
+   },
+   {
+    "heading": "3. Come Into the Light",
+    "body": [
+     "“And this is the condemnation, that light is come into the world, and men loved darkness rather than light, because their deeds were evil” (St. John 3:19). But “he that doeth truth cometh to the light” (3:21). Lent is the season to walk into the light: to be honest with God in prayer, to make a good confession, to put right what we have done wrong. What we hide stays sick; what we bring to Christ can be made whole."
+    ],
+    "ot": "The psalmist knew that nothing can be hidden from God: “Yea, the darkness hideth not from thee; but the night shineth as the day: the darkness and the light are both alike to thee” (Psalm 139:12).",
+    "nt": "St. Paul reminded the Christians of Ephesus, “For ye were sometimes darkness, but now are ye light in the Lord: walk as children of light” (Ephesians 5:8). Baptised Christians are meant to live openly and honestly.",
+    "history": "The Persians carried the relic of the Cross away from Jerusalem in 614, and in 630 the Emperor Heraclius brought it back. Tradition says that he could not carry it into the city in his royal robes until he laid aside his splendour and walked humbly. The Church has always loved the lesson: we come to the Cross humbly, as we truly are.",
+    "life": {
+     "name": "Ebed-melech the Ethiopian",
+     "text": "When the prophet Jeremiah was left to die in a muddy pit, Ebed-melech, a servant in the king's house, went openly to the king and spoke the truth about the wrong that had been done (Jeremiah 38). He did not whisper in the dark; he brought the matter into the light, and then he pulled Jeremiah out with ropes and old rags."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Field of Sunflowers",
+   "body": [
+    "If you walk past a field of young sunflowers early in the morning, you may notice that their faces are turned towards the east, where the sun is rising. As the day goes on, they slowly follow the sun across the sky. They grow by turning towards the light.",
+    "Imagine a girl named Anna who was halfway through Lent and felt she had failed. She had broken her fast twice and had been unkind to her brother. As the priest set the Cross in the middle of the church, her grandmother whispered, “Be like the sunflower. Don't look down at what went wrong. Turn your face to Christ again.” That night Anna said sorry to her brother and prayed before the Cross at home. The rest of Lent was not perfect, but she had learned where to look."
+   ]
+  },
+  "conclusion": "At the middle of the fast the Church lifts up the Cross before us. Look at it and live, because healing comes from Christ. See in it how much God so loved the world. And walk towards it in honesty, because it is the light that heals what we hide.",
+  "takeaway": "When you are tired on the road, don't look down; look up to the Cross.",
+  "prayer": "O Lord Jesus Christ, who was lifted up on the Cross to heal the world, turn our eyes to You in this holy fast. Let Your love warm our hearts and Your light search out our darkness. By the prayers of the Theotokos and all Your saints, bring us safely to the joy of Your Resurrection. Amen."
+ },
+ "2027-03-07": {
+  "date": "2027-03-07",
+  "title": "Loosed From Thine Infirmity",
+  "occasion": "Kfiphtho Sunday · 5th Sunday of the Fifty Days Lent",
+  "readings": "St. Luke 13:10–17",
+  "intro": [
+   "Kfiphtho means “the bent one”. Today's Gospel tells of a woman “which had a spirit of infirmity eighteen years, and was bowed together, and could in no wise lift up herself” (St. Luke 13:11). One Sabbath our Lord saw her, laid His hands on her and said, “Woman, thou art loosed from thine infirmity.” Immediately “she was made straight, and glorified God” (13:12–13). This Gospel speaks to everyone who is bent down by sin, sorrow or weakness."
+  ],
+  "points": [
+   {
+    "heading": "1. Jesus Sees Those Who Are Bent Down",
+    "body": [
+     "The woman did not ask to be healed, but the Lord saw her: the one person in the room who could not even lift her head to look at Him. Many people today are bent down in ways we cannot see, by worry, loneliness, illness or grief. Christ sees them all, and if we belong to Him we must learn to see them too: the quiet child at school, the elderly neighbour, the person who sits alone at church."
+    ],
+    "ot": "The psalmist sings of the God who notices the weak: “The LORD openeth the eyes of the blind: the LORD raiseth them that are bowed down” (Psalm 146:8).",
+    "nt": "At the gate of Nain our Lord met a widow following the coffin of her only son. Nobody asked Him for anything, but “when the Lord saw her, he had compassion on her, and said unto her, Weep not” (St. Luke 7:13). Then He raised her son.",
+    "history": "St. Camillus de Lellis was a soldier and gambler in sixteenth-century Italy who suffered all his life from a painful wound in his leg. After his conversion he served in a hospital in Rome, was grieved by how carelessly the sick were treated, and founded a community of men devoted to nursing them with love.",
+    "life": {
+     "name": "Mephibosheth",
+     "text": "Mephibosheth, the son of Jonathan, was lame in both feet after a fall in childhood. King David searched for him to show him kindness for Jonathan's sake, and gave him a place at the royal table for the rest of his life (2 Samuel 9). Like Christ, David sought out the one who could not come to him."
+    }
+   },
+   {
+    "heading": "2. Jesus Sets the Captives Free",
+    "body": [
+     "Our Lord describes the woman as one “whom Satan hath bound, lo, these eighteen years” (13:16). Christ came to loose every kind of chain: sickness, sin, fear and the power of the evil one. Some of us are bound by habits we cannot break or anger we cannot let go of. Lent is the time to bring those chains to Christ in prayer, fasting and confession. He says to us too: you are loosed."
+    ],
+    "ot": "From the burning bush the Lord said to Moses, “I have surely seen the affliction of my people which are in Egypt, and have heard their cry by reason of their taskmasters; for I know their sorrows” (Exodus 3:7). Then He came down to set them free.",
+    "nt": "St. Paul urges, “Stand fast therefore in the liberty wherewith Christ hath made us free, and be not entangled again with the yoke of bondage” (Galatians 5:1). We must guard Christ's freedom and not walk back into our old chains.",
+    "history": "Harriet Tubman was born into slavery in Maryland in the United States and escaped to freedom in 1849. Instead of staying safe, she went back again and again to lead others out, and became known as the “Moses” of her people. She was a woman of deep prayer.",
+    "life": {
+     "name": "The man of the Gadarenes",
+     "text": "The man possessed by many demons lived among the tombs, and no chains could hold him. Christ set him free with a word, and then sent him home: “Go home to thy friends, and tell them how great things the Lord hath done for thee” (St. Mark 5:19)."
+    }
+   },
+   {
+    "heading": "3. Mercy Is the Heart of God's Law",
+    "body": [
+     "The ruler of the synagogue was angry that the healing was done on the Sabbath. He cared more about his rules than about a woman who had suffered for eighteen years. Church rules and traditions are precious, and we keep them with love, but they exist to lead us to God and to one another, never to stop us from showing kindness. In the end “all the people rejoiced for all the glorious things that were done by him” (13:17)."
+    ],
+    "ot": "God said through the prophet Hosea, “For I desired mercy, and not sacrifice; and the knowledge of God more than burnt offerings” (Hosea 6:6). Worship without mercy does not please Him.",
+    "nt": "When the Pharisees complained about the disciples on the Sabbath, our Lord said, “The sabbath was made for man, and not man for the sabbath” (St. Mark 2:27).",
+    "history": "St. Elizabeth of Hungary was a thirteenth-century princess who gave generously to the poor and sick. Some at court complained that this was not how a noblewoman should behave, but she carried on. After her husband's death she founded a hospital at Marburg in Germany and cared for the sick there with her own hands, dying at only twenty-four.",
+    "life": {
+     "name": "The man with the withered hand",
+     "text": "On another Sabbath our Lord met a man with a withered hand while His critics watched. Grieved by the hardness of their hearts, He said, “Stretch forth thine hand” (St. Mark 3:5), and the hand was restored. Mercy is always the right way to keep a holy day."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Stake Beside the Sapling",
+   "body": [
+    "There is an old story told about a gardener whose young mango sapling was bent sideways by the strong wind from the fields. His neighbour laughed and said, “Pull it out. A crooked tree is no use to anyone.”",
+    "The gardener drove a strong stake into the ground beside it and tied the trunk to it with a soft strip of cloth. Each week he checked the knot and adjusted it a little. Slowly, over many months, the little tree began to stand up straight.",
+    "Years later the neighbour sat in its shade and ate its fruit. “I would have thrown it away,” he admitted. The gardener smiled. “It only needed someone to stand beside it.” Christ is that patient gardener, and His Cross is the stake beside every bent life."
+   ]
+  },
+  "conclusion": "On Kfiphtho Sunday we learn that Jesus sees those who are bowed down, loosens the chains that bind them, and teaches us that mercy is the heart of every holy law. May we let Him straighten what is bent in us, and may we lift up others.",
+  "takeaway": "Christ sees the one who is bent down, and He still says, “Thou art loosed.”",
+  "prayer": "O Lord Jesus Christ, who saw the bent woman and made her straight, look upon us in our weakness. Loose us from every chain of sin and sorrow, lift up our heads to praise You, and give us eyes to see those who are bowed down around us. By the prayers of the Theotokos and all the saints, have mercy on us. Amen."
+ },
+ "2027-03-14": {
+  "date": "2027-03-14",
+  "title": "Once I Was Blind, Now I See",
+  "occasion": "Samiyo Sunday · 6th Sunday of the Fifty Days Lent (The Blind Man’s Sunday)",
+  "readings": "St. John 9:1–41",
+  "intro": [
+   "On Samiyo Sunday we read of a man blind from birth, who sat and begged by the road while people walked past him every day. Our Lord stopped and said, “As long as I am in the world, I am the light of the world” (St. John 9:5). By the end of the chapter the beggar sees with his eyes and his heart, while those who claimed to see are shown to be blind."
+  ],
+  "points": [
+   {
+    "heading": "1. Suffering Is Not a Punishment",
+    "body": [
+     "The disciples asked, “Master, who did sin, this man, or his parents, that he was born blind?” (9:2). Our Lord firmly rejected this way of thinking: “Neither hath this man sinned, nor his parents: but that the works of God should be made manifest in him” (9:3). We do not always know why there is suffering, but we must never blame or look down on those who suffer. In God's hands, even a life marked by weakness can show His glory."
+    ],
+    "ot": "When Moses protested that he was slow of speech, the Lord reminded him that He is the Maker of the mouth and of the eyes, of those who see and those who are blind (Exodus 4:11). No one is outside God's purpose.",
+    "nt": "St. Paul prayed three times for his “thorn in the flesh” to be taken away, and the Lord answered, “My grace is sufficient for thee: for my strength is made perfect in weakness” (2 Corinthians 12:9).",
+    "history": "Fanny Crosby lost her sight as a baby in nineteenth-century America, yet she grew up to write thousands of Christian hymns, among them “Blessed Assurance”. She did not see her blindness as a curse, and millions of people have sung the faith she wrote.",
+    "life": {
+     "name": "Tobit",
+     "text": "In the Book of Tobit we read of a devout man who buried the dead and gave alms, and yet became blind. He kept praying and teaching his son to love God. In the end God sent the Archangel Raphael, his sight was restored, and he blessed God for His mercy."
+    }
+   },
+   {
+    "heading": "2. Go and Wash: Obedience Opens Our Eyes",
+    "body": [
+     "Our Lord made clay, anointed the man's eyes and told him, “Go, wash in the pool of Siloam.” The man did not argue. “He went his way therefore, and washed, and came seeing” (9:7). The Fathers saw in this pool a picture of Holy Baptism, which the early Church often called “illumination”, because in it Christ opens the eyes of the soul. We who have been washed must keep walking in that light through prayer, confession and the Holy Qurbono."
+    ],
+    "ot": "When God first made man, “the LORD God formed man of the dust of the ground” (Genesis 2:7). When Christ made clay for the blind man's eyes, He was doing the work of the Creator, finishing what was missing.",
+    "nt": "St. Paul writes that God saved us “by the washing of regeneration, and renewing of the Holy Ghost” (Titus 3:5). The washing at Siloam points to the washing of Baptism.",
+    "history": "In the second century St. Irenaeus of Lyons taught that when the Lord formed clay for the blind man's eyes, He showed that He is the same Word by whose hand Adam was first formed from the earth.",
+    "life": {
+     "name": "Joshua",
+     "text": "Joshua was told to capture Jericho by marching around the city for seven days, with priests blowing trumpets (Joshua 6). It seemed a strange command, but he obeyed exactly, and the walls fell. Like the blind man going to Siloam, he found that God's way works when we trust it."
+    }
+   },
+   {
+    "heading": "3. Growing Sight and Brave Witness",
+    "body": [
+     "The man's sight grows. First he speaks of “a man that is called Jesus”; then he says, “He is a prophet” (9:17); at last he says, “Lord, I believe. And he worshipped him” (9:38). When the learned men pressed him, he answered simply, “one thing I know, that, whereas I was blind, now I see” (9:25). He was thrown out for it, and Christ went looking for him. We too are called to tell simply and bravely what God has done for us."
+    ],
+    "ot": "When an army surrounded the city, Elisha prayed for his frightened servant, “LORD, I pray thee, open his eyes, that he may see” (2 Kings 6:17). The young man saw the mountain full of horses and chariots of fire. Sometimes our eyes need opening to see what God is doing.",
+    "nt": "St. Paul prayed for the Ephesians that, “the eyes of your understanding being enlightened,” they might know the hope of God's calling (Ephesians 1:18).",
+    "history": "John Newton worked in the slave trade as a young man in the eighteenth century. After a slow conversion he became a clergyman in England and wrote the hymn “Amazing Grace”, with the line “was blind, but now I see”, echoing today's Gospel. In later life he spoke out against the slave trade.",
+    "life": {
+     "name": "St. Nathanael (Bartholomew)",
+     "text": "When Philip told him about Jesus, Nathanael scoffed, “Can there any good thing come out of Nazareth?” Philip said, “Come and see” (St. John 1:46). Meeting the Lord, Nathanael said, “Rabbi, thou art the Son of God; thou art the King of Israel” (1:49). Like the blind man, he moved from doubt to faith."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Window in the Hospital Room",
+   "body": [
+    "A story is often told about two men who shared a small hospital room. One had a bed beside the only window; the other could not move and lay facing a blank wall. Every afternoon the man by the window described what he saw: a park with a lake, children sailing toy boats, and the colours of the sky at sunset. His friend lived for those descriptions.",
+    "When the man by the window died, his friend asked to be moved to that bed, and saw only a brick wall. The nurse told him that the man had been blind; perhaps he had only wanted to give his friend hope. He saw with his heart, and gave light to someone lying in the dark. Christ opens our eyes so that we may help others to see."
+   ]
+  },
+  "conclusion": "On Samiyo Sunday the Lord teaches us not to treat suffering as punishment, to trust and obey His word as the blind man did at Siloam, and to grow in sight until we can say boldly, “Lord, I believe.”",
+  "takeaway": "One thing I know: I was blind, and Christ is teaching me to see.",
+  "prayer": "O Christ, Light of the world, who opened the eyes of the man born blind, open the eyes of our hearts. Wash us from the darkness of sin, make us obedient to Your word, and give us courage to confess You before all. By the prayers of the Theotokos and all Your saints, lead us into Your wonderful light. Amen."
+ },
+ "2027-03-19": {
+  "date": "2027-03-19",
+  "title": "It Is Written",
+  "occasion": "40th Friday · Friday before Hosanna",
+  "readings": "St. Matthew 4:1–11",
+  "intro": [
+   "Today is the fortieth day of the Great Lent, when the Church completes the forty days that our Lord fasted in the wilderness. Three times the tempter came, and three times our Lord answered, “It is written.” He did not argue or bargain; He stood on the Word of God. His victory is the pattern for our own struggles."
+  ],
+  "points": [
+   {
+    "heading": "1. Not by Bread Alone",
+    "body": [
+     "After forty days our Lord was hungry, and the devil said, “Command that these stones be made bread.” Jesus answered, “Man shall not live by bread alone, but by every word that proceedeth out of the mouth of God” (St. Matthew 4:4). We do not fast because food is bad, but to remember that we are more than our appetites. A fast without prayer and the Word of God is only a diet; a fast with them feeds the soul."
+    ],
+    "ot": "Moses reminded Israel that God had fed them with manna in the wilderness so that they would learn that man does not live by bread only, but by every word from the mouth of the Lord (Deuteronomy 8:3). Our Lord quoted these very words.",
+    "nt": "When the disciples urged Jesus to eat at the well of Samaria, He said, “My meat is to do the will of him that sent me, and to finish his work” (St. John 4:34).",
+    "history": "The Monastery of Mor Gabriel in Tur Abdin, in the south-east of today's Turkey, was founded in 397 and is one of the oldest Christian monasteries still in use anywhere. For more than sixteen centuries, through wars and hardship, its monks have kept the fasts and sung the prayers in Syriac, the language of our liturgy.",
+    "life": {
+     "name": "Ezra the Scribe",
+     "text": "Before leading exiles back to Jerusalem on a dangerous road, Ezra says, “Then I proclaimed a fast there, at the river of Ahava, that we might afflict ourselves before our God, to seek of him a right way for us” (Ezra 8:21). Ezra loved God's law; for him fasting and the Word went together."
+    }
+   },
+   {
+    "heading": "2. Do Not Put God to the Test",
+    "body": [
+     "The devil set our Lord on the pinnacle of the Temple and, quoting Scripture, told Him to throw Himself down. Jesus replied, “It is written again, Thou shalt not tempt the Lord thy God” (4:7). True faith does not need a spectacle or demand that God prove Himself on our terms. It trusts God quietly. It also reads Scripture as a whole, with the Church, and does not twist single verses to suit itself."
+    ],
+    "ot": "King Uzziah was strong and successful, “But when he was strong, his heart was lifted up to his destruction” (2 Chronicles 26:16). He pushed into the Temple to burn incense, which only the priests could do, and was struck with leprosy.",
+    "nt": "Our Lord taught, “Take heed that ye do not your alms before men, to be seen of them,” and “when thou prayest, enter into thy closet” (St. Matthew 6:1, 6). Our prayers are for God, not for an audience.",
+    "history": "Mor Gregorios Bar Hebraeus (Bar Ebroyo), a thirteenth-century Maphrian of our Syriac Orthodox Church, was one of the most learned men of his age and wrote books on theology, history, grammar, science and law. Yet he also wrote The Book of the Dove, a guide for those seeking a life of prayer, showing that all learning must bow before God.",
+    "life": {
+     "name": "The Prophet Micaiah son of Imlah",
+     "text": "When four hundred prophets were flattering King Ahab, Micaiah was urged to agree with them. He answered, “As the LORD liveth, what the LORD saith unto me, that will I speak” (1 Kings 22:14). He did not twist God's word to win applause or safety, but trusted it quietly, even when it cost him prison."
+    }
+   },
+   {
+    "heading": "3. Worship God Alone",
+    "body": [
+     "Finally the devil offered all the kingdoms of the world if our Lord would bow down and worship him. Jesus answered, “Get thee hence, Satan: for it is written, Thou shalt worship the Lord thy God, and him only shalt thou serve” (4:10). We are offered smaller kingdoms: popularity, money, success, the approval of friends, if only we will bend a little. Whatever we put first becomes our god. Lent asks us to bow before God alone."
+    ],
+    "ot": "When everyone at the king's gate bowed to the proud official Haman, “Mordecai bowed not, nor did him reverence” (Esther 3:2). He would not give a man the honour that belongs to God alone.",
+    "nt": "St. Paul wrote, “I count all things but loss for the excellency of the knowledge of Christ Jesus my Lord” (Philippians 3:8). Nothing the world offered could compare with Christ.",
+    "history": "Tradition says that St. Alban, a Roman-era Briton, sheltered a Christian priest who was fleeing persecution, came to faith, and let himself be arrested in the priest's place. Ordered to offer sacrifice to the Roman gods, he refused and was beheaded at the town now called St Albans. He is honoured as the first martyr of Britain.",
+    "life": {
+     "name": "St. George the Martyr (Mor Gevarghese)",
+     "text": "St. George, loved in so many of our Malankara churches, was, according to the tradition of the Church, a soldier who refused to offer sacrifice to idols when the emperor commanded it. He gave up his rank and his life rather than bow to any god but Christ."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Monkey and the Jar",
+   "body": [
+    "There is an old story about how monkeys were once caught in some villages. The hunters would fix a narrow-necked jar to the ground with a handful of nuts inside. A monkey would slip its hand in and grab the nuts, but with its fist full it could not pull its hand out. When the hunters came, it screeched and struggled, but it would not let go. It was caught not by the jar but by its own grasping.",
+    "Temptation works like that. Our Lord in the wilderness kept His hands open: He let go of bread, of fame and of power, and so He was free. Fasting teaches us to open our hands too."
+   ]
+  },
+  "conclusion": "On this fortieth day our Lord teaches us that we live by God's Word, not by bread alone; that true faith trusts without testing God; and that we must worship God alone. When temptation comes, let us answer as He did: “It is written.”",
+  "takeaway": "When temptation speaks, answer with the Word: “It is written.”",
+  "prayer": "O Lord Jesus Christ, who fasted forty days and overcame the tempter by the Word of God, strengthen us at the end of this holy fast. Feed us with Your Word, keep us humble and trusting, and let us worship You alone. By the prayers of the Theotokos and all Your saints, bring us with palms in our hands to meet You as our King. Amen."
+ },
+ "2027-03-20": {
+  "date": "2027-03-20",
+  "title": "Greatness in Serving",
+  "occasion": "Lazarus Saturday · Saturday before Hosanna",
+  "readings": "St. Matthew 20:17–28",
+  "intro": [
+   "Today the Church remembers the raising of Lazarus at Bethany (St. John 11), a sign that Christ would go to His own death and rise victorious. In today's Gospel our Lord tells His disciples for the third time, “Behold, we go up to Jerusalem” (St. Matthew 20:18). Right after this, the mother of James and John asks for the best seats in His kingdom for her sons, and our Lord answers with the lesson of the whole Passion: true greatness is found in serving."
+  ],
+  "points": [
+   {
+    "heading": "1. He Set His Face to Go Up",
+    "body": [
+     "Our Lord knew exactly what waited for Him in Jerusalem, and He still went, out of love for us. When He decided to go back to Bethany, His disciples warned Him that the people there wanted to stone Him. Following Christ sometimes means walking towards hard places: standing up for someone who is bullied, telling the truth when it costs us, keeping the faith when it is not popular. We go because He goes first."
+    ],
+    "ot": "When King David had to flee Jerusalem, a foreigner named Ittai refused to leave him, saying, “surely in what place my lord the king shall be, whether in death or life, even there also will thy servant be” (2 Samuel 15:21).",
+    "nt": "When friends begged St. Paul not to go up to Jerusalem, he replied, “for I am ready not to be bound only, but also to die at Jerusalem for the name of the Lord Jesus” (Acts 21:13).",
+    "history": "In 1939 the German pastor Dietrich Bonhoeffer was safe in New York, and friends wanted him to stay. He chose to return to Germany to stand with his fellow Christians under the Nazi regime. He was later arrested and was executed in April 1945, a few weeks before the war in Europe ended.",
+    "life": {
+     "name": "St. Thomas the Apostle",
+     "text": "When our Lord decided to go to Bethany, St. Thomas, our own Apostle of India, said, “Let us also go, that we may die with him” (St. John 11:16). He is often remembered for his doubt, but here he shows brave loyalty. The Apostle who spoke those words later carried the Gospel to Malankara."
+    }
+   },
+   {
+    "heading": "2. I Am the Resurrection and the Life",
+    "body": [
+     "Our Lord promised that “the third day he shall rise again” (20:19). At Bethany He gave a sign of that promise. He said to Martha, “I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live” (St. John 11:25). Then He wept at His friend's grave and called him out of death. So we do not fear death as others do, and we pray for our departed in the hope of that same voice."
+    ],
+    "ot": "The prophet Ezekiel saw a valley full of dry bones, and God asked him, “Son of man, can these bones live?” (Ezekiel 37:3). As he prophesied, breath entered them and they lived.",
+    "nt": "In the house of Jairus our Lord took a dead girl by the hand and said, “Talitha cumi,” which means “Damsel, I say unto thee, arise” (St. Mark 5:41). She got up and walked.",
+    "history": "An old tradition of the Church says that Lazarus, after he was raised, lived for many years and became bishop of Kition, the town we now call Larnaca, in Cyprus. A church dedicated to him, built more than a thousand years ago, still stands there.",
+    "life": {
+     "name": "St. Martha of Bethany",
+     "text": "St. Martha was grieving when her brother died, and she said, “Lord, if thou hadst been here, my brother had not died.” Yet in her sorrow she confessed, “Yea, Lord: I believe that thou art the Christ, the Son of God” (St. John 11:21, 27). She shows us how to believe even with tears in our eyes."
+    }
+   },
+   {
+    "heading": "3. Whosoever Will Be Great, Let Him Serve",
+    "body": [
+     "The mother of James and John wanted thrones for her sons. Our Lord said, “Ye know not what ye ask” (20:22), and taught them all, “But it shall not be so among you: but whosoever will be great among you, let him be your minister” (20:26), “Even as the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many” (20:28). In Christ's kingdom greatness is measured by how many we serve. The humblest helper in the parish kitchen may be the greatest in God's eyes."
+    ],
+    "ot": "When David fled from Absalom, the old man Barzillai brought food and supplies for the king and his tired people. Afterwards David offered him a place at court, but Barzillai asked for nothing for himself and quietly went home (2 Samuel 17 and 19).",
+    "nt": "St. Paul writes that Christ “made himself of no reputation, and took upon him the form of a servant” (Philippians 2:7). The Son of God came down to serve, all the way to the Cross.",
+    "history": "St. Laurence was a deacon of the Church in Rome, martyred in 258 during the persecution under the Emperor Valerian. An early tradition, recorded within about a century of his death, says that when Laurence was ordered to hand over the Church's treasures, he gathered the poor and the sick whom the Church cared for and presented them as its true treasure.",
+    "life": {
+     "name": "Phoebe of Cenchrea",
+     "text": "St. Paul commends “Phebe our sister, which is a servant of the church which is at Cenchrea”, and asks the Romans to help her, for she had been a helper of many, and of Paul himself (Romans 16:1–2). We know little else about her, but she is remembered for ever as one who served."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Boy Who Stacked the Chairs",
+   "body": [
+    "Imagine a parish feast. The Qurbono and the procession are over, the meal has been served, and people head for home. The hall is left full of paper plates and hundreds of plastic chairs.",
+    "A boy named Joel sees an old man, the one who stacks the chairs every year, slowly starting on his own. Joel is tired and his friends are calling him, but he goes over and helps. Soon two friends join in, and in half an hour the hall is clean. Nobody takes a photograph. As they finish, the old man puts his hand on Joel's shoulder and says, “This is how our Lord served the world.” Years later Joel could not remember what was served that day, but he never forgot where he had found greatness."
+   ]
+  },
+  "conclusion": "On Lazarus Saturday our Lord goes up to Jerusalem with courage, shows Himself as the Resurrection and the Life, and teaches that true greatness is serving. As we wave our palms tomorrow, let us follow the King who came not to be served but to serve.",
+  "takeaway": "In Christ's kingdom, the one who serves is the one who is great.",
+  "prayer": "O Lord Jesus Christ, who raised Lazarus from the tomb and went up to Jerusalem to give Your life as a ransom for many, give us courage to follow You. Strengthen our hope in the resurrection, and make us humble servants of one another. By the prayers of the Theotokos, St. Thomas and all Your saints, make us ready to welcome You as King. Amen."
+ },
+ "2027-03-21": {
+  "date": "2027-03-21",
+  "title": "Behold, Thy King Cometh",
+  "occasion": "Hosanna · Palm Sunday",
+  "readings": "St. John 12:12–19",
+  "intro": [
+   "Today Holy Week begins. The Lord rides into Jerusalem, and a great crowd goes out to meet Him with branches of palm trees, crying, “Hosanna: Blessed is the King of Israel that cometh in the name of the Lord” (St. John 12:13). In our churches we walk in procession with palm leaves, the priest blesses them, and we carry them home.",
+   "But this King comes sitting on a young ass, not on a war horse. Today's Gospel asks three things of us: to welcome a humble King, to give Him our praise, and to stay faithful to Him after the palm branches have withered."
+  ],
+  "points": [
+   {
+    "heading": "1. A King Who Comes Humbly",
+    "body": [
+     "The crowds hoped for a king who would drive out the Romans. Jesus chose a donkey, an animal of peace and of ordinary people. His throne would be a Cross and His crown would be made of thorns. Our King still comes humbly: hidden in bread and wine on the altar, in the quiet words of the Gospel, in the poor person at our gate. If we wait only for something loud and impressive, we may miss Him. Hosanna means “save us, we pray”, and the humble King hears that prayer."
+    ],
+    "ot": "The prophet Zechariah foresaw this day: “Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass” (Zechariah 9:9).",
+    "nt": "St. Paul shows how low our King was willing to go: “he humbled himself, and became obedient unto death, even the death of the cross” (Philippians 2:8). The road that began with palm branches ended at Golgotha.",
+    "history": "In 1931 Patriarch Ignatius Elias III, no longer a young man, came all the way to Malankara hoping to bring peace to a Church troubled by division. He died at Manjanikkara in 1932, far from home, and the faithful still go there on pilgrimage to honour a shepherd who came humbly to serve.",
+    "life": {
+     "name": "Zerubbabel",
+     "text": "Zerubbabel led the exiles home to rebuild the Temple, and the beginning was so small that some despised it. God's word to him was, “Not by might, nor by power, but by my spirit, saith the LORD of hosts” (Zechariah 4:6). God works through what looks small."
+    }
+   },
+   {
+    "heading": "2. Give Him Your Hosanna",
+    "body": [
+     "St. John says the crowd bore witness because they had seen Jesus call Lazarus out of the tomb. Their praise came from what they had seen. When the Pharisees told Jesus to silence His disciples, He answered, “I tell you that, if these should hold their peace, the stones would immediately cry out” (St. Luke 19:40). Each of us has seen something of what Christ has done: a prayer answered, a sin forgiven, a family held together. We give Him praise in the Holy Qurbono, in our prayers at home, and in the way we speak of Him. Children, your Hosanna matters to Him."
+    ],
+    "ot": "The crowd's words come from a pilgrim song of the Temple: “Blessed be he that cometh in the name of the LORD: we have blessed you out of the house of the LORD” (Psalm 118:26). On Palm Sunday it was sung to the One it was written for.",
+    "nt": "When children in the Temple cried “Hosanna to the Son of David”, the chief priests were angry. Jesus answered, “Yea; have ye never read, Out of the mouth of babes and sucklings thou hast perfected praise?” (St. Matthew 21:16).",
+    "history": "The Church has put the cry of Palm Sunday into every Holy Qurbono. In the Anaphora of St. James, the ancient liturgy of Jerusalem that our Church still uses, the people join the angels' “Holy, holy, holy” and sing “Hosanna in the highest”. Every Sunday is a little Palm Sunday.",
+    "life": {
+     "name": "The boy with five loaves",
+     "text": "When thousands were hungry, a boy offered what he had: five barley loaves and two small fishes (St. John 6:9). Jesus gave thanks and fed the multitude. A child's small offering, placed in the Lord's hands, becomes far more than it seemed."
+    }
+   },
+   {
+    "heading": "3. Faithful After the Palm Branches Wither",
+    "body": [
+     "The Pharisees grumbled, “Behold, the world is gone after him” (St. John 12:19). Yet within days many voices would cry “Crucify him.” It is easy to sing Hosanna when everyone is singing it; it is harder to stay with Christ when it becomes costly. So do not keep Palm Sunday and then disappear until Easter. Come to Pesaho, stand at the Cross on Good Friday, wait with the Church on Saturday. Let the palm leaf you take home remind you to stay faithful all week, and all your life."
+    ],
+    "ot": "After crossing the Red Sea, Israel sang a great song of praise (Exodus 15). Only weeks later they were complaining that they would rather have stayed in Egypt (Exodus 16). God wants hearts that keep trusting after the song has ended.",
+    "nt": "When many disciples walked away, Jesus asked the twelve, “Will ye also go away?” Simon Peter answered, “Lord, to whom shall we go? thou hast the words of eternal life” (St. John 6:67–68).",
+    "history": "In many Malankara homes the palm leaves blessed on Hosanna are kept, and on Pesaha night a small cross made from them is placed on the Pesaha appam. The Hosanna of Sunday is carried into Thursday: the King we welcomed is the Lord who gives Himself for us.",
+    "life": {
+     "name": "St. Blandina of Lyons",
+     "text": "In 177, at Lyons in Gaul, a young slave woman named Blandina was arrested with other Christians. The early records say that through long torture she kept confessing that she was a Christian. She had no rank or power, yet she stayed faithful when it cost her everything."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Donkey Who Thought the Cheers Were for Him",
+   "body": [
+    "There is an old story of a little donkey who carried a great king into a city. People waved branches, threw down their cloaks and shouted with joy. The donkey lifted his head high and thought, “How they love me!”",
+    "The next day he trotted into the city alone. Nobody cheered; someone even shooed him out of the way. He went home puzzled, until his mother said gently, “Little one, the cheering was never for you. It was for the One you carried.” When people praise our gifts, let us remember whom we carry. The glory is His."
+   ]
+  },
+  "conclusion": "Our King comes humbly, so we welcome Him with humble hearts. He is worthy of praise, so we give Him our Hosanna with our lips and our lives. And because crowds change, we choose to stay with Him from the palm branches to the Cross and on to the empty tomb.",
+  "takeaway": "Welcome the humble King, praise Him with your life, and stay with Him after the palm branches wither.",
+  "prayer": "O Lord Jesus Christ, who entered Jerusalem humbly, riding upon a colt, enter our hearts and homes this Holy Week. Accept the Hosanna of our lips and of our children, and keep us faithful to You when the cheering stops, that we may come through Your Passion to the joy of Your Resurrection, with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-03-25": {
+  "date": "2027-03-25",
+  "title": "With Desire I Have Desired",
+  "occasion": "Pesaho · Maundy Thursday",
+  "readings": "St. Luke 22:14–30",
+  "intro": [
+   "On this holy night our Lord sat down with His apostles and said, “With desire I have desired to eat this passover with you before I suffer” (St. Luke 22:15). He gave us the Holy Qurbono, His own Body and Blood, and St. John tells us that He also washed His disciples' feet (St. John 13). In our homes tonight families gather around the Pesaha appam and paal, and the eldest cuts and shares it.",
+   "This year Pesaho falls on the Annunciation: the Body formed in the womb of St. Mary is the Body our Lord gives us at the altar. Tonight we learn that the Lord longs to give Himself to us, that greatness is service, and that we must come to His table with honest hearts."
+  ],
+  "points": [
+   {
+    "heading": "1. He Longs to Give Himself to Us",
+    "body": [
+     "The Lord did not merely agree to eat with His apostles; He longed for it. “This is my body which is given for you: this do in remembrance of me” (St. Luke 22:19). Before the Cross, He made sure His friends would never be without Him. Sometimes we come to church out of habit, or because our parents make us. Tonight, remember that Christ wants us there. The Holy Qurbono is not a ceremony we put on for God; it is His gift to us, the true Passover in which He is the Lamb."
+    ],
+    "ot": "At the first Passover in Egypt, each family of Israel killed a lamb without blemish, marked their doorposts with its blood and ate it ready for the journey, and the angel of death passed over them (Exodus 12). That lamb pointed to Christ, the Lamb of God.",
+    "nt": "St. Paul asks, “The cup of blessing which we bless, is it not the communion of the blood of Christ? The bread which we break, is it not the communion of the body of Christ?” (1 Corinthians 10:16).",
+    "history": "In the fourth century, in the Persian Empire, Aphrahat the Persian Sage wrote Syriac teachings called the Demonstrations. One of them is on the Passover, showing how the lamb of Egypt was a sign pointing to Christ. The Syriac Fathers loved to find Christ on every page of the Old Testament.",
+    "life": {
+     "name": "Cleopas at Emmaus",
+     "text": "Cleopas and another disciple walked to Emmaus with the risen Lord without recognising Him. When He sat at table, took bread, blessed and broke it, their eyes were opened; He was known to them in breaking of bread (St. Luke 24:30–35). We too meet Him at His table."
+    }
+   },
+   {
+    "heading": "2. I Am Among You as He That Serveth",
+    "body": [
+     "Even at the Last Supper, the apostles argued about which of them was the greatest. The Lord told them that the rulers of the world lord it over others, “But ye shall not be so,” and then, “I am among you as he that serveth” (St. Luke 22:26–27). He showed what He meant by kneeling to wash their feet, the work of a household servant. If the Lord of glory knelt before fishermen, no task at home, at school or in the parish is beneath us. Helping to clear the table after the Pesaha meal is a good place to start."
+    ],
+    "ot": "God rebuked the shepherds of Israel who fed themselves and neglected the flock, and promised, “I will feed my flock, and I will cause them to lie down, saith the Lord GOD” (Ezekiel 34:15). God's way of leading is to feed and care.",
+    "nt": "After washing the disciples' feet, Jesus said, “If I then, your Lord and Master, have washed your feet; ye also ought to wash one another's feet” (St. John 13:14). It is not only an example to admire, but a command to follow.",
+    "history": "The Didache, a very early Christian handbook often dated to around the end of the first century, gives instructions for the Eucharist and for church life. It tells the Christians to appoint as bishops and deacons men worthy of the Lord: meek, not lovers of money, truthful and proven. From the beginning, leadership in the Church was meant to be service.",
+    "life": {
+     "name": "Mary, the mother of John Mark",
+     "text": "When St. Peter was in prison, the church gathered to pray in the house of Mary, the mother of John Mark, and it was to her door that Peter came after the angel set him free (Acts 12:12). She served the Lord quietly by opening her home to His people."
+    }
+   },
+   {
+    "heading": "3. Come with an Honest Heart",
+    "body": [
+     "At the same table the Lord said, “But, behold, the hand of him that betrayeth me is with me on the table” (St. Luke 22:21). Judas shared the meal, but his heart was far away, and the apostles began to ask which of them it could be. That is a good question for us too. St. Paul teaches, “But let a man examine himself, and so let him eat of that bread, and drink of that cup” (1 Corinthians 11:28). This is why our Church calls us to confession and fasting before we receive the Holy Mysteries. We do not come because we are perfect, but we must not come pretending."
+    ],
+    "ot": "God calls through Isaiah, “Come now, and let us reason together, saith the LORD: though your sins be as scarlet, they shall be as white as snow” (Isaiah 1:18). He does not ask us to hide our sins, but to bring them to Him to be washed.",
+    "nt": "The Lord taught that if we bring our gift to the altar and remember that our brother has something against us, we should leave the gift there: “first be reconciled to thy brother, and then come and offer thy gift” (St. Matthew 5:24).",
+    "history": "Dionysius Bar Salibi, a twelfth-century metropolitan of Amid and a great teacher of the Syriac Church, wrote commentaries on the Scriptures and on the Holy Qurbono. He explained the prayers and actions of the service so that clergy and people might stand before the altar with understanding and awe.",
+    "life": {
+     "name": "King Josiah",
+     "text": "When the book of the Law was found in the Temple, King Josiah tore his clothes in sorrow for the people's sins. He cleansed the land of idols and then kept a Passover such as had not been kept since the days of the judges (2 Kings 22–23). He prepared his heart before the feast."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Extra Piece of Appam",
+   "body": [
+    "Imagine a boy named Sibi on Pesaha night. His grandfather cuts the appam with the palm cross on top, but Sibi is thinking of his cousin next door, who broke his cricket bat last week. They have not spoken since.",
+    "Grandfather keeps one piece aside. “This is for anyone who is not at peace with someone,” he says. “On this night the Lord gave Himself even to friends who would run away. Whoever takes it must share it with the one they are angry with.” At last Sibi takes the piece and walks next door. The two boys share it by the gate in the dark, and neither mentions the bat."
+   ]
+  },
+  "conclusion": "On this holy night the Lord longs to give Himself to us in the Holy Qurbono, shows us that greatness is service, and calls us to His table with honest, reconciled hearts. Let us receive His gift with love, serve one another as He served us, and make peace before we come to His altar.",
+  "takeaway": "He longed to give Himself to you: come humbly, serve as He served, and make peace first.",
+  "prayer": "O Lord Jesus Christ, who on this night gave us Your holy Body and precious Blood and washed the feet of Your disciples, make us worthy to receive Your Holy Mysteries with pure and reconciled hearts. Teach us to serve one another in humility, and keep us from ever betraying Your love. Glory to You, with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-03-25-annunciation": {
+  "date": "2027-03-25",
+  "title": "Be It unto Me According to Thy Word",
+  "occasion": "Annunciation to St. Mary (Suboro) · falls on Pesaho this year",
+  "readings": "St. Luke 1:26–38",
+  "intro": [
+   "Nine months before the Nativity, the Church keeps Suboro, the Annunciation. The angel Gabriel was sent to a little town called Nazareth, to a virgin named Mary, and greeted her: “Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women” (St. Luke 1:28). He told her she would bear a Son, called Jesus, the Son of the Highest.",
+   "This year the feast falls on Pesaho: on the day the Word took flesh in the womb of the Theotokos, we also remember Him giving that flesh to His disciples. Suboro teaches us that God comes to the lowly, that nothing is impossible with Him, and that we receive Him with a humble “yes”."
+  ],
+  "points": [
+   {
+    "heading": "1. God Comes to the Lowly",
+    "body": [
+     "God did not send Gabriel to a palace in Rome or to the high priest in Jerusalem, but to a young woman in Nazareth, a town so small that people asked whether any good thing could come out of it. Mary was troubled by the greeting; she did not think of herself as special. God still chooses the humble. He does not look first at our wealth, our looks or our marks, but for hearts open to Him. A young person who prays quietly at home may be far closer to God's plans than someone the world thinks important."
+    ],
+    "ot": "The prophet Micah foretold, “But thou, Beth-lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel” (Micah 5:2). Little Bethlehem and little Nazareth are God's chosen places.",
+    "nt": "St. Paul sums up this mystery: “But when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law” (Galatians 4:4). In a hidden place, God did the greatest thing He had ever done.",
+    "history": "St. Romanos the Melodist was born in Emesa in Syria and served in a church in Constantinople in the sixth century. Tradition says he had little gift for singing until, after praying before the Theotokos, he received in a dream the gift of sacred song. His hymns are still sung in the Church.",
+    "life": {
+     "name": "The shepherds of Bethlehem",
+     "text": "When Christ was born, the first to hear the news from the angels were not kings or priests but shepherds keeping watch over their flocks by night. They hurried to Bethlehem, found the Child, and went home glorifying God. Good news reaches the lowly first."
+    }
+   },
+   {
+    "heading": "2. With God Nothing Shall Be Impossible",
+    "body": [
+     "Mary asked, “How shall this be, seeing I know not a man?” Her question was wonder, not doubt. Gabriel answered that the Holy Ghost would come upon her and the power of the Highest would overshadow her, and he told her that her elderly kinswoman Elizabeth was also with child. Then he said, “For with God nothing shall be impossible” (St. Luke 1:37). The eternal Son of God, without ceasing to be God, became a Child in a mother's womb. If God can do that, He can carry us through our hardest exams, illnesses and fears."
+    ],
+    "ot": "When the nations mocked Israel, asking where their God was, the psalmist answered, “But our God is in the heavens: he hath done whatsoever he hath pleased” (Psalm 115:3). No power on earth can limit what God chooses to do.",
+    "nt": "St. Paul praises God, who “is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us” (Ephesians 3:20). The power that overshadowed the Virgin is at work in the Church today.",
+    "history": "Philoxenus, bishop of Mabbug in Syria from 485, was one of the great teachers of the Syriac Church. He taught with great strength that the Word of God truly became flesh while remaining God. He also had a new Syriac translation of the New Testament made, completed in 508.",
+    "life": {
+     "name": "Joshua at Jericho",
+     "text": "Jericho's walls were high and Israel had no engines of war. God told Joshua to march the people around the city for seven days and then shout. Joshua obeyed a command that made no human sense, and the walls fell (Joshua 6)."
+    }
+   },
+   {
+    "heading": "3. Behold the Handmaid of the Lord",
+    "body": [
+     "Mary answered, “Behold the handmaid of the Lord; be it unto me according to thy word” (St. Luke 1:38). She did not know all that would follow, even the sword that would pierce her soul at the Cross, but she trusted God and said yes. That yes opened the door to our salvation: the Body formed in her womb is the Body the Lord gave at the Last Supper and gives us in the Holy Qurbono. This is why we honour her as the Theotokos and ask her prayers, and why her yes teaches us how to answer God: with a humble and willing heart."
+    ],
+    "ot": "After the fall, God gave the first promise of a Saviour: “And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel” (Genesis 3:15). The Fathers saw here the Virgin and her Son.",
+    "nt": "At the wedding in Cana, St. Mary said to the servants, “Whatsoever he saith unto you, do it” (St. John 2:5). It is the obedience of the Annunciation, and still her counsel to every Christian.",
+    "history": "In the second century St. Irenaeus, bishop of Lyons, taught that the knot tied by Eve's disobedience was loosed by the obedience of the Virgin Mary. The early Church saw St. Mary as a new Eve, whose yes to God undid the no of Eden.",
+    "life": {
+     "name": "The Prophet Isaiah",
+     "text": "When Isaiah saw the glory of the Lord in the Temple, he heard God asking whom He should send, and he simply offered himself: here I am; send me. He did not know how hard his calling would be, but like the Virgin he put himself in God's hands."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Yes at the Classroom Door",
+   "body": [
+    "Imagine a girl named Riya on the first day after the holidays. A new boy has joined the class; he barely speaks the local language, and at lunchtime he sits alone. Riya feels a quiet nudge: go and sit with him. But her friends are waving her over.",
+    "She hesitates at the door, then remembers the words from church: “be it unto me according to thy word.” She sits beside him. They share her chapati and his biscuits, and she teaches him a few words. Years later he says that was the day he first believed he could belong. God often does His greatest work through a small yes."
+   ]
+  },
+  "conclusion": "At the Annunciation God came to a humble Virgin in a small town, showed that nothing is impossible for Him, and waited for her free yes. Today, as Suboro and Pesaho meet, we see the whole story: the Word became flesh in Mary's womb so that He might give that flesh for the life of the world. Let us honour the Theotokos and learn from her to say yes to God.",
+  "takeaway": "God comes to the lowly, nothing is impossible for Him, and He waits for our humble “yes”.",
+  "prayer": "O Lord Jesus Christ, who took flesh of the Holy Spirit and of the Virgin Mary, give us humble hearts like hers, ready to say, “be it unto me according to thy word.” Through the prayers of Your holy Mother, the Theotokos, make us worthy to receive Your holy Body and Blood and to glorify You with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-03-26": {
+  "date": "2027-03-26",
+  "title": "Not as I Will, but as Thou Wilt",
+  "occasion": "Good Friday",
+  "readings": "St. Matthew 26:31–46 · St. Mark 14:27–52 · St. Luke 22:31–62",
+  "intro": [
+   "On this most solemn day the Church follows her Lord to Gethsemane, where He prays in agony while His disciples sleep; to His arrest, when they all forsake Him and flee; to the courtyard where Peter denies Him; and to Golgotha, where He is crucified, dies and is laid in the tomb.",
+   "We venerate the Cross, and at the end of the service it is wrapped and laid in a tomb, as Joseph and Nicodemus once laid the Lord's body; in many of our churches the faithful then taste a bitter drink, remembering the vinegar offered to Him. Today we learn to surrender to the Father's will, to trust the Lord's mercy when we fall, and to stand before the Cross that saves us."
+  ],
+  "points": [
+   {
+    "heading": "1. Surrender in the Garden",
+    "body": [
+     "In Gethsemane the Lord said, “My soul is exceeding sorrowful, even unto death,” and prayed, “O my Father, if it be possible, let this cup pass from me: nevertheless not as I will, but as thou wilt” (St. Matthew 26:38–39). Truly God and truly man, He felt the full horror of what lay ahead, yet He chose the Father's will. Three times He found His disciples asleep: “the spirit indeed is willing, but the flesh is weak.” Adam said no to God in a garden; Christ said yes in a garden. When we face something painful, we can tell the Father honestly what we fear, and then say, “Thy will be done.”"
+    ],
+    "ot": "Isaiah foretold the Servant who would not turn back: “I gave my back to the smiters, and my cheeks to them that plucked off the hair: I hid not my face from shame and spitting” (Isaiah 50:6). Trusting God's help, He set His face like a flint.",
+    "nt": "Hebrews says of Christ, “Though he were a Son, yet learned he obedience by the things which he suffered” (Hebrews 5:8), and tells how He prayed with strong crying and tears. When we pray in anguish, we never pray alone.",
+    "history": "Around 320, forty Christian soldiers at Sebaste in Armenia refused to deny Christ. Tradition says they were left overnight on a frozen lake, with a warm bath-house on the shore for any who gave up. They prayed through the night, and when one of them gave in, a guard who saw their faith took his place.",
+    "life": {
+     "name": "Simon of Cyrene",
+     "text": "Simon was coming in from the country when the soldiers compelled him to carry the Cross of Jesus (St. Mark 15:21). He did not choose that burden, yet he walked behind the Lord to Golgotha. St. Mark names his sons, Alexander and Rufus, as if the first Christians knew them well."
+    }
+   },
+   {
+    "heading": "2. The Look That Restored Peter",
+    "body": [
+     "Peter had promised never to be offended because of Jesus, yet that same night he denied three times that he even knew Him. Then the cock crew, “And the Lord turned, and looked upon Peter,” and Peter “went out, and wept bitterly” (St. Luke 22:61–62). That look was not anger but love; the Lord had already said, “But I have prayed for thee, that thy faith fail not” (St. Luke 22:32). Judas despaired; Peter wept and came back. The difference was not the size of their sin, but whether they trusted His mercy. However badly we fall, the way back is open through repentance and confession."
+    ],
+    "ot": "To a people who had turned away again and again, God said through Hosea, “I will heal their backsliding, I will love them freely: for mine anger is turned away from him” (Hosea 14:4). God's love is stronger than our unfaithfulness.",
+    "nt": "St. John writes, “If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness” (1 John 1:9). This is the promise behind every confession we make.",
+    "history": "St. Isaac of Nineveh, a seventh-century Syriac monk who was made bishop of Nineveh and then withdrew to live in solitude, wrote deeply of God's mercy. He spoke of a merciful heart that burns with love for every creature, and his writings are still treasured across the Churches.",
+    "life": {
+     "name": "Samson",
+     "text": "Samson wasted his great strength through pride until he was captured, blinded and mocked. In his darkness he called on the Lord once more, asking to be remembered (Judges 16:28), and God heard him. Even after a great fall, a heart that turns back to God is heard."
+    }
+   },
+   {
+    "heading": "3. Before the Cross That Saves",
+    "body": [
+     "The Lord was condemned and crucified between two thieves. He who made the heavens hung on a tree. “But he was wounded for our transgressions, he was bruised for our iniquities: the chastisement of our peace was upon him; and with his stripes we are healed” (Isaiah 53:5). When we bow before the Cross today, we are not mourning a defeat; we are adoring the love that went all the way to death for us. The Cross is the tree of life and the sign we make over ourselves every day. Stand before it, tell Him your sins and sorrows, and thank Him."
+    ],
+    "ot": "When fiery serpents bit the people in the wilderness, God told Moses to set a serpent of brass on a pole, and all who looked at it lived (Numbers 21:8–9). Our Lord said He would be lifted up in the same way, so that all who believe in Him should not perish.",
+    "nt": "When the centurion at the Cross saw the earthquake and all that happened, he and those with him “feared greatly, saying, Truly this was the Son of God” (St. Matthew 27:54).",
+    "history": "The Rabbula Gospels, a Syriac Gospel book finished in 586 in a Syriac monastery, contain one of the earliest painted scenes of the Crucifixion to survive in any book. Christ hangs between the two thieves, with His Mother and St. John standing near. Our Syriac forefathers gazed on the Cross with love long before us.",
+    "life": {
+     "name": "Nicodemus",
+     "text": "Nicodemus first came to Jesus secretly, by night. But on Good Friday, when the disciples had fled, he came with about a hundred pound weight of myrrh and aloes and helped to wrap the Lord's body and lay it in the tomb (St. John 19:39–40). At the Cross his fear became courageous love."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Nail in the Pocket",
+   "body": [
+    "Imagine a boy named Alan whose grandmother gave him an old iron nail on Good Friday morning. “Keep it in your pocket,” she said, “and whenever you feel it, remember what the Lord did for you.” All through the long service it pressed against his leg, and when the Cross was carried past, he held it tight in his fist.",
+    "That evening he asked, “Why did Jesus let them do it?” She laid the nail in his palm. “Because He loved you more than Himself,” she said. “The nails did not hold Him there. Love did.”"
+   ]
+  },
+  "conclusion": "In the garden the Lord surrendered Himself to the Father's will. In the courtyard His look of love called Peter back. On the Cross He gave His life to heal us. Let us watch and pray with Him, run to His mercy when we fail, and stand before His Cross with gratitude, waiting in hope for the third day.",
+  "takeaway": "Pray “Thy will be done”, trust His mercy when you fall, and bow before the Cross that saves you.",
+  "prayer": "O Lord Jesus Christ, who prayed in agony in the garden and was betrayed, denied and crucified for us, have mercy on us. Teach us to say with You, “Thy will be done”; look upon us in our falls as You looked upon Peter; and by Your holy Cross bring us into Your kingdom. Glory to Your Passion, with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-03-27": {
+  "date": "2027-03-27",
+  "title": "Make It as Sure as Ye Can",
+  "occasion": "Gospel Saturday · Saturday of Good Tidings",
+  "readings": "St. Matthew 27:62–66",
+  "intro": [
+   "The day after the Crucifixion, the chief priests and Pharisees remembered that Jesus had said He would rise after three days, and asked Pilate to guard the tomb. Pilate said, “Ye have a watch: go your way, make it as sure as ye can” (St. Matthew 27:65). So they sealed the stone and set a guard.",
+   "The world saw only a sealed tomb. But the Church calls this the Saturday of Good Tidings, because the Lord went down to the departed to proclaim good news (1 St. Peter 3:18–19). We also keep the service of forgiveness, reading of the lost sheep and the unforgiving servant (St. Matthew 18:12–35)."
+  ],
+  "points": [
+   {
+    "heading": "1. No Seal Can Hold Him",
+    "body": [
+     "The Lord's enemies did everything humanly possible: an official seal, a great stone, a guard of soldiers. Without meaning to, they made sure everyone would know the tomb was truly closed, so that the Resurrection could not be explained away. Today is a day of quiet waiting. The disciples hid in fear; the women rested on the Sabbath. Our lives have Saturdays too, days when a prayer seems unanswered and hope seems buried. Remember this day: God was at work even when nothing seemed to be happening."
+    ],
+    "ot": "The psalmist prayed, “For thou wilt not leave my soul in hell; neither wilt thou suffer thine Holy One to see corruption” (Psalm 16:10). The apostles preached that these words were fulfilled in Christ.",
+    "nt": "At Pentecost St. Peter proclaimed that God had raised Jesus, “having loosed the pains of death: because it was not possible that he should be holden of it” (Acts 2:24). No seal was a match for the Lord of life.",
+    "history": "An ancient homily for this day, whose author is unknown, has been read in the Church for centuries. It speaks of a great silence over the earth because the King is asleep, and tells of the Lord going down to seek Adam, taking him by the hand and calling him to rise.",
+    "life": {
+     "name": "The Prophet Habakkuk",
+     "text": "Habakkuk lived when everything seemed to be going wrong, and he asked God hard questions. In the end he sang that even if the fig tree did not blossom, yet he would rejoice in the Lord (Habakkuk 3:17–18). He learned to wait in faith."
+    }
+   },
+   {
+    "heading": "2. Good Tidings to the Departed",
+    "body": [
+     "St. Peter writes that Christ, “being put to death in the flesh, but quickened by the Spirit”, went and preached to the spirits in prison, and, “For for this cause was the gospel preached also to them that are dead” (1 St. Peter 3:18–19; 4:6). The Lord's love did not stop at the grave. He went to Adam and Eve, the patriarchs and prophets, and broke the gates of death. That is why the Church prays for the departed today. Our loved ones who have fallen asleep in Christ are not beyond His reach, and we pray for them with hope."
+    ],
+    "ot": "God showed Ezekiel a valley of dry bones and told him to prophesy, “O ye dry bones, hear the word of the LORD” (Ezekiel 37:4). Breath entered them and they stood up, a picture of what Christ does for the dead.",
+    "nt": "The Lord said, “Verily, verily, I say unto you, The hour is coming, and now is, when the dead shall hear the voice of the Son of God: and they that hear shall live” (St. John 5:25).",
+    "history": "Melito, bishop of Sardis in the second century, preached a famous homily on the Pascha. At its close he has Christ declare that He destroyed death, trampled down Hades, bound the strong one and carried humanity up to the heights of heaven. It is one of the oldest Christian sermons we still have.",
+    "life": {
+     "name": "Adam and Eve",
+     "text": "Our first parents lost paradise and died outside its gates. The ancient icons of the Resurrection show Christ standing on the broken gates of Hades, taking Adam and Eve by the hand and raising them up. The good tidings reached back to the very beginning of our race."
+    }
+   },
+   {
+    "heading": "3. Forgiven People Forgive",
+    "body": [
+     "In the Shubkono reading the shepherd leaves the ninety and nine to seek one lost sheep. When Peter asks how often he must forgive, the Lord answers, “I say not unto thee, Until seven times: but, Until seventy times seven” (St. Matthew 18:22), and tells of a servant forgiven a huge debt who then seized a fellow servant over a small one. Yesterday we saw what our forgiveness cost. How can we hold small debts against one another? Before Easter, let us forgive from the heart, and ask forgiveness too."
+    ],
+    "ot": "The psalmist cries, “If thou, LORD, shouldest mark iniquities, O Lord, who shall stand? But there is forgiveness with thee, that thou mayest be feared” (Psalm 130:3–4).",
+    "nt": "St. Paul urges, “Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye” (Colossians 3:13).",
+    "history": "In May 1981 Pope John Paul II was shot and seriously wounded in St. Peter's Square in Rome. In December 1983 he visited the gunman in prison, sat and spoke with him privately, and forgave him. The picture of the two men together went around the world.",
+    "life": {
+     "name": "Joseph, son of Jacob",
+     "text": "Joseph's brothers sold him into slavery. When at last they stood powerless before him in Egypt, he wept, made himself known to them, and told them not to be grieved, for God had sent him ahead to save lives (Genesis 45). He chose forgiveness over revenge."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Shopkeeper's Debt Book",
+   "body": [
+    "There is a story told of an old village shopkeeper who kept a thick debt book behind his counter. Half the village owed him something, and he remembered every name.",
+    "One Holy Saturday, after the service of forgiveness, he opened the book and thought of the servant who was forgiven ten thousand talents yet would not forgive a hundred pence. Slowly he drew a line through page after page. On Easter morning a notice hung on his shutter: “All debts before today are cancelled. Christ is risen.” Some thought him foolish, but he said he had never sung the Easter hymns so freely."
+   ]
+  },
+  "conclusion": "No seal could hold the Lord of life, and He is at work even in today's silence. He brings good tidings to the departed, so we pray for them with hope. And because He has forgiven us so much, we forgive one another before we greet His Resurrection.",
+  "takeaway": "No seal can hold Him, His good news reaches even the dead, and those He forgives must forgive.",
+  "prayer": "O Lord Jesus Christ, who rested in the tomb and went down to proclaim good tidings to the departed, grant rest to all who have fallen asleep in You. Teach us to wait in faith when our hopes seem buried, and give us hearts that forgive as we have been forgiven, that we may rejoice in Your Resurrection, with Your Father and Your Holy Spirit, for ever. Amen."
+ },
+ "2027-03-28": {
+  "date": "2027-03-28",
+  "title": "He Is Risen; He Is Not Here",
+  "occasion": "Easter · Kyomtho — the Resurrection of our Lord",
+  "readings": "St. Mark 16:1–8 · St. Matthew 28:1–20",
+  "intro": [
+   "Christ is risen! He is truly risen! Very early on the first day of the week, the women came to the tomb with spices, asking, “Who shall roll us away the stone from the door of the sepulchre?” But the stone was rolled away, and an angel said, “Be not affrighted: Ye seek Jesus of Nazareth, which was crucified: he is risen; he is not here” (St. Mark 16:3, 6).",
+   "In the service of the Holy Cross we hear the risen Lord's words, “Peace I leave with you, my peace I give unto you” (St. John 14:27). Easter gives us three gifts: victory over death, a message to share, and the peace of the risen Christ."
+  ],
+  "points": [
+   {
+    "heading": "1. The Stone Is Rolled Away",
+    "body": [
+     "The women came expecting a dead body and worrying about a stone too heavy for them. They found that God had already dealt with what they feared most. Many of us carry stones we cannot move: a fear, a sin, a grief for someone we have lost. Easter tells us that the heaviest stone of all, death itself, has been rolled away. Because Christ lives, we shall live also, and our departed loved ones will rise with Him."
+    ],
+    "ot": "God promised through Hosea, “I will ransom them from the power of the grave; I will redeem them from death: O death, I will be thy plagues; O grave, I will be thy destruction” (Hosea 13:14). On Easter morning the promise was kept.",
+    "nt": "St. Paul writes, “Knowing that Christ being raised from the dead dieth no more; death hath no more dominion over him” (Romans 6:9). Through baptism we share His risen life.",
+    "history": "In the fourth century the Emperor Constantine had a great church built in Jerusalem over the place honoured as the Lord's tomb. The Church of the Holy Sepulchre, also called the Church of the Resurrection, was dedicated in 335, and for nearly seventeen centuries pilgrims have gone there to proclaim that the tomb is empty.",
+    "life": {
+     "name": "Salome",
+     "text": "Salome followed Jesus from Galilee and ministered to Him. She watched from afar at the Cross and rose very early to bring spices to His tomb (St. Mark 15:40; 16:1). Her love brought her to the grave, and there she was among the first to hear that He is risen."
+    }
+   },
+   {
+    "heading": "2. Go Quickly and Tell",
+    "body": [
+     "The angel told the women, “go quickly, and tell his disciples that he is risen from the dead” (St. Matthew 28:7). Then the risen Lord sent His apostles: “Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost” (St. Matthew 28:19). The guards were paid to spread a lie, but the truth could not be hidden. We share the good news when we greet one another at Easter, when we speak of Christ at home, and when our joy shows that He is alive. And He promises, “lo, I am with you alway, even unto the end of the world.”"
+    ],
+    "ot": "Isaiah rejoiced, “How beautiful upon the mountains are the feet of him that bringeth good tidings, that publisheth peace” (Isaiah 52:7). Everyone who shares the Easter message has beautiful feet.",
+    "nt": "The Lord told the apostles, “ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth” (Acts 1:8). The news of the empty tomb reached even our own Malankara.",
+    "history": "From early times Christians have greeted one another at Easter with “Christ is risen!” and answered, “He is truly risen!” The greeting is still exchanged in Syriac, Malayalam, Greek, Arabic and many other languages. Each time we say it, we pass on the news as the women did.",
+    "life": {
+     "name": "Joanna",
+     "text": "Joanna, the wife of Chuza, Herod's steward, was one of the women who supported Jesus from their own means (St. Luke 8:3). She was among those who found the empty tomb and told the apostles (St. Luke 24:10), one of the first messengers of the Resurrection."
+    }
+   },
+   {
+    "heading": "3. Peace Be unto You",
+    "body": [
+     "In the service of the Holy Cross the Lord says, “not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid” (St. John 14:27). The world's peace depends on everything going well; Christ's peace is given even in trouble, because He has overcome death. In the same reading He calls us His friends: “Greater love hath no man than this, that a man lay down his life for his friends” (St. John 15:13). The peace of Easter is meant to fill our homes, heal our quarrels and make us peacemakers."
+    ],
+    "ot": "God gave the priests of Israel a blessing for His people, ending, “The LORD lift up his countenance upon thee, and give thee peace” (Numbers 6:26). In the risen Christ, God's face shines on us.",
+    "nt": "On Easter evening the disciples hid behind shut doors for fear. Jesus “stood in the midst, and saith unto them, Peace be unto you” (St. John 20:19). He showed them His hands and His side, and they were glad.",
+    "history": "After the Easter night prayers, the Syriac Orthodox Church keeps the service of the Holy Cross. The Cross is carried in procession and raised in blessing, and the faithful hear again the Lord's words of peace. The Cross that was a sign of shame on Friday is lifted up as the sign of victory.",
+    "life": {
+     "name": "St. John the Evangelist",
+     "text": "St. John, the beloved disciple, stood at the Cross, took the Theotokos into his home, and ran to the empty tomb on Easter morning. Tradition says that in old age, too weak for long sermons, he would simply tell the faithful to love one another."
+    }
+   }
+  ],
+  "story": {
+   "title": "The Old Man at the Gate",
+   "body": [
+    "Imagine an old man named Kunjappan in a village beside the backwaters. Every Easter, after the night service, he walked from gate to gate in the grey dawn, calling, “Christ is risen!” Some neighbours answered, “He is truly risen!” Others, who were not Christians, just smiled and waved.",
+    "One year Kunjappan had fallen asleep in the Lord, and his grandson Abin, tired and sad, went out alone. At the first gate, before he could speak, the neighbour called to him, “Christ is risen!” The good news his grandfather had carried for fifty years had taken root."
+   ]
+  },
+  "conclusion": "The stone is rolled away and death is defeated. Christ sends us, like the women, to tell the good news, and He gives us His peace, which the world cannot give or take away. Let us live as Easter people: full of hope, eager to share His joy, and at peace with God and one another.",
+  "takeaway": "Christ is risen: death is defeated, the news is ours to share, and His peace is ours to keep.",
+  "prayer": "O risen Lord Jesus Christ, who trampled down death by Your death and rose in glory on the third day, fill our hearts with the joy of Your Resurrection. Roll away every stone that weighs us down, make us bold messengers of Your good news, and give us Your peace, that we may rise with You on the last day. Glory to You, with Your Father and Your Holy Spirit, for ever. Amen."
  }
 };

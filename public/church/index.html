@@ -10,9 +10,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="church.css">
-  <script src="calendar-2027.js"></script>
-  <script src="sermons-2027.js"></script>
+  <link rel="stylesheet" href="church.css?v=20270302">
+  <script src="calendar-2027.js?v=20270302"></script>
+  <script src="sermons-2027.js?v=20270302"></script>
 </head>
 <body>
   <header class="hero">
@@ -128,9 +128,9 @@
   const dayName = (d) => { const ev = shown(d).find((e) => e.type === "sunday"); return ev ? ev.title : d.sunday ? "Sunday Holy Qurbono" : ""; };
   // readings for a day: from the calendar, plus any sermon reading not already listed there
   const readingsOf = (d) => {
-    const fromCal = shown(d).map((e) => e.readings).filter(Boolean);
+    const fromCal = shown(d).flatMap((e) => e.readings || []);
     const norm = (s) => s.replace(/\s+/g, "");
-    const extra = (sermonsOn[d.date] || []).map((s) => s.readings).filter((r) => r && !fromCal.some((c) => norm(c).includes(norm(r))));
+    const extra = (sermonsOn[d.date] || []).map((s) => s.readings).filter((r) => r && !norm(fromCal.join("")).includes(norm(r)));
     return [...new Set([...fromCal, ...extra])];
   };
 
@@ -196,7 +196,7 @@
       ${sermonBtns(nextSun) || `<p>Sermon to be added</p>`}</div></div>
     <div class="card photo"><img src="img/perunnal-manarcad.webp" alt="Perunnal lights at Manarcad Cathedral" width="700" height="460"><div class="in">
       <span class="lbl">${nextImp ? (when(nextImp.date) || "Coming feast / fast") + " · " + long(nextImp.date) : "Coming feast / fast"}</span>
-      ${nextImp ? impSameDay.map((e) => `<h3>${esc(e.title)}</h3>${e.readings ? `<p class="rd">${esc(e.readings)}</p>` : ""}`).join("") + sermonBtns(nextImp.date) : `<h3>—</h3>`}</div></div>
+      ${nextImp ? impSameDay.map((e) => `<h3>${esc(e.title)}</h3>${[].concat(e.readings || []).map((r) => `<p class="rd">${esc(r)}</p>`).join("")}`).join("") + sermonBtns(nextImp.date) : `<h3>—</h3>`}</div></div>
     ${seasonCard}`;
 
   // ---------- this week (Sunday to Saturday) ----------
