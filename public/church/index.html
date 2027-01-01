@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&family=Noto+Sans+Syriac+Western:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="church.css?v=20271227">
+  <link rel="stylesheet" href="church.css?v=20270102">
   <script src="calendar-2027.js?v=20271227"></script>
   <script src="sermons-2027.js?v=20271227"></script>
   <script src="prayers.js?v=20271227"></script>
@@ -483,18 +483,59 @@
     const x = P.hours.find((y) => y.id === b.dataset.hour); viewing = x === hourAt(new Date()) ? null : x; renderHours();
     $("hourNow").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  // a prayer line: "Leader: …", "People: …", "» instruction", "+ with the sign of the cross", "## heading", "" (gap)
-  const lineHTML = (l) => {
-    if (l === "") return `<p class="gap"></p>`;
-    if (l.startsWith("## ")) return `<h5 class="psub">${esc(l.slice(3))}</h5>`;
-    if (l.startsWith("» ")) return `<p class="rub">${esc(l.slice(2))}</p>`;
-    const m = l.match(/^(Leader|People|Response|Priest|Deacon|Celebrant|Congregation|Choir|All|Reader|Penitent):\s*(.*)$/);
-    const body = m ? m[2] : l, cross = body.startsWith("+ ");
-    return `<p class="${m ? "spk " + m[1].toLowerCase() : ""}${cross ? " crs" : ""}">${m ? `<b>${m[1]}</b> ` : ""}${cross ? '<span class="x" aria-label="sign of the cross">✚</span> ' + esc(body.slice(2)) : esc(body)}</p>`;
-  };
+  // ---------- typesetting prayer text like a prayer book ----------
+  // Lines are grouped into "turns": a speaker's line plus the lines that follow it, set under one label in the margin.
+  // The people's parts are bold; hymn stanzas are set as verse with the number in the margin;
+  // "(Thrice)" rubrics become a ×3 mark on the line before; crosses become a red ✚.
+  const SPK = /^(Leader|People|Response|Priest|Deacon|Celebrant|Congregation|Choir|All|Reader|Penitent):\s*(.*)$/;
+  const PEOPLE = new Set(["People", "Response", "All", "Congregation", "Choir"]);
+  const REPEAT = /^[(\[]?\s*(?:repeat\s+|say\s+)?(thrice|three times|3 times|twice|two times|2 times)\s*\.?\s*[)\]]?\.?$/i;
+  const CROSS = '<span class="x" role="img" aria-label="sign of the cross">✚</span>';
+  const inlineHTML = (s) => esc(s.replace(/\.{3,}|…+/g, "…").replace(/\(\+\)/g, "+").replace(/(\w)-(?=\w)/g, "$1\u2011")).replace(/\+/g, CROSS);
+  function typeset(lines) {
+    const out = [];
+    let turn = null, alternate = false, side = 0;
+    const flush = () => { if (turn && turn.lines.length) out.push(turn); turn = null; };
+    const last = () => (turn && turn.lines.length ? turn : [...out].reverse().find((u) => u.lines));
+    (lines || []).forEach((raw) => {
+      const l = raw.trim();
+      if (l === "") { flush(); if (out.length && out[out.length - 1].gap !== true) out.push({ gap: true }); return; }
+      if (l.startsWith("## ")) { flush(); alternate = false; out.push({ head: l.slice(3) }); return; }
+      if (l.startsWith("» ")) {
+        const r = l.slice(2).trim(), rep = r.match(REPEAT), u = last();
+        if (rep && u) { u.lines[u.lines.length - 1].times = /thrice|three|3/i.test(rep[1]) ? 3 : 2; return; }
+        flush(); if (/alternat/i.test(r)) { alternate = true; side = 0; }
+        out.push({ rub: r.replace(/^\((.*)\)\.?$/, "$1").replace(/^\[(.*)\]\.?$/, "$1") }); return;
+      }
+      const m = l.match(SPK);
+      if (m) { flush(); turn = { who: m[1], lines: [] }; if (m[2]) turn.lines.push({ t: m[2] }); return; }
+      if (alternate) { flush(); out.push({ side: side++ % 2, lines: [{ t: l }] }); return; }
+      if (!turn) turn = { who: null, lines: [] };
+      const n = l.match(/^(\d{1,2})\.\s+(.+)$/);
+      if (n && turn.lines.length) { flush(); turn = { who: null, lines: [] }; }   // a new stanza
+      turn.lines.push(n ? { t: n[2], num: n[1] } : { t: l });
+    });
+    flush();
+    while (out.length && out[out.length - 1].gap) out.pop();
+    return out.map((u) => {
+      if (u.gap) return `<div class="ugap"></div>`;
+      if (u.head) { const n = u.head.match(/^(\d{1,2})\.\s+(.+)$/); return `<h5 class="psub">${n ? `<span class="hn">${n[1]}</span>` : ""}${inlineHTML(n ? n[2] : u.head)}</h5>`; }
+      if (u.rub) return `<p class="rub">${inlineHTML(u.rub)}</p>`;
+      const verse = u.lines.length > 1 && u.lines.every((x) => x.t.length <= 120);
+      const num = u.lines[0].num;
+      const lineP = (x, i) => {
+        const letters = x.t.replace(/[^A-Za-z]/g, "");
+        const cls = [letters.length > 12 && x.t === x.t.toUpperCase() ? "sc" : "",
+          /^\(.*\)\.?$/.test(x.t) ? "par" : "", /…$/.test(x.t.replace(/\.{3,}/g, "…")) && x.t.length < 90 ? "inc" : ""].filter(Boolean).join(" ");
+        return `<p${cls ? ` class="${cls}"` : ""}>${i && x.num ? `<b class="inum">${x.num}.</b> ` : ""}${inlineHTML(x.t)}${x.times ? ` <span class="rep" title="Say it ${x.times === 3 ? "three" : "two"} times">×${x.times}</span>` : ""}</p>`;
+      };
+      const label = u.who ? `<span class="who">${esc(u.who)}</span>` : num ? `<span class="who num">${num}</span>` : `<span class="who"></span>`;
+      return `<div class="u${u.who ? " spk " + u.who.toLowerCase() : ""}${u.who && PEOPLE.has(u.who) ? " ppl" : ""}${verse ? " vs" : ""}${u.side !== undefined ? " side" + u.side : ""}${!u.who && num ? " n" : ""}">${label}<div class="ut">${u.lines.map(lineP).join("")}</div></div>`;
+    }).join("");
+  }
   const block = (b) => typeof b === "string" ? { id: b, ...(P.blocks || {})[b] } : b;
   const blockHTML = (b, tag = "h4") => `<${tag}>${esc(b.title)}${b.syriac ? ` <span class="syr" lang="syc">${esc(b.syriac)}</span>` : ""}${b.note ? ` <small>${esc(b.note)}</small>` : ""}</${tag}>
-    ${b.when ? `<p class="pw">${esc(b.when)}</p>` : ""}<div class="pl">${(b.lines || []).map(lineHTML).join("")}</div>${b.source ? `<p class="ps">${esc(b.source)}</p>` : ""}`;
+    ${b.when ? `<p class="pw">${esc(b.when)}</p>` : ""}<div class="pl">${typeset(b.lines)}</div>${b.source ? `<p class="ps">${esc(b.source)}</p>` : ""}`;
   $("prayerList").innerHTML = P.prayers.map(block).filter((b) => b.lines).map((b) => `<article class="card prayer" id="prayer-${b.id}">${blockHTML(b)}</article>`).join("");
   $("psalmList").innerHTML = (P.psalms || []).map(block).filter((b) => b.lines).map((b) => `<article class="card prayer" id="prayer-${b.id}">${blockHTML(b)}</article>`).join("");
 
@@ -532,7 +573,7 @@
     const seen = new Set();
     $("prayerBody").innerHTML = `<p class="s-occ">${esc(h.english)} · ${esc(h.time)}</p>
       <h2>${h.icon} ${esc(h.name)} <span class="syr" lang="syc">${esc(h.syriac)}</span></h2>
-      <p class="pr-legend"><b>Leader</b> and <b>People</b> mark who prays each part · <span class="x">✚</span> sign of the cross</p>
+      ${readBar()}<p class="pr-legend"><b class="k-l">Leader</b> says · <b class="k-p">People</b> answer in bold · <span class="x">✚</span> sign of the cross · <span class="rep">×3</span> three times</p>
       <div class="divider"><i></i></div>
       ${h.text.map((part) => { const b = block(part); if (!b.lines) return "";
         if (typeof part === "string" && seen.has(part)) return `<details class="pr-sec again"><summary>${esc(b.title)}</summary>${blockHTML(b, "h3")}</details>`;
@@ -583,23 +624,55 @@
       <span class="sc-ic" aria-hidden="true">📖</span><h4>${esc(b.title)}</h4>${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ""}
       <small>${b.sections.length} parts · ${esc(b.languages.join(" & "))}</small></button>`).join("") || "<p>No books found.</p>";
   }
+  // reading bar: text size (remembered) and keep the screen awake while praying
+  const SIZES = [0.9, 1, 1.12, 1.25, 1.4, 1.6];
+  let sizeI = Math.max(0, SIZES.indexOf(+localStorage.getItem("churchTextSize") || 1.12)); if (SIZES[sizeI] === undefined) sizeI = 2;
+  const applySize = () => document.documentElement.style.setProperty("--ts", SIZES[sizeI]);
+  applySize();
+  let wake = null;
+  const readBar = () => `<div class="rbar" role="toolbar" aria-label="Reading"><span class="rb-l">Text</span>
+      <button data-size="-1" aria-label="Smaller text" ${sizeI === 0 ? "disabled" : ""}>A−</button><button data-size="1" aria-label="Larger text" ${sizeI === SIZES.length - 1 ? "disabled" : ""}>A+</button>
+      ${"wakeLock" in navigator ? `<button data-wake class="${wake ? "on" : ""}" aria-pressed="${!!wake}">${wake ? "☀ Screen stays on" : "☀ Keep screen on"}</button>` : ""}</div>`;
+  document.addEventListener("click", async (e) => {
+    const z = e.target.closest("[data-size]");
+    if (z) { sizeI = Math.min(SIZES.length - 1, Math.max(0, sizeI + +z.dataset.size)); localStorage.setItem("churchTextSize", SIZES[sizeI]); applySize();
+      document.querySelectorAll(".rbar").forEach((r) => { r.querySelector('[data-size="-1"]').disabled = sizeI === 0; r.querySelector('[data-size="1"]').disabled = sizeI === SIZES.length - 1; }); return; }
+    const w = e.target.closest("[data-wake]"); if (!w) return;
+    try { if (wake) { await wake.release(); wake = null; } else { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; syncWake(); }); } } catch (err) { wake = null; }
+    syncWake();
+  });
+  const syncWake = () => document.querySelectorAll("[data-wake]").forEach((b) => { b.classList.toggle("on", !!wake); b.setAttribute("aria-pressed", !!wake); b.textContent = wake ? "☀ Screen stays on" : "☀ Keep screen on"; });
+  // a key to the marks used in this part only
+  const keyFor = (ls) => {
+    const t = ls.join("\n"), k = [];
+    const lead = t.match(/^(Leader|Priest|Deacon|Celebrant|Reader):/m), ppl = t.match(/^(People|Response|All|Congregation|Choir):/m);
+    if (lead) k.push(`<span><b class="k-l">${lead[1]}</b> says</span>`);
+    if (ppl) k.push(`<span><b class="k-p">${ppl[1]}</b> in bold</span>`);
+    if (/\+/.test(t)) k.push(`<span>${CROSS} sign of the cross</span>`);
+    if (ls.some((l) => l.startsWith("» ") && REPEAT.test(l.slice(2).trim()))) k.push(`<span><span class="rep">×3</span> say it three times</span>`);
+    if (/alternat/i.test(t)) k.push(`<span><b class="k-l">I · II</b> two sides in turn</span>`);
+    return k.length ? `<p class="bv-key">${k.join("")}</p>` : "";
+  };
   function openBook(id, secId, ws = []) {
     const b = BOOKS().find((x) => x.id === id); if (!b) return;
     const sec = b.sections.find((s) => s.id === secId) || b.sections[0];
-    const two = b.languages.length > 1, lang = bookLang[b.id] || (two ? "both" : "main");
+    const two = b.languages.length > 1, lang = bookLang[b.id] || (two ? (innerWidth > 860 ? "both" : "main") : "main");
     const groups = []; b.sections.forEach((s) => { const g = s.group || ""; let G = groups.find((x) => x.g === g); if (!G) groups.push(G = { g, list: [] }); G.list.push(s); });
-    const col = (lines, label) => `<div class="bcol">${label ? `<p class="bcol-l">${esc(label)}</p>` : ""}<div class="pl">${(lines || []).map(lineHTML).join("")}</div></div>`;
+    const col = (lines, label) => `<div class="bcol">${label ? `<p class="bcol-l">${esc(label)}</p>` : ""}<div class="pl">${typeset(lines)}</div></div>`;
     const i = b.sections.indexOf(sec), prev = b.sections[i - 1], next = b.sections[i + 1];
+    const wide = two && lang === "both" && !!sec.alt;   // two languages side by side: give the text the full width
     $("bookView").innerHTML = `
       <div class="bv-top"><button class="bv-back" data-shelf>← All service books</button>
         ${two ? `<div class="seg" role="group" aria-label="Language">${[["main", b.languages[0]], ["alt", b.languages[1]], ["both", "Side by side"]].map(([k, l]) => `<button data-lang="${k}" class="${lang === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>` : ""}</div>
-      <div class="bv-head"><h3>${esc(b.title)}</h3><p>${esc(b.source || "")}</p></div>
-      <div class="bv-body">
-        <nav class="bv-toc" aria-label="Contents"><details ${innerWidth > 860 ? "open" : ""}><summary>Contents</summary>
+      <div class="bv-head"><h3>${esc(b.title)}</h3>${b.source ? `<p>${esc(b.source)}</p>` : ""}</div>
+      <div class="bv-body${wide ? " wide" : ""}">
+        <nav class="bv-toc" aria-label="Contents"><details ${innerWidth > 860 && !wide ? "open" : ""}><summary>Contents</summary>
           ${groups.map((G) => `${G.g ? `<p class="toc-g">${esc(G.g)}</p>` : ""}${G.list.map((s) => `<a href="#book-${b.id}/${s.id}" data-sec="${s.id}" class="${s === sec ? "on" : ""}">${esc(s.title)}</a>`).join("")}`).join("")}
         </details></nav>
         <article class="bv-text card">
-          ${sec.group ? `<p class="s-occ">${esc(sec.group)}</p>` : ""}<h2>${esc(sec.title)}</h2>
+          ${readBar()}
+          <header class="bv-title">${sec.group ? `<p class="s-occ">${esc(sec.group)}</p>` : ""}<h2>${esc(sec.title)}</h2>
+            ${keyFor([...sec.lines, ...(sec.alt || [])])}</header>
           <div class="bcols ${two && lang === "both" && sec.alt ? "two" : ""}">
             ${two && lang === "alt" ? col(sec.alt || sec.lines) : two && lang === "both" && sec.alt ? col(sec.lines, b.languages[0]) + col(sec.alt, b.languages[1]) : col(sec.lines)}
           </div>
