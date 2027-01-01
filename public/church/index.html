@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a0c10">
-  <title>Church · Calendar, Prayers &amp; Learn Syriac · VJLabs</title>
+  <title>Church · Calendar, Prayers, Service Books &amp; Learnings · VJLabs</title>
   <meta name="description" content="Malankara Jacobite Syriac Orthodox Church: the 2027 calendar with feasts, fasts and sermons, the seven hours of prayer with the prayer of the hour, and Learn Syriac.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&family=Noto+Sans+Syriac+Western:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="church.css?v=20271227">
   <script src="calendar-2027.js?v=20271227"></script>
   <script src="sermons-2027.js?v=20271227"></script>
   <script src="prayers.js?v=20271227"></script>
+  <script src="learnings.js?v=20271227"></script>
 </head>
 <body>
   <header class="hero">
@@ -22,7 +23,7 @@
       <img class="medallion" src="img/cross-manarcad.webp" width="150" height="150" alt="The stone cross in front of St. Mary's Jacobite Syrian Cathedral, Manarcad">
       <p class="greet syr" lang="syc">ܫܠܡܐ ܥܡܟܘܢ</p>
       <p class="greet-en">Shlomo ʿamkhun · Peace be with you</p>
-      <h1>Church<span>Calendar · Prayers · Learn Syriac</span></h1>
+      <h1>Church<span>Calendar · Prayers · Service Books · Learnings</span></h1>
       <p class="verse">“I was glad when they said unto me, Let us go into the house of the Lord.”<small>Psalm 122:1</small></p>
     </div>
   </header>
@@ -31,6 +32,8 @@
     <div class="wrap tabs-in" role="tablist">
       <a href="#calendar" data-tab="calendar" role="tab"><span aria-hidden="true">📅</span> Calendar</a>
       <a href="#prayers" data-tab="prayers" role="tab"><span aria-hidden="true">🙏</span> Prayers</a>
+      <a href="#service-books" data-tab="books" role="tab"><span aria-hidden="true">📖</span> Service Books</a>
+      <a href="#learnings" data-tab="learnings" role="tab"><span aria-hidden="true">🕯️</span> Learnings</a>
       <a href="#learn-syriac" data-tab="learn" role="tab"><span class="syr" aria-hidden="true" lang="syc">ܐ</span> Learn Syriac</a>
     </div>
   </nav>
@@ -85,6 +88,43 @@
       <div class="hours" id="hours"></div>
       <h3 class="sub-h" id="prayer-list">Prayers of every hour</h3>
       <div class="prayers" id="prayerList"></div>
+      <h3 class="sub-h" id="psalms">Psalms 91 and 121</h3>
+      <p class="sub-p">Prayed at Suttoro, before sleep: “He that dwelleth in the secret place of the most High…”</p>
+      <div class="prayers one" id="psalmList"></div>
+    </main>
+  </div>
+
+  <div class="tab" id="tab-books" role="tabpanel" hidden>
+    <main class="wrap">
+      <div class="sec-head">
+        <div class="divider"><i></i></div>
+        <h2>Service Books</h2>
+        <p>The prayer books of our Church: the Holy Qurbana and the prayers of the Great Lent, in English and Manglish.</p>
+      </div>
+      <div class="lib-search">
+        <div class="qbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="bookQ" placeholder="Search the service books… (e.g. Kurielaison, Psalm 91, Sleeba)" autocomplete="off" aria-label="Search the service books"></div>
+      </div>
+      <div id="bookResults" class="lib-results" hidden></div>
+      <div id="bookShelf" class="shelf"><p class="loading-note">Loading the books…</p></div>
+      <section id="bookView" class="book-view" hidden></section>
+    </main>
+  </div>
+
+  <div class="tab" id="tab-learnings" role="tabpanel" hidden>
+    <main class="wrap">
+      <div class="sec-head">
+        <div class="divider"><i></i></div>
+        <h2>Learnings</h2>
+        <p>Understand our faith and worship: the meaning of the Holy Qurbana, the feasts, the sacraments and the saints.</p>
+      </div>
+      <div class="lib-search">
+        <div class="qbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input type="search" id="learnQ" placeholder="Search the learnings… (e.g. censer, Anaphora, Thubden)" autocomplete="off" aria-label="Search the learnings"></div>
+      </div>
+      <div id="learnResults" class="lib-results" hidden></div>
+      <div id="learnList" class="shelf"></div>
+      <section id="learnView" class="book-view" hidden></section>
     </main>
   </div>
 
@@ -432,7 +472,7 @@
       <blockquote>“${esc(h.verse.text)}”<cite>${esc(h.verse.ref)}</cite></blockquote>
       <div class="hn-prayer"><span>Pray</span><p>${esc(h.prayer)}</p></div>
       <details class="hn-order"><summary>What is prayed at ${esc(h.name)}</summary><ol>${h.order.map((o) => `<li>${esc(o)}</li>`).join("")}</ol></details>
-      <div class="hn-btns">${h.text ? `<button class="btn-gold" data-pray="${h.id}">Pray ${esc(h.name)} in full</button>` : `<a class="btn-gold" href="#prayer-qaumo">Pray the Qaumo</a>`}<a class="btn-line" href="/church/learn-syriac/#/prayers/${h.id}">Pray it in Syriac</a></div>
+      <div class="hn-btns">${h.text ? `<button class="btn-gold" data-pray="${h.id}">Pray ${esc(h.name)} in full</button>` : `<a class="btn-gold" href="#prayer-qaumo">Pray the Qaumo</a>`}<button class="btn-line" data-syriac="${h.id}">Pray it in Syriac <span class="syr" lang="syc">ܣܘܪܝܝܐ</span></button></div>
       ${h === cur ? `<p class="hn-next">Next: <b>${esc(nh.name)}</b> at ${esc(nh.time)} · in ${untilNext(now, nh)}</p>` : ""}`;
     if ($("hnBack")) $("hnBack").onclick = () => { viewing = null; renderHours(); };
     $("hours").innerHTML = P.hours.slice(5).concat(P.hours.slice(0, 5)).map((x) => `<button class="hr ${x === cur ? "cur" : ""} ${x === h ? "sel" : ""}" data-hour="${x.id}">
@@ -448,14 +488,43 @@
     if (l === "") return `<p class="gap"></p>`;
     if (l.startsWith("## ")) return `<h5 class="psub">${esc(l.slice(3))}</h5>`;
     if (l.startsWith("» ")) return `<p class="rub">${esc(l.slice(2))}</p>`;
-    const m = l.match(/^(Leader|People):\s*(.*)$/);
+    const m = l.match(/^(Leader|People|Response|Priest|Deacon|Celebrant|Congregation|Choir|All|Reader|Penitent):\s*(.*)$/);
     const body = m ? m[2] : l, cross = body.startsWith("+ ");
-    return `<p class="${m ? m[1].toLowerCase() : ""}${cross ? " crs" : ""}">${m ? `<b>${m[1]}</b> ` : ""}${cross ? '<span class="x" aria-label="sign of the cross">✚</span> ' + esc(body.slice(2)) : esc(body)}</p>`;
+    return `<p class="${m ? "spk " + m[1].toLowerCase() : ""}${cross ? " crs" : ""}">${m ? `<b>${m[1]}</b> ` : ""}${cross ? '<span class="x" aria-label="sign of the cross">✚</span> ' + esc(body.slice(2)) : esc(body)}</p>`;
   };
   const block = (b) => typeof b === "string" ? { id: b, ...(P.blocks || {})[b] } : b;
   const blockHTML = (b, tag = "h4") => `<${tag}>${esc(b.title)}${b.syriac ? ` <span class="syr" lang="syc">${esc(b.syriac)}</span>` : ""}${b.note ? ` <small>${esc(b.note)}</small>` : ""}</${tag}>
     ${b.when ? `<p class="pw">${esc(b.when)}</p>` : ""}<div class="pl">${(b.lines || []).map(lineHTML).join("")}</div>${b.source ? `<p class="ps">${esc(b.source)}</p>` : ""}`;
   $("prayerList").innerHTML = P.prayers.map(block).filter((b) => b.lines).map((b) => `<article class="card prayer" id="prayer-${b.id}">${blockHTML(b)}</article>`).join("");
+  $("psalmList").innerHTML = (P.psalms || []).map(block).filter((b) => b.lines).map((b) => `<article class="card prayer" id="prayer-${b.id}">${blockHTML(b)}</article>`).join("");
+
+  // ---------- pray an hour in Syriac (a copy of the Learn Syriac texts, shown here) ----------
+  let syrReady = null;
+  const loadSyriac = () => syrReady || (syrReady = new Promise((ok) => { const s = document.createElement("script"); s.src = "syriac-hours.js?v=20271227"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); }));
+  function openSyriac(id) {
+    loadSyriac().then(() => {
+      const H = (window.CHURCH_SYRIAC_HOURS || []).find((x) => x.id === id); if (!H) return;
+      const seen = new Set();
+      const partHTML = (p) => {
+        if (p.kind === "note") return `<section class="sy-part sy-note"><h3>${esc(p.title)}</h3>${p.text ? `<p>${esc(p.text)}</p>` : ""}</section>`;
+        const head = `<h3>${esc(p.title)}${p.syriac ? ` <span class="syr" lang="syc">${esc(p.syriac)}</span>` : ""}${p.subtitle ? ` <small>${esc(p.subtitle)}</small>` : ""}</h3>`;
+        const body = p.kind === "psalm"
+          ? `${p.note ? `<p class="sy-intro">${esc(p.note)}</p>` : ""}<div class="sy-lines">${p.lines.map((l) => `<div class="sy-l"><p class="sy-syr syr" lang="syc" dir="rtl">${esc(l.syr)}</p><p class="sy-say">${esc(l.say)}</p></div>`).join("")}</div>
+             ${p.english.length ? `<details class="sy-en"><summary>English</summary>${p.english.map((v) => `<p><sup>${v.v}</sup> ${esc(v.text)}</p>`).join("")}</details>` : ""}`
+          : `${p.intro ? `<p class="sy-intro">${esc(p.intro)}</p>` : ""}<div class="sy-lines">${p.items.map((i) => `<div class="sy-l"><p class="sy-syr syr" lang="syc" dir="rtl">${esc(i.syr)}</p><p class="sy-say">${esc(i.say)}</p><p class="sy-eng">${esc(i.en)}${i.note ? ` <em>— ${esc(i.note)}</em>` : ""}</p></div>`).join("")}</div>
+             ${p.checked ? "" : `<p class="sy-src">Traditional wording — please check it with your priest or malphono.</p>`}`;
+        if (p.id && seen.has(p.id)) return `<details class="pr-sec again sy-part"><summary>${esc(p.title)}</summary>${body}</details>`;
+        if (p.id) seen.add(p.id);
+        return `<section class="sy-part">${head}${body}</section>`;
+      };
+      $("prayerBody").innerHTML = `<p class="s-occ">${esc(H.english)} · ${esc(H.time)} · in Syriac</p>
+        <h2>${esc(H.name)} <span class="syr" lang="syc">${esc(H.syriac)}</span></h2>
+        <p class="pr-legend">Each line: the Syriac (Serto), how to say it, and the English.</p>
+        <div class="divider"><i></i></div>${H.parts.map(partHTML).join("")}`;
+      $("prayerDlg").showModal(); $("prayerDlg").scrollTop = 0;
+      history.replaceState(null, "", "#syriac-" + id);
+    });
+  }
 
   // the full order of an hour, in a reader (shared prayers after their first use fold away)
   function openPrayer(id) {
@@ -468,34 +537,161 @@
       ${h.text.map((part) => { const b = block(part); if (!b.lines) return "";
         if (typeof part === "string" && seen.has(part)) return `<details class="pr-sec again"><summary>${esc(b.title)}</summary>${blockHTML(b, "h3")}</details>`;
         if (typeof part === "string") seen.add(part);
-        return `<section class="pr-sec">${blockHTML(b, "h3")}</section>`; }).join("")}
-      <p class="ps">Text from the parish prayer book.</p>`;
+        return `<section class="pr-sec">${blockHTML(b, "h3")}</section>`; }).join("")}`;
     $("prayerDlg").showModal(); $("prayerDlg").scrollTop = 0;
     history.replaceState(null, "", "#pray-" + id);
   }
   $("prayerClose").onclick = () => $("prayerDlg").close();
-  $("prayerDlg").addEventListener("close", () => { if (location.hash.startsWith("#pray-")) history.replaceState(null, "", "#prayers"); });
+  $("prayerDlg").addEventListener("close", () => { if (/^#(pray|syriac)-/.test(location.hash)) history.replaceState(null, "", "#prayers"); });
   $("prayerDlg").addEventListener("click", (e) => { if (e.target === $("prayerDlg")) $("prayerDlg").close(); });
-  $("hourNow").addEventListener("click", (e) => { const b = e.target.closest("[data-pray]"); if (b) openPrayer(b.dataset.pray); });
+  $("hourNow").addEventListener("click", (e) => { const b = e.target.closest("[data-pray]"); if (b) openPrayer(b.dataset.pray); const sy = e.target.closest("[data-syriac]"); if (sy) openSyriac(sy.dataset.syriac); });
   renderHours();
   setInterval(() => { renderHours(); }, 60000);
 
-  // ---------- section tabs: Calendar · Prayers · Learn Syriac ----------
-  const TABS = { calendar: "tab-calendar", prayers: "tab-prayers", learn: "tab-learn" };
-  const HASH = { calendar: "#calendar", prayers: "#prayers", learn: "#learn-syriac" };
+  // ---------- library helpers (Service Books + Learnings) ----------
+  const words = (q) => norm(q).split(" ").filter(Boolean);
+  const hitAll = (t, ws) => ws.every((w) => (" " + t).includes(" " + w));
+  const snippet = (text, ws) => {
+    const low = text.toLowerCase(); let i = -1;
+    for (const w of ws) { const j = low.indexOf(w); if (j >= 0 && (i < 0 || j < i)) i = j; }
+    const from = Math.max(0, i - 60), s = (from ? "…" : "") + text.slice(from, from + 180) + (text.length > from + 180 ? "…" : "");
+    let out = esc(s); ws.forEach((w) => { if (w.length > 1) out = out.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"), "<mark>$1</mark>"); });
+    return out;
+  };
+  const plain = (l) => l.replace(/^(## |» |\+ |- |> )/, "").replace(/^[A-Z][a-z]+:\s*/, "");
+  const markIn = (root, ws) => {
+    if (!ws.length) return null; let first = null;
+    root.querySelectorAll(".pl p, .pl li, .pl h5, .pl blockquote").forEach((el) => {
+      if (hitAll(norm(el.textContent), ws)) { el.classList.add("hit"); if (!first) first = el; }
+    });
+    return first;
+  };
+
+  // ---------- Service Books ----------
+  const BOOK_FILES = ["qurbana-service-book", "great-lent-prayers", "lenten-prayers", "valiya-nombu-namaskaaram"];
+  let booksReady = null, bookLang = {};
+  function loadBooks() {
+    if (booksReady) return booksReady;
+    window.CHURCH_BOOKS = window.CHURCH_BOOKS || [];
+    booksReady = Promise.all(BOOK_FILES.map((f) => new Promise((ok) => { const s = document.createElement("script"); s.src = "books/" + f + ".js?v=20271227"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); })))
+      .then(() => { const order = (b) => BOOK_FILES.indexOf(b.id); window.CHURCH_BOOKS.sort((a, b) => order(a) - order(b)); renderShelf(); return window.CHURCH_BOOKS; });
+    return booksReady;
+  }
+  const BOOKS = () => window.CHURCH_BOOKS || [];
+  function renderShelf() {
+    $("bookShelf").innerHTML = BOOKS().map((b) => `<button class="card shelf-card" data-book="${b.id}">
+      <span class="sc-ic" aria-hidden="true">📖</span><h4>${esc(b.title)}</h4>${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ""}
+      <small>${b.sections.length} parts · ${esc(b.languages.join(" & "))}</small></button>`).join("") || "<p>No books found.</p>";
+  }
+  function openBook(id, secId, ws = []) {
+    const b = BOOKS().find((x) => x.id === id); if (!b) return;
+    const sec = b.sections.find((s) => s.id === secId) || b.sections[0];
+    const two = b.languages.length > 1, lang = bookLang[b.id] || (two ? "both" : "main");
+    const groups = []; b.sections.forEach((s) => { const g = s.group || ""; let G = groups.find((x) => x.g === g); if (!G) groups.push(G = { g, list: [] }); G.list.push(s); });
+    const col = (lines, label) => `<div class="bcol">${label ? `<p class="bcol-l">${esc(label)}</p>` : ""}<div class="pl">${(lines || []).map(lineHTML).join("")}</div></div>`;
+    const i = b.sections.indexOf(sec), prev = b.sections[i - 1], next = b.sections[i + 1];
+    $("bookView").innerHTML = `
+      <div class="bv-top"><button class="bv-back" data-shelf>← All service books</button>
+        ${two ? `<div class="seg" role="group" aria-label="Language">${[["main", b.languages[0]], ["alt", b.languages[1]], ["both", "Side by side"]].map(([k, l]) => `<button data-lang="${k}" class="${lang === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>` : ""}</div>
+      <div class="bv-head"><h3>${esc(b.title)}</h3><p>${esc(b.source || "")}</p></div>
+      <div class="bv-body">
+        <nav class="bv-toc" aria-label="Contents"><details ${innerWidth > 860 ? "open" : ""}><summary>Contents</summary>
+          ${groups.map((G) => `${G.g ? `<p class="toc-g">${esc(G.g)}</p>` : ""}${G.list.map((s) => `<a href="#book-${b.id}/${s.id}" data-sec="${s.id}" class="${s === sec ? "on" : ""}">${esc(s.title)}</a>`).join("")}`).join("")}
+        </details></nav>
+        <article class="bv-text card">
+          ${sec.group ? `<p class="s-occ">${esc(sec.group)}</p>` : ""}<h2>${esc(sec.title)}</h2>
+          <div class="bcols ${two && lang === "both" && sec.alt ? "two" : ""}">
+            ${two && lang === "alt" ? col(sec.alt || sec.lines) : two && lang === "both" && sec.alt ? col(sec.lines, b.languages[0]) + col(sec.alt, b.languages[1]) : col(sec.lines)}
+          </div>
+          <div class="bv-nav">${prev ? `<a class="btn-soft" href="#book-${b.id}/${prev.id}" data-sec="${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn-soft" href="#book-${b.id}/${next.id}" data-sec="${next.id}">${esc(next.title)} →</a>` : ""}</div>
+        </article>
+      </div>`;
+    $("bookView").dataset.book = b.id;
+    $("bookView").hidden = false; $("bookShelf").hidden = true; $("bookResults").hidden = true;
+    history.replaceState(null, "", "#book-" + b.id + "/" + sec.id);
+    const hit = markIn($("bookView"), ws);
+    (hit || $("bookView")).scrollIntoView({ behavior: "smooth", block: hit ? "center" : "start" });
+  }
+  $("bookShelf").addEventListener("click", (e) => { const c = e.target.closest("[data-book]"); if (c) openBook(c.dataset.book); });
+  $("bookView").addEventListener("click", (e) => {
+    const id = $("bookView").dataset.book;
+    if (e.target.closest("[data-shelf]")) { $("bookView").hidden = true; $("bookShelf").hidden = false; history.replaceState(null, "", "#service-books"); return; }
+    const L = e.target.closest("[data-lang]"); if (L) { bookLang[id] = L.dataset.lang; const cur = $("bookView").querySelector(".bv-toc a.on"); openBook(id, cur && cur.dataset.sec); return; }
+    const s = e.target.closest("[data-sec]"); if (s) { e.preventDefault(); openBook(id, s.dataset.sec); }
+  });
+  $("bookQ").addEventListener("input", () => {
+    const ws = words($("bookQ").value);
+    if (!ws.length) { $("bookResults").hidden = true; return; }
+    loadBooks().then(() => {
+      const hits = [];
+      BOOKS().forEach((b) => b.sections.forEach((s) => {
+        const all = [...s.lines, ...(s.alt || [])], t = norm(s.title + " " + all.join(" "));
+        if (!hitAll(t, ws)) return;
+        const line = all.find((l) => hitAll(norm(l), ws)) || all.find((l) => ws.some((w) => norm(l).includes(w))) || s.title;
+        hits.push({ b, s, line });
+      }));
+      $("bookResults").innerHTML = `<p class="rlabel">${hits.length ? hits.length + " part" + (hits.length === 1 ? "" : "s") + " found" : "Nothing found — try another word or spelling (e.g. Qurbana / Qurbono, Kurielaison)."}</p>` +
+        hits.slice(0, 60).map((x) => `<button class="lres" data-b="${x.b.id}" data-s="${x.s.id}"><b>${esc(x.b.title)}</b> · ${esc(x.s.group ? x.s.group + " · " : "")}${esc(x.s.title)}<span>${snippet(plain(x.line), ws)}</span></button>`).join("");
+      $("bookResults").hidden = false;
+    });
+  });
+  $("bookResults").addEventListener("click", (e) => { const r = e.target.closest("[data-b]"); if (r) openBook(r.dataset.b, r.dataset.s, words($("bookQ").value)); });
+
+  // ---------- Learnings ----------
+  const LEARN = window.CHURCH_LEARNINGS || [];
+  const learnLine = (l) => l.startsWith("## ") ? `<h5 class="psub">${esc(l.slice(3))}</h5>` : l.startsWith("> ") ? `<blockquote>${esc(l.slice(2))}</blockquote>` : l.startsWith("- ") ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`;
+  const learnLines = (lines) => lines.map(learnLine).join("").replace(/(<li>[\s\S]*?<\/li>)(?!<li>)/g, "$1</ul>").replace(/(^|<\/p>|<\/h5>|<\/blockquote>|<\/ul>)<li>/g, "$1<ul><li>");
+  $("learnList").innerHTML = LEARN.map((a) => `<button class="card shelf-card" data-art="${a.id}"><span class="sc-ic" aria-hidden="true">🕯️</span><h4>${esc(a.title)}</h4><p>${esc(a.summary || "")}</p><small>${a.sections.length} parts</small></button>`).join("");
+  function openArticle(id, ws = []) {
+    const a = LEARN.find((x) => x.id === id); if (!a) return;
+    $("learnView").innerHTML = `<div class="bv-top"><button class="bv-back" data-list>← All learnings</button></div>
+      <article class="card bv-text learn-art"><h2>${esc(a.title)}</h2>${a.summary ? `<p class="la-sum">${esc(a.summary)}</p>` : ""}
+        <nav class="la-toc" aria-label="Contents">${a.sections.map((s, i) => `<a href="#art-${a.id}-${i}" data-to="${i}">${esc(s.title)}</a>`).join("")}</nav>
+        ${a.sections.map((s, i) => `<section class="la-sec" id="art-${a.id}-${i}"><h3>${esc(s.title)}</h3><div class="pl">${learnLines(s.lines)}</div></section>`).join("")}
+      </article>`;
+    $("learnView").hidden = false; $("learnList").hidden = true; $("learnResults").hidden = true;
+    history.replaceState(null, "", "#article-" + a.id);
+    const hit = markIn($("learnView"), ws);
+    (hit || $("learnView")).scrollIntoView({ behavior: "smooth", block: hit ? "center" : "start" });
+  }
+  $("learnList").addEventListener("click", (e) => { const c = e.target.closest("[data-art]"); if (c) openArticle(c.dataset.art); });
+  $("learnView").addEventListener("click", (e) => {
+    if (e.target.closest("[data-list]")) { $("learnView").hidden = true; $("learnList").hidden = false; history.replaceState(null, "", "#learnings"); return; }
+    const t = e.target.closest("[data-to]"); if (t) { e.preventDefault(); const el = $(t.getAttribute("href").slice(1)); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  $("learnQ").addEventListener("input", () => {
+    const ws = words($("learnQ").value);
+    if (!ws.length) { $("learnResults").hidden = true; return; }
+    const hits = [];
+    LEARN.forEach((a) => a.sections.forEach((s) => { const t = norm(a.title + " " + s.title + " " + s.lines.join(" ")); if (hitAll(t, ws)) hits.push({ a, s, line: s.lines.find((l) => hitAll(norm(l), ws)) || s.title }); }));
+    $("learnResults").innerHTML = `<p class="rlabel">${hits.length ? hits.length + " part" + (hits.length === 1 ? "" : "s") + " found" : "Nothing found — try another word."}</p>` +
+      hits.map((x) => `<button class="lres" data-a="${x.a.id}"><b>${esc(x.a.title)}</b> · ${esc(x.s.title)}<span>${snippet(plain(x.line), ws)}</span></button>`).join("");
+    $("learnResults").hidden = false;
+  });
+  $("learnResults").addEventListener("click", (e) => { const r = e.target.closest("[data-a]"); if (r) openArticle(r.dataset.a, words($("learnQ").value)); });
+
+  // ---------- section tabs: Calendar · Prayers · Service Books · Learnings · Learn Syriac ----------
+  const TABS = { calendar: "tab-calendar", prayers: "tab-prayers", books: "tab-books", learnings: "tab-learnings", learn: "tab-learn" };
+  const HASH = { calendar: "#calendar", prayers: "#prayers", books: "#service-books", learnings: "#learnings", learn: "#learn-syriac" };
   function showTab(name, scroll) {
     Object.entries(TABS).forEach(([k, id]) => { $(id).hidden = k !== name; });
     document.querySelectorAll(".tabs [data-tab]").forEach((a) => { const on = a.dataset.tab === name; a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
+    if (name === "books") loadBooks();
+    const on = document.querySelector(".tabs a.on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
     if (scroll) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-tab]"); if (!a) return;
     e.preventDefault(); history.replaceState(null, "", HASH[a.dataset.tab]); showTab(a.dataset.tab, true);
   });
-  const tabFromHash = () => /^#pray/.test(location.hash) ? "prayers" : location.hash === "#learn-syriac" ? "learn" : "calendar";
+  const tabFromHash = () => { const x = location.hash;
+    return /^#(pray|syriac-|psalms)/.test(x) ? "prayers" : /^#(service-books|book-)/.test(x) ? "books" : /^#(learnings|article-)/.test(x) ? "learnings" : x === "#learn-syriac" ? "learn" : "calendar"; };
   showTab(tabFromHash(), false);
   if (/^#prayer-/.test(location.hash) && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
   { const pm = location.hash.match(/^#pray-(\w+)$/); if (pm) openPrayer(pm[1]); }
+  { const sm = location.hash.match(/^#syriac-(\w+)$/); if (sm) openSyriac(sm[1]); }
+  { const bm = location.hash.match(/^#book-([\w-]+)(?:\/([\w-]+))?$/); if (bm) loadBooks().then(() => openBook(bm[1], bm[2])); }
+  { const am = location.hash.match(/^#article-([\w-]+)$/); if (am) openArticle(am[1]); }
   window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#sermon-")) showTab(tabFromHash(), false); });
 
   // open a shared sermon link (#sermon-2027-01-17)

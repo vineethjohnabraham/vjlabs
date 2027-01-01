@@ -308,8 +308,10 @@ footer.foot .syr { color: var(--gold); font-size: 1.4rem; }
 /* ---------- prayer texts ---------- */
 .prayer h4 small, .pr-sec h3 small { font: 600 .78rem var(--body); color: var(--muted); margin-left: 6px; }
 .pl p { margin: 0 0 6px; line-height: 1.7; }
-.pl p.leader b, .pl p.people b { display: inline-block; min-width: 58px; font: 700 .72rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
-.pl p.people b { color: var(--wine-2); }
+.pl p.spk b, .pl p.leader b, .pl p.people b { display: inline-block; min-width: 58px; font: 700 .72rem var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.pl p.people b, .pl p.response b, .pl p.all b, .pl p.congregation b { color: var(--wine-2); }
+.pl p.priest b, .pl p.celebrant b { color: var(--crimson); }
+.pl p.deacon b { color: var(--violet); }
 .pl p.crs { font-weight: 600; }
 .pl .x, .pr-legend .x { color: var(--crimson); }
 .pl p.gap { height: 6px; margin: 0; }
@@ -324,3 +326,83 @@ footer.foot .syr { color: var(--gold); font-size: 1.4rem; }
 details.pr-sec.again { background: var(--parch); border-radius: 12px; padding: 8px 14px; }
 details.pr-sec.again summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; color: var(--wine); font-weight: 700; }
 details.pr-sec.again h3 { display: none; }
+
+/* ---------- tabs: five sections scroll sideways on small screens ---------- */
+@media (max-width: 760px) {
+  .tabs-in { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px 16px 10px; margin: 0 -16px; scroll-snap-type: x proximity; }
+  .tabs-in::-webkit-scrollbar { display: none; }
+  .tabs a { flex: 0 0 auto; scroll-snap-align: center; padding: 10px 14px; font-size: .9rem; white-space: nowrap; }
+}
+/* ---------- library: service books + learnings ---------- */
+.lib-search { max-width: 720px; margin: 0 auto 14px; }
+.lib-search .qbox { flex: none; }
+.lib-results { background: #fffdf8; border: 1px solid var(--line); border-radius: 18px; padding: 8px; margin-bottom: 18px; max-height: 70vh; overflow-y: auto; }
+.lib-results .rlabel { margin: 4px 8px 8px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.lres { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 12px; padding: 10px 12px; cursor: pointer; font: 500 .95rem var(--body); color: var(--ink); }
+.lres:hover, .lres:focus { background: var(--parch); outline: none; }
+.lres b { color: var(--wine); }
+.lres span { display: block; margin-top: 4px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+mark { background: #f3df9f; color: inherit; border-radius: 3px; padding: 0 2px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.shelf-card { text-align: left; padding: 18px 20px; cursor: pointer; font: inherit; color: var(--ink); display: flex; flex-direction: column; gap: 4px; }
+.shelf-card:hover { border-color: var(--gold); }
+.sc-ic { font-size: 1.8rem; }
+.shelf-card h4 { font-family: var(--serif); font-size: 1.35rem; margin: 4px 0 0; color: var(--wine); line-height: 1.2; }
+.shelf-card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .95rem; }
+.shelf-card small { margin-top: auto; padding-top: 8px; font-weight: 700; color: var(--wine-2); font-size: .8rem; }
+.loading-note { color: var(--muted); }
+.bv-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.bv-back { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font: 700 .9rem var(--body); color: var(--wine); cursor: pointer; min-height: 40px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+.seg button { border: 0; background: none; padding: 8px 14px; font: 600 .88rem var(--body); color: var(--ink); cursor: pointer; min-height: 40px; }
+.seg button.on { background: var(--wine); color: var(--ivory); }
+.bv-head h3 { font-family: var(--serif); font-size: 1.9rem; margin: 0; color: var(--wine); }
+.bv-head p { margin: 2px 0 14px; color: var(--muted); }
+.bv-body { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: start; }
+.bv-toc { position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+.bv-toc summary { font-weight: 700; color: var(--wine); cursor: pointer; padding: 4px; }
+.bv-toc .toc-g { margin: 10px 4px 2px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.bv-toc a { display: block; padding: 6px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: .92rem; line-height: 1.35; }
+.bv-toc a:hover { background: var(--parch); }
+.bv-toc a.on { background: var(--wine); color: var(--ivory); }
+.bv-text { padding: 20px 24px; min-width: 0; }
+.bv-text h2 { font-family: var(--serif); font-size: 1.8rem; color: var(--wine); margin: 2px 0 12px; }
+.bcols.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.bcol-l { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--gold); margin: 0 0 6px; }
+.bv-text .pl p { font-size: 1.04rem; }
+.pl p.hit, .pl li.hit, .pl h5.hit, .pl blockquote.hit { background: #fbf0c9; border-radius: 6px; box-shadow: 0 0 0 4px #fbf0c9; }
+.bv-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+.btn-soft { display: inline-block; max-width: 48%; padding: 8px 14px; border-radius: 12px; background: var(--parch); color: var(--wine); font-weight: 600; text-decoration: none; font-size: .9rem; }
+@media (max-width: 860px) { .bv-body { grid-template-columns: 1fr; } .bv-toc { position: static; max-height: none; } .bv-toc details:not([open]) { } .bcols.two { grid-template-columns: 1fr; } .bv-text { padding: 16px; } .btn-soft { max-width: 100%; } }
+.learn-art .la-sum { color: var(--muted); font-size: 1.05rem; margin: 0 0 12px; }
+.la-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.la-toc a { font-size: .85rem; padding: 6px 12px; border-radius: 999px; background: var(--parch); color: var(--wine); text-decoration: none; font-weight: 600; }
+.la-sec { margin: 22px 0; scroll-margin-top: 130px; }
+.la-sec h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--wine); margin: 0 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.learn-art .pl p, .learn-art .pl li { font-size: 1.04rem; line-height: 1.75; }
+.learn-art .pl ul { margin: 4px 0 10px; padding-left: 22px; }
+.learn-art blockquote { margin: 8px 0 12px; padding: 8px 14px; border-left: 3px solid var(--gold); background: var(--parch); border-radius: 0 10px 10px 0; font-style: italic; line-height: 1.65; }
+
+/* ---------- pray in Syriac ---------- */
+.btn-line { background: transparent; cursor: pointer; font-family: var(--body); }
+.btn-line .syr { font-size: .95rem; margin-left: 4px; }
+.prayers.one { grid-template-columns: 1fr; max-width: 820px; }
+.sy-part { margin: 18px 0; }
+.sy-part h3 { font-family: var(--serif); font-size: 1.45rem; color: var(--wine); margin: 0 0 6px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.sy-part h3 .syr { color: var(--gold); font-size: 1.1rem; }
+.sy-part h3 small { font: 600 .8rem var(--body); color: var(--muted); }
+.sy-intro { color: var(--muted); margin: 0 0 8px; }
+.sy-l { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.sy-l:last-child { border-bottom: 0; }
+.sy-syr { font-family: "Noto Sans Syriac Western", var(--syriac); font-size: 1.6rem; line-height: 1.7; margin: 0; text-align: right; color: var(--ink); }
+.sy-say { margin: 2px 0 0; font-style: italic; color: var(--wine-2); }
+.sy-eng { margin: 2px 0 0; color: var(--ink); }
+.sy-eng em { color: var(--muted); font-size: .88rem; }
+.sy-en { margin-top: 8px; }
+.sy-en summary { cursor: pointer; font-weight: 700; color: var(--wine); }
+.sy-en p { margin: 4px 0; line-height: 1.6; }
+.sy-src { font-size: .82rem; color: var(--muted); margin: 6px 0 0; }
+.sy-note p { color: var(--muted); font-style: italic; }
+
+/* the hidden attribute always wins (grids and flex boxes above set display) */
+[hidden] { display: none !important; }

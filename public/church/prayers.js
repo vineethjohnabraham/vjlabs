@@ -4,8 +4,8 @@
  * hours   – the seven hours of prayer (Shehimo). "from"/"to" are the clock hours (24-hour) when each one is
  *           shown as the "prayer of the hour". "text" is the full order of the hour: a block id, or a section
  *           { title, lines: [...] }. Hours without "text" show only their summary.
- * prayers – prayers shown in the list ("Prayers of every hour" and others): a block id, or
- *           { id, title, syriac, when, lines: [...], source }.
+ * prayers – the "Prayers of every hour" list (block ids, or { id, title, syriac, when, lines: [...] }).
+ * psalms  – psalms shown after that list (block ids).
  *
  * How lines are written:
  *   "Leader: …" / "People: …"  → shown with the speaker
@@ -13,7 +13,7 @@
  *   "+ …"                      → a line said with the sign of the cross / bowing
  *   "## …"                     → a small heading inside a prayer
  *   ""                         → a gap (e.g. between verses of a hymn)
- * Bible verses in "verse" are King James Version. The prayer texts are the parish prayer book's English wording.
+ * Bible verses in "verse" are King James Version.
  */
 window.CHURCH_PRAYERS = {
   blocks: {
@@ -63,6 +63,34 @@ window.CHURCH_PRAYERS = {
         "And the third day rose according to His will; and ascended into heaven, and sat on the right hand of His Father; and shall come again in His great glory, to judge both the living and the dead; whose Kingdom shall have no end;",
         "And in the one living Holy Spirit, the life-giving Lord of all, who proceeds from the Father; and who with the Father and the Son is worshipped and glorified; who spoke through the Prophets and Apostles;",
         "And in the One, Holy, Catholic and Apostolic Church; and we confess one Baptism for the remission of sins; and look for the resurrection of the dead, and the new life in the world to come. Amen. Barekhmor.",
+      ],
+    },
+    psalms91121: {
+      title: "Psalms 91 and 121", when: "Prayed at Suttoro, before sleep",
+      lines: [
+        "Barekhmor. Those who dwell in the secret place of the Most High, whoever abides under the shadow of the Almighty —",
+        "Barekhmor. I will say of the Lord, He is my refuge and my fortress; my God, in Him will I trust.",
+        "For He shall deliver you from the snare of stumbling, and from idle talk.",
+        "He shall cover you with His feathers, and under His wings you will be safe; His truth shall be your armour.",
+        "You shall not be afraid of the terror by night, nor of the arrow that flies by day, nor of the plague that travels in the darkness, nor of the destruction of the wind at noon.",
+        "A thousand shall fall at your side and ten thousand at your right hand, but they shall not come near you; only with your eyes you shall behold and see the reward of the wicked.",
+        "Because You are my Lord, my refuge, who has made His habitation in the Most High,",
+        "No evil shall come near you; no plague shall come near your dwelling.",
+        "For He shall give His angels charge over you, to keep you in all your ways.",
+        "They shall bear you up in their hands, so that your foot shall not dash against a stone.",
+        "You shall tread upon the lion and adder; you shall trample the young lion and the dragon.",
+        "Because he has sought Me, I will deliver him and strengthen him; he shall call upon Me because he has known My name.",
+        "I will answer him and I will be with him in trouble. I will strengthen him and honour him.",
+        "I will satisfy him with long life and show him My salvation.",
+        "I will lift up my eyes to the mountains; from where comes my helper?",
+        "My help comes from the Lord, who made heaven and earth.",
+        "He will not let your foot tremble; He who keeps you will not slumber.",
+        "Behold, He that keeps Israel shall neither slumber nor sleep.",
+        "The Lord is your keeper; the Lord shall overshadow you with His right hand.",
+        "The sun shall not smite you by day, nor the moon by night.",
+        "The Lord shall preserve you from all evil; He shall preserve your soul.",
+        "The Lord shall preserve your going out and your coming in from henceforth and for evermore.",
+        "To You belongs the praise, O God. Barekhmor.",
       ],
     },
     kurielaison: {
@@ -223,7 +251,7 @@ window.CHURCH_PRAYERS = {
       order: ["Evening Psalms (141, 142, 119:105–112, 117)", "Introductory prayer", "Prayer for the offering of incense", "Intercession of St. Mary, the saints and the patron saint", "Prayer of repentance", "For the faithful departed", "Qaumo, the Lord’s Prayer and the Hail Mary"],
       prayer: "Lord, receive our evening prayer like sweet incense. Forgive what we did wrong today, bless our home, and give us Your peace. Amen.",
       text: [
-        { title: "Before Ramsho", lines: ["» In the prayer book, Ramsho follows straight on from the Ninth hour. When it is prayed on its own, begin with the Introductory prayer, Qaumo, the Lord’s Prayer and the Hail Mary."] },
+        { title: "Before Ramsho", lines: ["» Ramsho follows straight on from the Ninth hour. When it is prayed on its own, begin with the Introductory prayer, Qaumo, the Lord’s Prayer and the Hail Mary."] },
         "opening", "qaumo", "abun", "shlom",
         { title: "Evening Psalms", note: "Psalms 141, 142, 119:105–112, 117", lines: [
           "I call upon You, Lord; hear me! Give heed to my words and answer me.",
@@ -306,31 +334,7 @@ window.CHURCH_PRAYERS = {
           "Thou who dost receive our prayers,", "Thou who grantest supplications,", "Heed Thy servants’ prayers,", "Kindly grant our petitions.", "",
           "Kurielaison, Kurielaison, Kurielaison.",
         ] },
-        { title: "Psalms 91 and 121", lines: [
-          "Barekhmor. Those who dwell in the secret place of the Most High, whoever abides under the shadow of the Almighty —",
-          "Barekhmor. I will say of the Lord, He is my refuge and my fortress; my God, in Him will I trust.",
-          "For He shall deliver you from the snare of stumbling, and from idle talk.",
-          "He shall cover you with His feathers, and under His wings you will be safe; His truth shall be your armour.",
-          "You shall not be afraid of the terror by night, nor of the arrow that flies by day, nor of the plague that travels in the darkness, nor of the destruction of the wind at noon.",
-          "A thousand shall fall at your side and ten thousand at your right hand, but they shall not come near you; only with your eyes you shall behold and see the reward of the wicked.",
-          "Because You are my Lord, my refuge, who has made His habitation in the Most High,",
-          "No evil shall come near you; no plague shall come near your dwelling.",
-          "For He shall give His angels charge over you, to keep you in all your ways.",
-          "They shall bear you up in their hands, so that your foot shall not dash against a stone.",
-          "You shall tread upon the lion and adder; you shall trample the young lion and the dragon.",
-          "Because he has sought Me, I will deliver him and strengthen him; he shall call upon Me because he has known My name.",
-          "I will answer him and I will be with him in trouble. I will strengthen him and honour him.",
-          "I will satisfy him with long life and show him My salvation.",
-          "I will lift up my eyes to the mountains; from where comes my helper?",
-          "My help comes from the Lord, who made heaven and earth.",
-          "He will not let your foot tremble; He who keeps you will not slumber.",
-          "Behold, He that keeps Israel shall neither slumber nor sleep.",
-          "The Lord is your keeper; the Lord shall overshadow you with His right hand.",
-          "The sun shall not smite you by day, nor the moon by night.",
-          "The Lord shall preserve you from all evil; He shall preserve your soul.",
-          "The Lord shall preserve your going out and your coming in from henceforth and for evermore.",
-          "To You belongs the praise, O God. Barekhmor.",
-        ] },
+        "psalms91121",
         { title: "Prayer of Mor Severios", note: "AD 460–538", lines: [
           "Halleluiah, Halleluiah, Halleluiah. Men ʿolam w-ʿadamo l-ʿolam ʿolmin, amen.",
           "O Lord, who sits in the shadow of the Most High, protect us under the wings of Your mercy, and have compassion upon us.",
@@ -355,37 +359,8 @@ window.CHURCH_PRAYERS = {
     },
   ],
 
-  prayers: [
-    {
-      id: "entering", title: "Prayers on entering church", when: "On entering the church, and for the celebrant and deacons entering the chancel",
-      lines: [
-        "» Everyone entering the church shall make the sign of the cross and say:",
-        "In reverence will I enter Thy house, and offer my vows to Thee.",
-        "## Entrance into the chancel",
-        "» The chancel is unveiled.",
-        "## Prayers for the celebrant",
-        "» The celebrant, while entering the chancel to offer the Holy Qurbono, asks leave of the congregation: of bishops, by kissing their hands, and of priests, by giving the hands of peace, saying:",
-        "Barekhmor al shubkono. Bless, my Lord, for leave.",
-        "» Of the people, by opening out his hands and bowing to them, saying:",
-        "Ahai w-rabonai, zalaw ʿalai… Pray for me, my brethren, my elders and my teachers, that this my Qurbono may be accepted.",
-        "» And they shall reply:",
-        "People: May the Lord hear your prayers, and be pleased with your offering, and accept your oblation, and make us also partake with you. Amen.",
-        "» The chancel is then veiled.",
-        "## Prayers for the deacons",
-        "» While entering the chancel, the deacon shall say:",
-        "Into the Sanctuary of God I come, even to the God who gives joy to my youth.",
-        "» Proceeding to the altar and bowing before it, he says:",
-        "Into Thy house have I entered, O God, and before Thy throne have I worshipped. O heavenly King, forgive me all the sins that I have committed against Thee.",
-        "» Going round the altar and kissing its corners, he says:",
-        "Bind Thou, O Lord, our assemblies with chains, even to the corners of Thy Sanctuary. Thou art my God; I will give thanks to Thee. Thou art my God; I will glorify Thee.",
-        "» When kissing the hands of the bishop or priest, he shall say:",
-        "Barekhmor. Bless me, my Lord.",
-        "» While putting on the surplice (Kuthino), he says:",
-        "Clothe me, O Lord God, with an incorruptible surplice, by the power of the Holy Spirit. O Father, Son and Holy Spirit, grant us that by pure and upright lives we may be guided in true faith, all the days of our lives, now and always, for ever. Amen.",
-        "» While wearing the stole (Uroro), he says:",
-        "Gird me with power in battle, and bring under my subjection them that rise up against me.",
-      ],
-    },
-    "opening", "qaumo", "abun", "shlom", "creed", "kurielaison",
-  ],
+  prayers: ["opening", "qaumo", "abun", "shlom", "creed"],
+
+  // shown after the prayers of every hour
+  psalms: ["psalms91121"],
 };
