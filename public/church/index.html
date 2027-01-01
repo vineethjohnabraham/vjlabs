@@ -34,17 +34,6 @@
       <div class="week" id="week"></div>
     </section>
 
-    <div class="sec-head">
-      <div class="divider"><i></i></div>
-      <h2>Churches of our faith</h2>
-      <p>Holy places of the Malankara Jacobite Syriac Orthodox Church.</p>
-    </div>
-    <section class="churches">
-      <figure><img src="img/church-manarcad.webp" alt="St. Mary's Jacobite Syrian Cathedral, Manarcad" loading="lazy" width="800" height="560"><figcaption><b>St. Mary's Cathedral</b>Manarcad</figcaption></figure>
-      <figure><img src="img/church-mekkadampu.webp" alt="Mor Ignatius Noorono Syrian Simhasana Church, Mekkadampu" loading="lazy" width="800" height="560"><figcaption><b>Mor Ignatius Noorono Simhasana Church</b>Mekkadampu</figcaption></figure>
-      <figure><img src="img/church-piravom.webp" alt="Rajadhiraja St. Mary's Jacobite Syrian Cathedral, Piravom" loading="lazy" width="800" height="560"><figcaption><b>Rajadhiraja St. Mary's Cathedral</b>Piravom</figcaption></figure>
-      <figure><img src="img/church-malekurish.webp" alt="Inside St. George's Monastery, Malekurish" loading="lazy" width="800" height="560"><figcaption><b>St. George's Dayro</b>Malekurish</figcaption></figure>
-    </section>
 
     <div class="sec-head" id="calendar">
       <div class="divider"><i></i></div>
@@ -61,6 +50,20 @@
   </div>
 
   <main class="wrap" id="cal"></main>
+
+  <section class="wrap gallery-end">
+    <div class="sec-head">
+      <div class="divider"><i></i></div>
+      <h2>Churches of our faith</h2>
+      <p>Holy places of the Malankara Jacobite Syriac Orthodox Church.</p>
+    </div>
+    <section class="churches">
+      <figure><img src="img/church-manarcad.webp" alt="St. Mary's Jacobite Syrian Cathedral, Manarcad" loading="lazy" width="800" height="560"><figcaption><b>St. Mary's Cathedral</b>Manarcad</figcaption></figure>
+      <figure><img src="img/church-mekkadampu.webp" alt="Mor Ignatius Noorono Syrian Simhasana Church, Mekkadampu" loading="lazy" width="800" height="560"><figcaption><b>Mor Ignatius Noorono Simhasana Church</b>Mekkadampu</figcaption></figure>
+      <figure><img src="img/church-piravom.webp" alt="Rajadhiraja St. Mary's Jacobite Syrian Cathedral, Piravom" loading="lazy" width="800" height="560"><figcaption><b>Rajadhiraja St. Mary's Cathedral</b>Piravom</figcaption></figure>
+      <figure><img src="img/church-malekurish.webp" alt="Inside St. George's Monastery, Malekurish" loading="lazy" width="800" height="560"><figcaption><b>St. George's Dayro</b>Malekurish</figcaption></figure>
+    </section>
+  </section>
 
   <dialog id="sermonDlg" class="sermon-dlg" aria-label="Sermon">
     <button class="closebtn" id="sermonClose" aria-label="Close">Close</button>
@@ -136,12 +139,27 @@
   function openSermon(key) {
     const s = SERMONS[key]; if (!s) return;
     const date = s.date || key;
+    const paras = (arr) => (arr || []).map((p) => `<p>${esc(p)}</p>`).join("");
+    const ex = (cls, label, text) => text ? `<div class="ex ${cls}"><span>${label}</span><p>${esc(text)}</p></div>` : "";
+    const points = s.points || [];
     $("sermonBody").innerHTML = `
       <p class="s-occ">${esc(s.occasion)} · ${long(date)}</p>
       <h2>${esc(s.title)}</h2>
       <p class="s-read">Reading: ${esc(s.readings)}</p>
+      ${points.length ? `<ol class="s-outline">${points.map((p) => `<li>${esc(p.heading.replace(/^\d+\.\s*/, ""))}</li>`).join("")}</ol>` : ""}
       <div class="divider"><i></i></div>
-      ${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${paras(s.intro || s.body)}
+      ${points.map((p) => `<section class="s-point">
+        <h3>${esc(p.heading)}</h3>
+        ${paras(p.body)}
+        <div class="exgrid">
+          ${ex("ot", "Old Testament", p.ot)}
+          ${ex("nt", "New Testament", p.nt)}
+          ${ex("hist", "From church history", p.history)}
+          ${p.life ? ex("life", "A life that shows it · " + p.life.name, p.life.text) : ""}
+        </div></section>`).join("")}
+      ${s.story ? `<section class="s-story"><span class="k">A story to close</span><h3>${esc(s.story.title)}</h3>${paras(s.story.body)}</section>` : ""}
+      ${s.conclusion ? `<p>${esc(s.conclusion)}</p>` : ""}
       ${s.takeaway ? `<p class="s-take"><b>Take home:</b> ${esc(s.takeaway)}</p>` : ""}
       ${s.prayer ? `<div class="s-prayer"><span>Prayer</span><p>${esc(s.prayer)}</p></div>` : ""}`;
     $("sermonDlg").showModal();
