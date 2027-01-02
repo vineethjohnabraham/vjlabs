@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a0c10">
-  <title>Church · Calendar, Prayers, Service Books &amp; Learnings · VJLabs</title>
+  <title>Church · Calendar, Prayers, Service Books, Doubts &amp; Answers · VJLabs</title>
   <meta name="description" content="Malankara Jacobite Syriac Orthodox Church: the 2027 calendar with feasts, fasts and sermons, the seven hours of prayer with the prayer of the hour, and Learn Syriac.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&family=Noto+Sans+Syriac+Western:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="church.css?v=20270103">
+  <link rel="stylesheet" href="church.css?v=20270104">
   <script src="calendar-2027.js?v=20271227"></script>
   <script src="sermons-2027.js?v=20271227"></script>
   <script src="prayers.js?v=20271227"></script>
@@ -23,7 +23,7 @@
       <img class="medallion" src="img/cross-manarcad.webp" width="150" height="150" alt="The stone cross in front of St. Mary's Jacobite Syrian Cathedral, Manarcad">
       <p class="greet syr" lang="syc">ܫܠܡܐ ܥܡܟܘܢ</p>
       <p class="greet-en">Shlomo ʿamkhun · Peace be with you</p>
-      <h1>Church<span>Calendar · Prayers · Service Books · Learnings</span></h1>
+      <h1>Church<span>Calendar · Prayers · Service Books · Doubts &amp; Answers</span></h1>
       <p class="verse">“I was glad when they said unto me, Let us go into the house of the Lord.”<small>Psalm 122:1</small></p>
     </div>
   </header>
@@ -33,7 +33,7 @@
       <a href="#calendar" data-tab="calendar" role="tab"><span aria-hidden="true">📅</span> Calendar</a>
       <a href="#prayers" data-tab="prayers" role="tab"><span aria-hidden="true">🙏</span> Prayers</a>
       <a href="#service-books" data-tab="books" role="tab"><span aria-hidden="true">📖</span> Service Books</a>
-      <a href="#learnings" data-tab="learnings" role="tab"><span aria-hidden="true">🕯️</span> Learnings</a>
+      <a href="#doubts" data-tab="learnings" role="tab"><span aria-hidden="true">❓</span> Doubts &amp; Answers</a>
       <a href="#learn-syriac" data-tab="learn" role="tab"><span class="syr" aria-hidden="true" lang="syc">ܐ</span> Learn Syriac</a>
     </div>
   </nav>
@@ -121,12 +121,12 @@
     <main class="wrap">
       <div class="sec-head">
         <div class="divider"><i></i></div>
-        <h2>Learnings</h2>
-        <p>Understand our faith and worship: the meaning of the Holy Qurbana, the feasts, the sacraments and the saints.</p>
+        <h2>Doubts &amp; Answers</h2>
+        <p>Questions people often ask about our faith and worship, answered simply: the Holy Qurbana, the feasts, the sacraments and the saints.</p>
       </div>
       <div class="lib-search">
         <div class="qbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input type="search" id="learnQ" placeholder="Search the learnings… (e.g. censer, Anaphora, Thubden)" autocomplete="off" aria-label="Search the learnings"></div>
+          <input type="search" id="learnQ" placeholder="Search the questions and answers… (e.g. censer, Anaphora, Thubden)" autocomplete="off" aria-label="Search the questions and answers"></div>
       </div>
       <div id="learnResults" class="lib-results" hidden></div>
       <div id="learnList" class="shelf"></div>
@@ -158,20 +158,6 @@
     </main>
   </div>
 
-  <section class="wrap gallery-end">
-    <div class="sec-head">
-      <div class="divider"><i></i></div>
-      <h2>Churches of our faith</h2>
-      <p>Holy places of the Malankara Jacobite Syriac Orthodox Church.</p>
-    </div>
-    <section class="churches">
-      <figure><img src="img/church-manarcad.webp" alt="St. Mary's Jacobite Syrian Cathedral, Manarcad" loading="lazy" width="800" height="560"><figcaption><b>St. Mary's Cathedral</b>Manarcad</figcaption></figure>
-      <figure><img src="img/church-mekkadampu.webp" alt="Mor Ignatius Noorono Syrian Simhasana Church, Mekkadampu" loading="lazy" width="800" height="560"><figcaption><b>Mor Ignatius Noorono Simhasana Church</b>Mekkadampu</figcaption></figure>
-      <figure><img src="img/church-piravom.webp" alt="Rajadhiraja St. Mary's Jacobite Syrian Cathedral, Piravom" loading="lazy" width="800" height="560"><figcaption><b>Rajadhiraja St. Mary's Cathedral</b>Piravom</figcaption></figure>
-      <figure><img src="img/church-malekurish.webp" alt="Inside St. George's Monastery, Malekurish" loading="lazy" width="800" height="560"><figcaption><b>St. George's Dayro</b>Malekurish</figcaption></figure>
-    </section>
-  </section>
-
   <dialog id="prayerDlg" class="sermon-dlg prayer-dlg" aria-label="Prayer of the hour">
     <button class="closebtn" id="prayerClose" aria-label="Close">Close</button>
     <article id="prayerBody"></article>
@@ -190,14 +176,11 @@
     <details class="credits"><summary>Photo credits</summary>
       <p>Photos from Wikimedia Commons, resized and cropped for this page:</p>
       <ul>
-        <li>Malekurish Dayro (header and gallery) — <a href="https://commons.wikimedia.org/wiki/File:Malecruz_dayaro.jpg">Eldhorajan92</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
+        <li>Malekurish Dayro (header) — <a href="https://commons.wikimedia.org/wiki/File:Malecruz_dayaro.jpg">Eldhorajan92</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
         <li>Cross at Manarcad — <a href="https://commons.wikimedia.org/wiki/File:St._Mary%27s_Cathedral,_Manarcad_2016.jpg">Stalinsunnykvj</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
         <li>Madbaha, Kandanad Cathedral — <a href="https://commons.wikimedia.org/wiki/File:Kandanad_Church_Madbaha.jpg">Marthoman Nasrani</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
         <li>Perunnal at Manarcad — <a href="https://commons.wikimedia.org/wiki/File:Manarcadu_church_perunnal.jpg">Kelvinreji</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
         <li>Icon of St. Mary, Manarcad — <a href="https://commons.wikimedia.org/wiki/File:Manarcaud_Church_Madbaha.jpg">Logosx127</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li>
-        <li>St. Mary's Cathedral, Manarcad — <a href="https://commons.wikimedia.org/wiki/File:St._Mary%27s_Jacobite_Syrian_Orthodox_Church_,_Manarcadu_(_Pic_3_)du.jpg">Reji Jacob</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-        <li>Simhasana Church, Mekkadampu — <a href="https://commons.wikimedia.org/wiki/File:Mor_Ignatius_Noorono_Syrian_Simhasana_Church,_Mekkadampu.jpg">Stalinsunnykvj</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li>
-        <li>Piravom Valiyapally — <a href="https://commons.wikimedia.org/wiki/File:Piravom_Valiya_Pally.jpg">Captain</a>, <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></li>
       </ul>
     </details>
   </footer>
@@ -595,7 +578,7 @@
   renderHours();
   setInterval(() => { renderHours(); }, 60000);
 
-  // ---------- library helpers (Service Books + Learnings) ----------
+  // ---------- library helpers (Doubts & Answers) ----------
   const words = (q) => norm(q).split(" ").filter(Boolean);
   const hitAll = (t, ws) => ws.every((w) => (" " + t).includes(" " + w));
   const snippet = (text, ws) => {
@@ -729,14 +712,14 @@
   });
   const syncWake = () => document.querySelectorAll("[data-wake]").forEach((b) => { b.classList.toggle("on", !!wake); b.setAttribute("aria-pressed", !!wake); b.textContent = wake ? "☀ Screen stays on" : "☀ Keep screen on"; });
 
-  // ---------- Learnings ----------
+  // ---------- Doubts & Answers (articles in learnings.js) ----------
   const LEARN = window.CHURCH_LEARNINGS || [];
   const learnLine = (l) => l.startsWith("## ") ? `<h5 class="psub">${esc(l.slice(3))}</h5>` : l.startsWith("> ") ? `<blockquote>${esc(l.slice(2))}</blockquote>` : l.startsWith("- ") ? `<li>${esc(l.slice(2))}</li>` : `<p>${esc(l)}</p>`;
   const learnLines = (lines) => lines.map(learnLine).join("").replace(/(<li>[\s\S]*?<\/li>)(?!<li>)/g, "$1</ul>").replace(/(^|<\/p>|<\/h5>|<\/blockquote>|<\/ul>)<li>/g, "$1<ul><li>");
   $("learnList").innerHTML = LEARN.map((a) => `<button class="card shelf-card" data-art="${a.id}"><span class="sc-ic" aria-hidden="true">🕯️</span><h4>${esc(a.title)}</h4><p>${esc(a.summary || "")}</p><small>${a.sections.length} parts</small></button>`).join("");
   function openArticle(id, ws = []) {
     const a = LEARN.find((x) => x.id === id); if (!a) return;
-    $("learnView").innerHTML = `<div class="bv-top"><button class="bv-back" data-list>← All learnings</button></div>
+    $("learnView").innerHTML = `<div class="bv-top"><button class="bv-back" data-list>← All questions</button></div>
       <article class="card bv-text learn-art"><h2>${esc(a.title)}</h2>${a.summary ? `<p class="la-sum">${esc(a.summary)}</p>` : ""}
         <nav class="la-toc" aria-label="Contents">${a.sections.map((s, i) => `<a href="#art-${a.id}-${i}" data-to="${i}">${esc(s.title)}</a>`).join("")}</nav>
         ${a.sections.map((s, i) => `<section class="la-sec" id="art-${a.id}-${i}"><h3>${esc(s.title)}</h3><div class="pl">${learnLines(s.lines)}</div></section>`).join("")}
@@ -748,7 +731,7 @@
   }
   $("learnList").addEventListener("click", (e) => { const c = e.target.closest("[data-art]"); if (c) openArticle(c.dataset.art); });
   $("learnView").addEventListener("click", (e) => {
-    if (e.target.closest("[data-list]")) { $("learnView").hidden = true; $("learnList").hidden = false; history.replaceState(null, "", "#learnings"); return; }
+    if (e.target.closest("[data-list]")) { $("learnView").hidden = true; $("learnList").hidden = false; history.replaceState(null, "", "#doubts"); return; }
     const t = e.target.closest("[data-to]"); if (t) { e.preventDefault(); const el = $(t.getAttribute("href").slice(1)); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
   });
   $("learnQ").addEventListener("input", () => {
@@ -762,9 +745,9 @@
   });
   $("learnResults").addEventListener("click", (e) => { const r = e.target.closest("[data-a]"); if (r) openArticle(r.dataset.a, words($("learnQ").value)); });
 
-  // ---------- section tabs: Calendar · Prayers · Service Books · Learnings · Learn Syriac ----------
+  // ---------- section tabs: Calendar · Prayers · Service Books · Doubts & Answers · Learn Syriac ----------
   const TABS = { calendar: "tab-calendar", prayers: "tab-prayers", books: "tab-books", learnings: "tab-learnings", learn: "tab-learn" };
-  const HASH = { calendar: "#calendar", prayers: "#prayers", books: "#service-books", learnings: "#learnings", learn: "#learn-syriac" };
+  const HASH = { calendar: "#calendar", prayers: "#prayers", books: "#service-books", learnings: "#doubts", learn: "#learn-syriac" };
   function showTab(name, scroll) {
     Object.entries(TABS).forEach(([k, id]) => { $(id).hidden = k !== name; });
     document.querySelectorAll(".tabs [data-tab]").forEach((a) => { const on = a.dataset.tab === name; a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
@@ -777,7 +760,7 @@
     e.preventDefault(); history.replaceState(null, "", HASH[a.dataset.tab]); showTab(a.dataset.tab, true);
   });
   const tabFromHash = () => { const x = location.hash;
-    return /^#(pray|syriac-|psalms)/.test(x) ? "prayers" : /^#(service-books|book-)/.test(x) ? "books" : /^#(learnings|article-)/.test(x) ? "learnings" : x === "#learn-syriac" ? "learn" : "calendar"; };
+    return /^#(pray|syriac-|psalms)/.test(x) ? "prayers" : /^#(service-books|book-)/.test(x) ? "books" : /^#(doubts|learnings|article-)/.test(x) ? "learnings" : x === "#learn-syriac" ? "learn" : "calendar"; };
   showTab(tabFromHash(), false);
   if (/^#prayer-/.test(location.hash) && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
   { const pm = location.hash.match(/^#pray-(\w+)$/); if (pm) openPrayer(pm[1]); }
