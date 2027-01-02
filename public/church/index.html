@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Syriac:wght@400;600&family=Noto+Sans+Syriac+Western:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="church.css?v=20270102">
+  <link rel="stylesheet" href="church.css?v=20270103">
   <script src="calendar-2027.js?v=20271227"></script>
   <script src="sermons-2027.js?v=20271227"></script>
   <script src="prayers.js?v=20271227"></script>
@@ -99,17 +99,23 @@
       <div class="sec-head">
         <div class="divider"><i></i></div>
         <h2>Service Books</h2>
-        <p>The prayer books of our Church: the Holy Qurbana and the prayers of the Great Lent, in English and Manglish.</p>
+        <p>The prayer books of our Church as PDFs: the Holy Qurbana, the prayers of the Great Lent and the Feast of Denho. Open one to read it here, or download it to keep on your phone.</p>
       </div>
-      <div class="lib-search">
-        <div class="qbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input type="search" id="bookQ" placeholder="Search the service books… (e.g. Kurielaison, Psalm 91, Sleeba)" autocomplete="off" aria-label="Search the service books"></div>
-      </div>
-      <div id="bookResults" class="lib-results" hidden></div>
-      <div id="bookShelf" class="shelf"><p class="loading-note">Loading the books…</p></div>
-      <section id="bookView" class="book-view" hidden></section>
+      <div id="bookTiles" class="book-tiles"></div>
     </main>
   </div>
+
+  <dialog id="pdfDlg" class="pdf-dlg" aria-labelledby="pdfTitle">
+    <div class="pdf-bar">
+      <button class="pdf-close" id="pdfClose" aria-label="Close the book">←<span> Books</span></button>
+      <div class="pdf-name"><b id="pdfTitle"></b><small id="pdfPage">Loading…</small></div>
+      <div class="pdf-tools">
+        <button id="pdfOut" aria-label="Zoom out">−</button><button id="pdfIn" aria-label="Zoom in">+</button>
+        <a id="pdfDl" class="pdf-dl" download aria-label="Download the PDF">⬇<span> Download</span></a>
+      </div>
+    </div>
+    <div class="pdf-pages" id="pdfPages" tabindex="0"></div>
+  </dialog>
 
   <div class="tab" id="tab-learnings" role="tabpanel" hidden>
     <main class="wrap">
@@ -608,22 +614,102 @@
     return first;
   };
 
-  // ---------- Service Books ----------
-  const BOOK_FILES = ["qurbana-service-book", "great-lent-prayers", "lenten-prayers", "valiya-nombu-namaskaaram"];
-  let booksReady = null, bookLang = {};
-  function loadBooks() {
-    if (booksReady) return booksReady;
-    window.CHURCH_BOOKS = window.CHURCH_BOOKS || [];
-    booksReady = Promise.all(BOOK_FILES.map((f) => new Promise((ok) => { const s = document.createElement("script"); s.src = "books/" + f + ".js?v=20271227"; s.onload = ok; s.onerror = ok; document.head.appendChild(s); })))
-      .then(() => { const order = (b) => BOOK_FILES.indexOf(b.id); window.CHURCH_BOOKS.sort((a, b) => order(a) - order(b)); renderShelf(); return window.CHURCH_BOOKS; });
-    return booksReady;
+  // ---------- Service Books: the PDFs, as tiles, read here or downloaded ----------
+  const PDF_BOOKS = [
+    { id: "holy-qurbana", file: "holy-qurbana-service-book.pdf", title: "The Service Book of the Holy Qurbana", sub: "Morning prayers (Sleeba, Kyamtha), the Holy Qurbana, St. Mary's intercession, Communion hymns and Confession", lang: "Manglish & English", pages: 41, by: "St. Ignatius Jacobite Syriac Orthodox Church" },
+    { id: "great-lent", file: "prayers-for-great-lent.pdf", title: "Prayers for Great Lent", sub: "Evening, morning and noon prayers for the Great Lent, with occasional prayers", lang: "English", pages: 47, by: "Compiled by P. P. Joykutty" },
+    { id: "lenten-prayers", file: "lenten-prayers-english.pdf", title: "Lenten Prayers", sub: "Vespers, Compline and Matins for the Great Lent", lang: "English", pages: 16 },
+    { id: "valiya-nombu", file: "valiya-nombu-namaskaaram.pdf", title: "Valiya Nombu Namaskaaram", sub: "The daily prayers of the Great Lent, from evening to noon", lang: "Malayalam & Manglish", pages: 23 },
+    { id: "denho", file: "denho-feast-service-book.pdf", title: "The Feast of Denho", sub: "Service book for Denho (Epiphany): procession songs and hymns", lang: "Malayalam & Manglish", pages: 6 },
+  ];
+  const pdfURL = (b) => "books/pdf/" + b.file;
+  $("bookTiles").innerHTML = PDF_BOOKS.map((b) => `<article class="btile" id="tile-${b.id}">
+      <button class="bt-cover" data-open="${b.id}" aria-label="Read ${esc(b.title)}"><canvas aria-hidden="true"></canvas><span class="bt-ph" aria-hidden="true"><i>✚</i>${esc(b.title)}</span></button>
+      <div class="bt-body"><h3>${esc(b.title)}</h3><p>${esc(b.sub)}</p>
+        <small>${esc(b.lang)} · ${b.pages} pages${b.by ? " · " + esc(b.by) : ""}</small>
+        <div class="bt-btns"><button class="btn-gold" data-open="${b.id}">Read</button><a class="btn-line" href="${pdfURL(b)}" download>⬇ Download</a></div></div>
+    </article>`).join("");
+  $("bookTiles").addEventListener("click", (e) => { const o = e.target.closest("[data-open]"); if (o) openPdf(o.dataset.open); });
+
+  // PDF.js (bundled in vendor/pdfjs) draws the pages, so the same reader works on phones too
+  let pdfLib = null;
+  const loadPdfJs = () => pdfLib || (pdfLib = new Promise((ok, fail) => {
+    const s = document.createElement("script"); s.src = "vendor/pdfjs/pdf.min.js";
+    s.onload = () => { const L = window.pdfjsLib; L.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.js"; ok(L); };
+    s.onerror = fail; document.head.appendChild(s);
+  }));
+  const openDoc = (b) => loadPdfJs().then((L) => L.getDocument({ url: pdfURL(b), standardFontDataUrl: "vendor/pdfjs/standard_fonts/" }).promise);
+  // covers: the first page of each book, drawn when the tab is first shown
+  let coversDone = false;
+  function drawCovers() {
+    if (coversDone) return; coversDone = true;
+    PDF_BOOKS.reduce((p, b) => p.then(() => openDoc(b).then(async (doc) => {
+      const page = await doc.getPage(1), c = document.querySelector(`#tile-${b.id} canvas`);
+      const w = c.parentElement.clientWidth || 220, v = page.getViewport({ scale: 1 }), sc = (w * 2) / v.width, vp = page.getViewport({ scale: sc });
+      c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      c.parentElement.classList.add("drawn"); doc.destroy();
+    }).catch(() => {})), Promise.resolve());
   }
-  const BOOKS = () => window.CHURCH_BOOKS || [];
-  function renderShelf() {
-    $("bookShelf").innerHTML = BOOKS().map((b) => `<button class="card shelf-card" data-book="${b.id}">
-      <span class="sc-ic" aria-hidden="true">📖</span><h4>${esc(b.title)}</h4>${b.subtitle ? `<p>${esc(b.subtitle)}</p>` : ""}
-      <small>${b.sections.length} parts · ${esc(b.languages.join(" & "))}</small></button>`).join("") || "<p>No books found.</p>";
+  // the reader
+  let cur = null, zoom = 1, pageObs = null;
+  async function openPdf(id, fromLink = false) {
+    const b = PDF_BOOKS.find((x) => x.id === id); if (!b) return;
+    if (cur) { cur.doc.destroy(); cur = null; }
+    $("pdfTitle").textContent = b.title; $("pdfPage").textContent = "Loading…";
+    $("pdfDl").href = pdfURL(b); $("pdfPages").innerHTML = "";
+    // a history step, so the phone back button closes the book instead of leaving the page
+    if (!$("pdfDlg").open) { $("pdfDlg").showModal(); if (!fromLink) history.pushState({ pdf: 1 }, "", "#book-" + b.id); else history.replaceState(null, "", "#book-" + b.id); }
+    try {
+      const doc = await openDoc(b); cur = { b, doc, pages: [] };
+      await layoutPages();
+    } catch (err) {
+      $("pdfPage").textContent = "";
+      $("pdfPages").innerHTML = `<p class="pdf-err">This book could not be shown here. <a href="${pdfURL(b)}" target="_blank" rel="noopener">Open the PDF</a> or <a href="${pdfURL(b)}" download>download it</a>.</p>`;
+    }
   }
+  // size every page to the screen width (times the zoom), then draw pages as they scroll into view
+  async function layoutPages() {
+    if (!cur) return;
+    const { doc } = cur, box = $("pdfPages"), keep = currentPage();
+    if (pageObs) pageObs.disconnect();
+    const avail = Math.min(box.clientWidth - 24, 900) * zoom;
+    box.innerHTML = ""; cur.pages = [];
+    const first = await doc.getPage(1), v1 = first.getViewport({ scale: 1 });
+    for (let n = 1; n <= doc.numPages; n++) {
+      const d = document.createElement("div"); d.className = "pdf-page"; d.dataset.n = n;
+      d.style.width = avail + "px"; d.style.height = (avail * v1.height / v1.width) + "px";
+      box.appendChild(d); cur.pages.push(d);
+    }
+    pageObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) drawPage(e.target, avail); }), { root: box, rootMargin: "600px 0px" });
+    cur.pages.forEach((d) => pageObs.observe(d));
+    if (keep > 1) cur.pages[keep - 1].scrollIntoView({ block: "start" });
+    showPageNo();
+  }
+  async function drawPage(d, avail) {
+    if (d.dataset.drawn === String(avail) || !cur) return; d.dataset.drawn = avail;
+    const page = await cur.doc.getPage(+d.dataset.n), v = page.getViewport({ scale: 1 });
+    const css = avail / v.width, dpr = Math.min(window.devicePixelRatio || 1, 2), vp = page.getViewport({ scale: css * dpr });
+    const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+    c.style.width = avail + "px"; c.style.height = (v.height * css) + "px"; d.style.height = c.style.height;
+    c.setAttribute("aria-label", "Page " + d.dataset.n); c.setAttribute("role", "img");
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    d.replaceChildren(c);
+  }
+  const currentPage = () => {
+    if (!cur || !cur.pages.length) return 1;
+    const top = $("pdfPages").getBoundingClientRect().top + 80;
+    const p = cur.pages.find((d) => d.getBoundingClientRect().bottom > top); return p ? +p.dataset.n : 1;
+  };
+  const showPageNo = () => { if (cur) $("pdfPage").textContent = `Page ${currentPage()} of ${cur.doc.numPages}`; };
+  $("pdfPages").addEventListener("scroll", () => { clearTimeout(showPageNo.t); showPageNo.t = setTimeout(showPageNo, 80); });
+  const setZoom = (z) => { zoom = Math.min(2.5, Math.max(0.6, z)); layoutPages(); };
+  $("pdfIn").onclick = () => setZoom(zoom + 0.25);
+  $("pdfOut").onclick = () => setZoom(zoom - 0.25);
+  let resizeT; addEventListener("resize", () => { if ($("pdfDlg").open) { clearTimeout(resizeT); resizeT = setTimeout(layoutPages, 250); } });
+  $("pdfClose").onclick = () => $("pdfDlg").close();
+  $("pdfDlg").addEventListener("close", () => { if (pageObs) pageObs.disconnect(); if (cur) { cur.doc.destroy(); cur = null; } $("pdfPages").innerHTML = ""; if (history.state && history.state.pdf) history.back(); else if (/^#book-/.test(location.hash)) history.replaceState(null, "", "#service-books"); });
+  addEventListener("popstate", () => { if ($("pdfDlg").open) $("pdfDlg").close(); });
   // reading bar: text size (remembered) and keep the screen awake while praying
   const SIZES = [0.9, 1, 1.12, 1.25, 1.4, 1.6];
   let sizeI = Math.max(0, SIZES.indexOf(+localStorage.getItem("churchTextSize") || 1.12)); if (SIZES[sizeI] === undefined) sizeI = 2;
@@ -642,73 +728,6 @@
     syncWake();
   });
   const syncWake = () => document.querySelectorAll("[data-wake]").forEach((b) => { b.classList.toggle("on", !!wake); b.setAttribute("aria-pressed", !!wake); b.textContent = wake ? "☀ Screen stays on" : "☀ Keep screen on"; });
-  // a key to the marks used in this part only
-  const keyFor = (ls) => {
-    const t = ls.join("\n"), k = [];
-    const lead = t.match(/^(Leader|Priest|Deacon|Celebrant|Reader):/m), ppl = t.match(/^(People|Response|All|Congregation|Choir):/m);
-    if (lead) k.push(`<span><b class="k-l">${lead[1]}</b> says</span>`);
-    if (ppl) k.push(`<span><b class="k-p">${ppl[1]}</b> in bold</span>`);
-    if (/\+/.test(t)) k.push(`<span>${CROSS} sign of the cross</span>`);
-    if (ls.some((l) => l.startsWith("» ") && REPEAT.test(l.slice(2).trim()))) k.push(`<span><span class="rep">×3</span> say it three times</span>`);
-    if (/alternat/i.test(t)) k.push(`<span><b class="k-l">I · II</b> two sides in turn</span>`);
-    return k.length ? `<p class="bv-key">${k.join("")}</p>` : "";
-  };
-  function openBook(id, secId, ws = []) {
-    const b = BOOKS().find((x) => x.id === id); if (!b) return;
-    const sec = b.sections.find((s) => s.id === secId) || b.sections[0];
-    const two = b.languages.length > 1, lang = bookLang[b.id] || (two ? (innerWidth > 860 ? "both" : "main") : "main");
-    const groups = []; b.sections.forEach((s) => { const g = s.group || ""; let G = groups.find((x) => x.g === g); if (!G) groups.push(G = { g, list: [] }); G.list.push(s); });
-    const col = (lines, label) => `<div class="bcol">${label ? `<p class="bcol-l">${esc(label)}</p>` : ""}<div class="pl">${typeset(lines)}</div></div>`;
-    const i = b.sections.indexOf(sec), prev = b.sections[i - 1], next = b.sections[i + 1];
-    const wide = two && lang === "both" && !!sec.alt;   // two languages side by side: give the text the full width
-    $("bookView").innerHTML = `
-      <div class="bv-top"><button class="bv-back" data-shelf>← All service books</button>
-        ${two ? `<div class="seg" role="group" aria-label="Language">${[["main", b.languages[0]], ["alt", b.languages[1]], ["both", "Side by side"]].map(([k, l]) => `<button data-lang="${k}" class="${lang === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>` : ""}</div>
-      <div class="bv-head"><h3>${esc(b.title)}</h3>${b.source ? `<p>${esc(b.source)}</p>` : ""}</div>
-      <div class="bv-body${wide ? " wide" : ""}">
-        <nav class="bv-toc" aria-label="Contents"><details ${innerWidth > 860 && !wide ? "open" : ""}><summary>Contents</summary>
-          ${groups.map((G) => `${G.g ? `<p class="toc-g">${esc(G.g)}</p>` : ""}${G.list.map((s) => `<a href="#book-${b.id}/${s.id}" data-sec="${s.id}" class="${s === sec ? "on" : ""}">${esc(s.title)}</a>`).join("")}`).join("")}
-        </details></nav>
-        <article class="bv-text card">
-          ${readBar()}
-          <header class="bv-title">${sec.group ? `<p class="s-occ">${esc(sec.group)}</p>` : ""}<h2>${esc(sec.title)}</h2>
-            ${keyFor([...sec.lines, ...(sec.alt || [])])}</header>
-          <div class="bcols ${two && lang === "both" && sec.alt ? "two" : ""}">
-            ${two && lang === "alt" ? col(sec.alt || sec.lines) : two && lang === "both" && sec.alt ? col(sec.lines, b.languages[0]) + col(sec.alt, b.languages[1]) : col(sec.lines)}
-          </div>
-          <div class="bv-nav">${prev ? `<a class="btn-soft" href="#book-${b.id}/${prev.id}" data-sec="${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn-soft" href="#book-${b.id}/${next.id}" data-sec="${next.id}">${esc(next.title)} →</a>` : ""}</div>
-        </article>
-      </div>`;
-    $("bookView").dataset.book = b.id;
-    $("bookView").hidden = false; $("bookShelf").hidden = true; $("bookResults").hidden = true;
-    history.replaceState(null, "", "#book-" + b.id + "/" + sec.id);
-    const hit = markIn($("bookView"), ws);
-    (hit || $("bookView")).scrollIntoView({ behavior: "smooth", block: hit ? "center" : "start" });
-  }
-  $("bookShelf").addEventListener("click", (e) => { const c = e.target.closest("[data-book]"); if (c) openBook(c.dataset.book); });
-  $("bookView").addEventListener("click", (e) => {
-    const id = $("bookView").dataset.book;
-    if (e.target.closest("[data-shelf]")) { $("bookView").hidden = true; $("bookShelf").hidden = false; history.replaceState(null, "", "#service-books"); return; }
-    const L = e.target.closest("[data-lang]"); if (L) { bookLang[id] = L.dataset.lang; const cur = $("bookView").querySelector(".bv-toc a.on"); openBook(id, cur && cur.dataset.sec); return; }
-    const s = e.target.closest("[data-sec]"); if (s) { e.preventDefault(); openBook(id, s.dataset.sec); }
-  });
-  $("bookQ").addEventListener("input", () => {
-    const ws = words($("bookQ").value);
-    if (!ws.length) { $("bookResults").hidden = true; return; }
-    loadBooks().then(() => {
-      const hits = [];
-      BOOKS().forEach((b) => b.sections.forEach((s) => {
-        const all = [...s.lines, ...(s.alt || [])], t = norm(s.title + " " + all.join(" "));
-        if (!hitAll(t, ws)) return;
-        const line = all.find((l) => hitAll(norm(l), ws)) || all.find((l) => ws.some((w) => norm(l).includes(w))) || s.title;
-        hits.push({ b, s, line });
-      }));
-      $("bookResults").innerHTML = `<p class="rlabel">${hits.length ? hits.length + " part" + (hits.length === 1 ? "" : "s") + " found" : "Nothing found — try another word or spelling (e.g. Qurbana / Qurbono, Kurielaison)."}</p>` +
-        hits.slice(0, 60).map((x) => `<button class="lres" data-b="${x.b.id}" data-s="${x.s.id}"><b>${esc(x.b.title)}</b> · ${esc(x.s.group ? x.s.group + " · " : "")}${esc(x.s.title)}<span>${snippet(plain(x.line), ws)}</span></button>`).join("");
-      $("bookResults").hidden = false;
-    });
-  });
-  $("bookResults").addEventListener("click", (e) => { const r = e.target.closest("[data-b]"); if (r) openBook(r.dataset.b, r.dataset.s, words($("bookQ").value)); });
 
   // ---------- Learnings ----------
   const LEARN = window.CHURCH_LEARNINGS || [];
@@ -749,7 +768,7 @@
   function showTab(name, scroll) {
     Object.entries(TABS).forEach(([k, id]) => { $(id).hidden = k !== name; });
     document.querySelectorAll(".tabs [data-tab]").forEach((a) => { const on = a.dataset.tab === name; a.classList.toggle("on", on); a.setAttribute("aria-selected", on); });
-    if (name === "books") loadBooks();
+    if (name === "books") drawCovers();
     const on = document.querySelector(".tabs a.on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest", inline: "center" });
     if (scroll) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -763,7 +782,7 @@
   if (/^#prayer-/.test(location.hash) && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
   { const pm = location.hash.match(/^#pray-(\w+)$/); if (pm) openPrayer(pm[1]); }
   { const sm = location.hash.match(/^#syriac-(\w+)$/); if (sm) openSyriac(sm[1]); }
-  { const bm = location.hash.match(/^#book-([\w-]+)(?:\/([\w-]+))?$/); if (bm) loadBooks().then(() => openBook(bm[1], bm[2])); }
+  { const bm = location.hash.match(/^#book-([\w-]+)/); if (bm) openPdf(bm[1], true); }
   { const am = location.hash.match(/^#article-([\w-]+)$/); if (am) openArticle(am[1]); }
   window.addEventListener("hashchange", () => { if (!location.hash.startsWith("#sermon-")) showTab(tabFromHash(), false); });
 

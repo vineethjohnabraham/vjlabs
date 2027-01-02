@@ -482,3 +482,52 @@ mark { background: #f3df9f; color: inherit; border-radius: 3px; padding: 0 2px; 
 .bcols.two .pl .u.n .ut { padding-left: 1.7em; }
 .pl .who.num, .pl .inum, .pl .psub .hn { font-variant-numeric: lining-nums; }
 .bv-head h3 { line-height: 1.15; margin-bottom: 4px; }
+
+/* ---------- Service Books: PDF tiles and reader ---------- */
+.book-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; margin-top: 8px; }
+.btile { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 14px 30px -24px rgba(91, 15, 30, .55); transition: transform .15s, box-shadow .15s; }
+.btile:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -22px rgba(91, 15, 30, .6); }
+.bt-cover { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; cursor: pointer; overflow: hidden;
+  background: linear-gradient(150deg, var(--wine), var(--wine-2)); border-bottom: 1px solid var(--line); }
+.bt-cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top; background: #fff; opacity: 0; transition: opacity .35s; }
+.bt-cover.drawn canvas { opacity: 1; }
+.bt-ph { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 18px; text-align: center; color: var(--gold-2); font: 700 1.3rem/1.2 var(--serif); }
+.bt-ph i { font-style: normal; font-size: 2rem; color: var(--gold); }
+.bt-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
+.bt-body h3 { margin: 0; font: 700 1.3rem/1.2 var(--serif); color: var(--wine); }
+.bt-body p { margin: 0; color: var(--ink); font-size: .92rem; line-height: 1.5; }
+.bt-body small { color: var(--muted); font-size: .8rem; }
+.bt-btns { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }
+.bt-btns > * { flex: 1; justify-content: center; text-align: center; }
+.pdf-dlg { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #e9e2d3; color: var(--ink); }
+.pdf-dlg[open] { display: flex; flex-direction: column; }
+.pdf-dlg::backdrop { background: rgba(20, 8, 10, .6); }
+.pdf-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: linear-gradient(135deg, var(--wine), var(--wine-2)); color: var(--ivory); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.pdf-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pdf-name b { font: 700 1.15rem/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-name small { color: var(--gold-2); font-size: .78rem; font-weight: 600; }
+.pdf-bar button, .pdf-dl { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 40px; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(232, 207, 133, .5);
+  background: rgba(255,255,255,.08); color: var(--ivory); font: 700 1rem var(--body); cursor: pointer; text-decoration: none; }
+.pdf-bar button:hover, .pdf-dl:hover { background: rgba(255,255,255,.18); }
+.pdf-dl { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.pdf-dl:hover { background: var(--gold-2); }
+.pdf-tools { display: flex; gap: 6px; }
+.pdf-pages { flex: 1; overflow: auto; padding: 14px 12px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; -webkit-overflow-scrolling: touch; outline: none; }
+.pdf-page { flex: 0 0 auto; max-width: none; background: #fff; box-shadow: 0 6px 20px -10px rgba(0,0,0,.45); border-radius: 4px; overflow: hidden; }
+.pdf-page canvas { display: block; }
+.pdf-pages { align-items: safe center; }
+.bt-btns .btn-gold { border: 0; cursor: pointer; }
+.bt-btns .btn-line { border: 1px solid var(--gold); color: var(--wine); background: #fffaf0; }
+.bt-btns .btn-line:hover { background: #fbf0c9; }
+.pdf-err { background: #fff; padding: 20px; border-radius: 14px; max-width: 480px; text-align: center; }
+@media (max-width: 600px) {
+  .book-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .bt-body { padding: 10px 11px 12px; }
+  .bt-body h3 { font-size: 1.05rem; }
+  .bt-body p { display: none; }
+  .bt-btns { flex-direction: column; gap: 6px; }
+  .bt-btns > * { min-height: 38px; padding: 6px 10px; font-size: .88rem; }
+  .pdf-close span, .pdf-dl span { display: none; }
+  .pdf-pages { padding: 8px 4px 30px; gap: 8px; }
+}
+.bt-cover.drawn { background: #fff; } .bt-cover.drawn .bt-ph { display: none; }
