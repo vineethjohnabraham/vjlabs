@@ -108,6 +108,18 @@
       "link": "/apps/onepage/"
     },
     {
+      "name": "Malankara Jacobite",
+      "tagline": "Church calendar, sermons, prayers & service books",
+      "logo": "/assets/logos/malankarajacobite.png",
+      "link": "https://malankarajacobite.com/"
+    },
+    {
+      "name": "Learn Syriac",
+      "tagline": "Learn Syriac: letters to Psalms & prayers",
+      "logo": "/assets/logos/syriac.svg",
+      "link": "https://malankarajacobite.com/learn-syriac/"
+    },
+    {
       "name": "SkillsA2Z",
       "tagline": "Skills from A to Z",
       "logo": "/assets/logos/skillsa2z.jpg",
