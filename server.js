@@ -1047,36 +1047,6 @@ app.get("/api/health", (req, res) => res.json({
   // packages from package.json that aren't installed (fix: Run NPM Install)
   missingPackages: Object.keys(require("./package.json").dependencies).filter((m) => { try { require.resolve(m); return false; } catch { return true; } }),
 }));
-// ---- Learn Syriac (Syriac for Kids, apps/syriac) — part of the Church page at /church/learn-syriac/ ----
-// Lessons, Psalms and Daily Prayers in Syriac. It uses the same accounts as the Microtools: anyone can
-// read the lessons, but practising (Flashcards, Quiz, Trace) needs a signed-in account that has the
-// "syriac" tool (picked at sign-up and granted by the superadmin, like any Microtool). Learners' stars
-// and teacher recordings are kept in the data folder so they survive redeploys; only a superadmin (or
-// someone with TEACHER_PIN) can record or delete audio.
-const syriacUser = async (req) => {
-  if (dbStatus !== "ok" && users.kind !== "file") return null;   // database down: treat as signed out
-  return currentUser(req);
-};
-// It used to live at /apps/syriac/ — keep old links and bookmarks working.
-app.use("/apps/syriac", (req, res) => res.redirect(301, "/church/learn-syriac" + (req.url === "/" ? "/" : req.url)));
-// (the app uses relative links, so it needs the trailing slash)
-app.use("/church/learn-syriac", (req, res, next) => (req.originalUrl.split("?")[0] === "/church/learn-syriac" ? res.redirect(301, "/church/learn-syriac/") : next()));
-app.use("/church/learn-syriac", require("./apps/syriac/app")({
-  audioDir: path.join(DATA_DIR, "syriac-audio"),
-  isTeacher: async (req) => isSuperadmin(await syriacUser(req)),
-  account: {
-    toolId: "syriac",
-    loginUrl: "/login.html",
-    logoutUrl: "/api/auth/logout",
-    accessUrl: "/api/access/request",
-    progressDir: path.join(DATA_DIR, "syriac-progress"),
-    me: async (req) => {
-      const u = await syriacUser(req);
-      return u && { id: u.id, name: u.name, canPractice: hasTool(u, "syriac"), requested: (u.requestedTools || []).includes("syriac"), isTeacher: isSuperadmin(u) };
-    },
-  },
-}));
-
 app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"] }));
 app.use((req, res) => res.status(404).sendFile(path.join(ROOT, "public", "404.html")));
 

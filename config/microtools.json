@@ -49,13 +49,6 @@
     "url": "/microtools/qr-code/"
   },
   {
-    "id": "syriac",
-    "name": "Learn Syriac (Church)",
-    "icon": "✝️",
-    "desc": "Learn Syriac from the letters to the Psalms and daily prayers. Lessons are open to all; practice (flashcards, quizzes, tracing) needs this tool.",
-    "url": "/church/learn-syriac/"
-  },
-  {
     "id": "build-a-tool",
     "name": "Request a Microtool",
     "icon": "🛠️",
